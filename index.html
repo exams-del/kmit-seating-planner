@@ -107,15 +107,67 @@ body.locked #authWrap{display:flex}body.locked>header,body.locked>main{display:n
 header{position:relative}.userbar{position:absolute;top:10px;right:16px;font-size:12px;color:#e4edf7}.userbar .light{color:#fff}
 @media print{#authWrap,.userbar{display:none!important}}
 </style>
+<style id="mobilecss">
+@media screen and (max-width:640px){
+body{padding-bottom:46px;-webkit-text-size-adjust:100%}
+header{padding:12px 12px 14px}
+header h1{font-size:17px;line-height:1.25}
+header .sub{font-size:12px}header .aff{font-size:10.5px}
+header .appname{font-size:10.5px;margin-top:8px}
+header .userbar{position:static;margin-bottom:8px;text-align:center;font-size:12px}
+main{margin:12px auto;padding:0 10px}
+.card{padding:13px;border-radius:12px}
+.grid,.dayrow{grid-template-columns:1fr}
+.grid>*{grid-column:auto!important}
+.stats{grid-template-columns:1fr 1fr}
+.steps{gap:6px}
+.steps button{flex:1 1 calc(50% - 6px);min-width:0;padding:10px 6px;font-size:13px}
+.field input,.field select,.field textarea,.room-input,.sessbar select{font-size:16px;min-height:42px}
+button{min-height:42px;padding:10px 14px}
+.actions{flex-direction:column;align-items:stretch}
+.actions button{width:100%}
+.actions .linkbtn{width:auto;align-self:flex-start;min-height:0}
+.stepnav{position:sticky;bottom:44px;gap:10px;background:linear-gradient(transparent,var(--bg) 30%);padding:12px 0 4px;z-index:5}
+.stepnav button{flex:1;min-height:46px}
+.sessbar{flex-wrap:wrap}.sessbar select{width:100%;max-width:none}
+.room-toolbar{flex-direction:column;align-items:stretch}
+.tabs{gap:6px}.tab{flex:1 1 auto}
+.card table,.results table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.results{overflow-x:auto}
+.roomgrid{grid-template-columns:1fr}
+.bsgrid{gap:10px 16px}.bsb{min-height:36px}.bsb input{width:20px;height:20px}
+#sbChip{left:8px!important;right:8px!important;bottom:6px!important;max-width:none!important;text-align:center;font-size:12px!important}
+.sbbox{padding:22px 18px}
+#roomTable{display:block;overflow:visible}
+#roomTable thead,#roomTable thead tr,#roomTable tbody{display:block}
+#roomTable thead th{display:none}
+#roomTable thead th:first-child{display:block;border:0;background:none;padding:0 0 8px;width:auto!important}
+#roomTable tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:#fff!important}
+#roomTable tbody td{display:block;border:0;padding:0}
+#roomTable td:nth-child(1){display:flex;align-items:center;gap:8px;font-weight:650}
+#roomTable td:nth-child(1) input{width:20px;height:20px}
+#roomTable td:nth-child(1)::after{content:"Use this room"}
+#roomTable td:nth-child(2){text-align:right;color:var(--muted);font-weight:650}
+#roomTable td:nth-child(2)::before{content:"S.No. "}
+#roomTable td:nth-child(3)::before{content:"Room No.";display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+#roomTable td:nth-child(4)::before{content:"Capacity";display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+#roomTable td:nth-child(5)::before{content:"Block";display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+#roomTable td:nth-child(6)::before{content:"Floor";display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+#roomTable td:nth-child(7){grid-column:1/-1}
+#roomTable td select,#roomTable td .room-input{width:100%;min-height:42px;font-size:16px}
+#roomTable td button{width:100%}
+.actions select{width:100%;min-height:42px;font-size:16px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+}
+</style>
 </head><body class="locked">
 <div id="authWrap"><div class="authbox"><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="authsub">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div>
 <form id="authLogin" autocomplete="off"><h2>Sign in</h2><div class="field"><label for="authUser">User name</label><input id="authUser" value="Admin" readonly autocomplete="username"></div><div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="linkbtn" id="toChange">Change password</button></div></form>
 <form id="authChange" autocomplete="off" hidden><h2>Change password</h2><div class="field"><label for="chUser">User name</label><input id="chUser" value="Admin" readonly></div><div class="field"><label for="chOld">Current password</label><input id="chOld" type="password"></div><div class="field"><label for="chNew">New password (min 6 characters)</label><input id="chNew" type="password"></div><div class="field"><label for="chNew2">Confirm new password</label><input id="chNew2" type="password"></div><div class="actions"><button type="submit">Update password</button><button type="button" class="linkbtn" id="chCancel">Cancel</button></div></form>
 <div id="authMsg" role="alert"></div></div></div>
-<header><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="sub">(AN AUTONOMOUS INSTITUTE)</div><div class="aff">APPROVED BY AICTE, AFFILIATED TO JNTUH, HYDERABAD - 029</div><div class="appname">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div><div class="userbar screen-only">Signed in: <b id="whoami"></b> · <button type="button" class="linkbtn light" id="chgPw">Change password</button> · <button type="button" class="linkbtn light" id="logout">Logout</button></div></header>
+<header><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="sub">(AN AUTONOMOUS INSTITUTE)</div><div class="aff">APPROVED BY AICTE, AFFILIATED TO JNTUH, HYDERABAD - 029</div><div class="appname">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div><div class="userbar screen-only">Signed in: <b id="whoami"></b> · <button type="button" class="linkbtn light" id="chgPw" hidden>Change password</button><button type="button" class="linkbtn light" id="logout">Sign out</button></div></header>
 <main>
 <nav class="steps screen-only" id="steps"><button type="button" data-go="0">1. Batch &amp; roster</button><button type="button" data-go="1">2. Uploads</button><button type="button" data-go="2">3. Exam details</button><button type="button" data-go="3">4. Assign rooms</button><button type="button" data-go="4">5. Generate</button><button type="button" data-go="5">6. Reports &amp; print</button></nav><div class="notice screen-only" id="status" role="status" aria-live="polite">Import workbook. KMIT STUDENT DATA sheet: student records are read from columns B (Hall Ticket) and C (Name), starting at row 4.</div>
-<section class="card screen-only" data-step="0"><h2>Exam category</h2><div class="grid"><div class="field"><label for="examCategory">Select exam category</label><select id="examCategory"><option value="">— Select —</option><option value="INTERNAL">INTERNAL (I - MID / II - MID)</option><option value="EXTERNAL">EXTERNAL (Semester End / Supplementary)</option></select></div></div><div class="small" style="margin-top:8px">Choose a category, then press Next.</div></section><section class="card screen-only" id="batchCard" data-step="0"><h2>Batch &amp; roster</h2><div class="field" id="bsBatchField"><label>Batches (from the server)</label><div id="bsBatches" class="bsgrid"><span class="small">Loading…</span></div></div><div class="grid" style="margin-top:10px"><div class="field"><label for="bsBranch">Branch</label><select id="bsBranch"><option value="">— select —</option></select></div></div><div class="actions"><button type="button" id="bsLoad">Load roster from server</button><button type="button" class="secondary" id="bsSave">Save current roster to server</button><button type="button" class="secondary" id="bsRefresh">Refresh batches</button></div><div class="grid" style="margin-top:14px"><div class="field" style="grid-column:span 2" id="bsHtsField"><label for="bsHts">Student status: hall tickets</label><textarea id="bsHts" placeholder="One per line, or separated by spaces or commas" style="min-height:70px"></textarea></div><div class="field"><label for="bsStatus">Set status to</label><select id="bsStatus"><option value="active">Active</option><option value="tc">TC</option><option value="detained">Detained</option><option value="discontinued">Discontinued</option></select><div class="actions"><button type="button" class="secondary" id="bsApply">Apply status</button></div></div></div><div class="small" style="margin-top:8px">Students marked TC, Detained or Discontinued are left out when a roster is loaded. Load pulls the stored roster for the ticked batches and branch, so you can skip the roster upload. To store a roster, import it on the Uploads page, then press Save.</div><div id="bsMsg" class="small" style="margin-top:6px;font-weight:650" role="status"></div></section><style>.bsgrid{display:flex;flex-wrap:wrap;gap:8px 18px}.bsb{display:flex;align-items:center;gap:6px;font-weight:400!important;margin:0!important}.bsb input{width:auto}</style>
+<section class="card screen-only" data-step="0"><h2>Exam category</h2><div class="grid"><div class="field"><label for="examCategory">Select exam category</label><select id="examCategory"><option value="">— Select —</option><option value="INTERNAL">INTERNAL (I - MID / II - MID)</option><option value="EXTERNAL">EXTERNAL (Semester End / Supplementary)</option></select></div></div><div class="small" style="margin-top:8px">Choose a category, then press Next.</div></section><section class="card screen-only" id="batchCard" data-step="0"><h2>Batch &amp; roster</h2><div class="field" id="bsBatchField"><label>Admission year</label><div id="bsBatches" class="bsyears"><span class="small">Loading…</span></div><div class="small">Tick the admission year(s). The B.Tech course runs four years, so 2025-26 admission is 2025–2029. Lateral entrants join the same batch in the second year.</div></div><div class="grid" style="margin-top:10px"><div class="field"><label for="bsBranch">Branch</label><select id="bsBranch"><option value="">— select —</option></select></div></div><div class="field" style="margin-top:12px"><label for="bsFile">Upload roster (.xlsx / .xls / .csv) for the ticked admission year and branch</label><input id="bsFile" type="file" accept=".xlsx,.xls,.csv"></div><div class="actions"><button type="button" id="bsImport">Import uploaded roster</button><button type="button" id="bsLoad">Load roster from server</button><button type="button" class="secondary" id="bsSave">Save current roster to server</button><button type="button" class="secondary" id="bsRefresh">Refresh batches</button></div><div class="grid" style="margin-top:14px"><div class="field" style="grid-column:span 2" id="bsHtsField"><label for="bsHts">Student status: hall tickets</label><textarea id="bsHts" placeholder="One per line, or separated by spaces or commas" style="min-height:70px"></textarea></div><div class="field"><label for="bsStatus">Set status to</label><select id="bsStatus"><option value="active">Active</option><option value="tc">TC</option><option value="detained">Detained</option><option value="discontinued">Discontinued</option></select><div class="actions"><button type="button" class="secondary" id="bsApply">Apply status</button></div></div></div><div class="small" style="margin-top:8px">Students marked TC, Detained or Discontinued are left out when a roster is loaded. Load pulls the stored roster for the ticked admission years and branch. Or upload a roster file here, then press Save to keep it on the server for next time.</div><div id="bsMsg" class="small" style="margin-top:6px;font-weight:650" role="status"></div></section><style>.bsyears{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.bsy{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#f8fafc}.bsy.sel{border-color:var(--blue);background:#eff6ff}.bsy h4{margin:0 0 2px;font-size:14px}.bsy .bsy-sub{font-size:12px;color:var(--muted);margin-bottom:6px}.bsy .bsb{padding:2px 0}.bsgrid{display:flex;flex-wrap:wrap;gap:8px 18px}.bsb{display:flex;align-items:center;gap:6px;font-weight:400!important;margin:0!important}.bsb input{width:auto}</style>
 <section class="card setup" data-step="1"><h2>Uploads</h2><div class="grid"><div class="field"><label>Roster file (.xlsx / .xls / .csv)</label><input id="file" type="file" accept=".xlsx,.xls,.csv"><button class="linkbtn" id="sampleStudents" type="button">Download sample roster</button></div><div class="field"><label>Exam timetable (.xlsx)</label><input id="ttFile" type="file" accept=".xlsx,.xls"></div><div class="field"><label>Marks master (.xlsx)</label><input id="marksFile" type="file" accept=".xlsx,.xls"></div><div class="field"><label>Exclusion list from server (.xlsx)</label><input id="exclFile" type="file" accept=".xlsx,.xls"><button class="linkbtn" id="sampleExcl" type="button">Download sample &lt;14 list</button></div><div class="field"><label>This timetable is for</label><select id="ttType"><option value="">Auto-detect from file</option><option value="I - MID">I - MID</option><option value="II - MID">II - MID</option><option value="EXTERNAL">EXTERNAL (Semester End)</option></select></div><div class="field" id="ttSheetBox" style="display:none"><label>Timetable sheet</label><select id="ttSheet"></select></div><div class="field"><label>Pick exam (date · session · subject)</label><select id="ttPick"><option value="">— upload timetable first —</option></select></div></div><details class="adv"><summary>Advanced</summary><div class="field"><label>Roster sheet name</label><input id="sheetName" value="STUDENT DATA"></div></details><div class="actions"><button id="loadBtn">Import student roster</button></div></section>
 <section class="card setup" data-step="2"><h2>Exam details</h2><div class="grid"><div class="field"><label>Exam type (Mid / External)</label><select id="examType"><option>I - MID</option><option>II - MID</option><option>EXTERNAL</option><option value="SUPPLEMENTARY">SUPPLEMENTARY (Supply)</option></select></div><div class="field"><label>Branch</label><select id="examBranch"><option value="COMPUTER SCIENCE AND ENGINEERING">CSE</option><option value="COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)">CSE (AI&amp;ML)</option><option value="COMPUTER SCIENCE AND ENGINEERING, INFORMATION TECHNOLOGY, CSE (AI AND ML) AND CSE (DS)">Supply: CSE + IT + AI&amp;ML + DS</option></select></div><div class="field"><label>Year</label><select id="examYear"><option>I</option><option selected>II</option><option>III</option><option>IV</option></select></div><div class="field"><label>Semester</label><select id="examSem"><option selected>I</option><option>II</option></select></div><div class="field"><label>Regulation</label><select id="examReg"><option>KR20</option><option>KR21</option><option>RKR21</option><option>KR23</option><option selected>KR24</option><option>KR26</option></select></div><div class="field"><label>Academic Year</label><input id="acadYear" placeholder="blank = auto from exam date"></div><div class="field"><label>Subject</label><input id="subject" placeholder="Subject name"></div><div class="field"><label>Subject Code (for marks match)</label><input id="subCode" placeholder="e.g. 243AB or 24301"></div><div class="field"><label>Exam date (from)</label><input id="examDate" type="date"></div><div class="field"><label>Exam end date (optional)</label><input id="examEnd" type="date"></div><div class="field"><label>Session</label><select id="session"><option value="FN">FN — Forenoon</option><option value="AN">AN — Afternoon</option></select></div></div></section>
 <section class="card room-config" data-step="3"><h2>Assign rooms</h2><div class="grid"><div class="field"><label>CSE: rooms to use</label><select id="roomsCSE" data-def="26"></select></div><div class="field"><label>CSM (AI&amp;ML): rooms to use</label><select id="roomsCSM" data-def="16"></select></div></div><div class="notice" id="useHint" style="margin:8px 0 12px"></div><div class="room-toolbar"><div class="small">Add the exact room number and seating strength/capacity. Rooms can be edited or removed.</div><button id="addRoom" class="secondary">+ Add room</button></div><table id="roomTable"><thead><tr><th style="width:70px"><label><input type="checkbox" id="useAll" checked> Use</label></th><th style="width:55px">S.No.</th><th>Room No.</th><th>Capacity / Strength</th><th>Block</th><th>Floor</th><th style="width:100px">Action</th></tr></thead><tbody></tbody></table><div class="room-toolbar" style="margin-top:12px"><div class="small">Save the current room list as a reusable set. Saving rooms does not change any generated report; press Use these rooms to apply a saved set for the next generation.</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="roomSetName" placeholder="Room set name" aria-label="Room set name" style="width:210px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit"><label class="small" style="display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:650"><input id="roomSetUseOnly" type="checkbox" checked style="width:auto;margin:0"><span id="roomSetUseOnlyLbl">Only rooms in use</span></label><button id="saveRoomSet" class="secondary" type="button">Save rooms</button><select id="roomSetPick" aria-label="Saved room sets" style="width:auto;max-width:330px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff"></select><button id="loadRoomSet" class="secondary" type="button">Use these rooms</button><button id="deleteRoomSet" class="danger" type="button">Delete</button></div></div><div class="actions"><button class="secondary" id="loadDefaultRooms">Load sample rooms (selected session)</button></div></section>
@@ -538,7 +590,7 @@ $('authLogin').onsubmit=e=>{e.preventDefault();const c=cred();if(true&&H($('auth
 $('toChange').onclick=()=>{view('change');$('chOld').focus()};
 $('chgPw').onclick=()=>{document.body.classList.add('locked');view('change');$('chOld').focus()};
 $('chCancel').onclick=()=>inn()?unlock():view('login');
-$('logout').onclick=lock;
+$('logout').onclick=()=>{if(window.kmitSignOut)window.kmitSignOut();else{try{localStorage.removeItem('kmitSb_auth')}catch(e){}location.reload()}};
 $('authChange').onsubmit=e=>{e.preventDefault();const c=cred(),n=$('chNew').value;
 if(H($('chOld').value)!==c.h)return view('change','Current password is wrong.');
 if(n.length<6)return view('change','New password must be at least 6 characters.');
@@ -546,7 +598,7 @@ if(n!==$('chNew2').value)return view('change','New password and confirmation do 
 if(n===$('chOld').value)return view('change','New password must be different from the current one.');
 try{localStorage.setItem(KEY,JSON.stringify({user:'Admin',h:H(n)}))}catch(err){return view('change','Could not save: browser storage is unavailable.')}
 if(inn()){unlock();setStatus('Password changed.')}else view('login','Password changed. Sign in with the new password.',true)};
-if(inn())unlock();else lock();
+unlock();try{var _sa=JSON.parse(localStorage.getItem('kmitSb_auth'));if(_sa&&_sa.email)$('whoami').textContent=_sa.email}catch(e){}
 })();
 </script>
 <script>
@@ -681,7 +733,7 @@ const SB_KEY='sb_publishable_g_VMeR0Qg_3riLM-O7iJ9Q_-yfkWOwi';
 (function(){
 if(!SB_URL||!SB_KEY)return;
 const AUTHK='kmitSb_auth',METAK='kmitSb_meta',KEYS=[typeof LS!=='undefined'?LS:'kmit_state','kmit_rosters','kmitMaster','kmitSUP','kmitRoomSets','kmitWork'];
-const _set=Storage.prototype.setItem,_rem=Storage.prototype.removeItem;
+const _set=Storage.prototype.setItem,_rem=Storage.prototype.removeItem;window.kmitSignOut=function(){if(!confirm('Sign out? Rosters and settings cached on this device will be cleared. Your saved work stays on the server and comes back when you sign in.'))return;try{KEYS.concat([METAK,AUTHK,'kmitIn']).forEach(k=>_rem.call(localStorage,k))}catch(e){}try{sessionStorage.removeItem('kmitIn')}catch(e){}location.reload()};
 let S=null,V={},dirty=new Set(),T={},busy=false;
 try{S=JSON.parse(localStorage.getItem(AUTHK)||'null')}catch(e){}
 try{let m=JSON.parse(localStorage.getItem(METAK)||'{}');V=m.v||{};dirty=new Set(m.d||[])}catch(e){}
@@ -690,7 +742,7 @@ const label=k=>k===KEYS[0]?'sessions and settings':k==='kmit_rosters'?'rosters':
 const hhmm=()=>new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 /* ---- small chip + banner ---- */
 let chip=document.createElement('div');chip.id='sbChip';chip.className='screen-only';chip.style.cssText='position:fixed;right:10px;bottom:10px;z-index:9998;background:#102a43;color:#fff;font:12px sans-serif;padding:6px 10px;border-radius:14px;display:none;max-width:70vw';document.body.appendChild(chip);
-function say(t,bad){chip.style.display='block';chip.style.background=bad?'#b42318':'#102a43';chip.innerHTML=''+qE(t)+(S?' &middot; '+qE(S.email||'')+' &middot; <a href="#" id="sbOut" style="color:#9fd">Sign out</a>':'');let o=chip.querySelector('#sbOut');if(o)o.onclick=e=>{e.preventDefault();_rem.call(localStorage,AUTHK);location.reload()}}
+function say(t,bad){chip.style.display='block';chip.style.background=bad?'#b42318':'#102a43';chip.innerHTML=''+qE(t)+(S?' &middot; '+qE(S.email||'')+' &middot; <a href="#" id="sbOut" style="color:#9fd">Sign out</a>':'');let o=chip.querySelector('#sbOut');if(o)o.onclick=e=>{e.preventDefault();window.kmitSignOut()}}
 function banner(t){let b=document.getElementById('sbBan');if(!b){b=document.createElement('div');b.id='sbBan';b.className='screen-only';b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9997;background:#fff3cd;color:#664d03;font:14px sans-serif;padding:8px 12px;text-align:center;border-bottom:1px solid #e0c36a';document.body.appendChild(b)}b.innerHTML=qE(t)+' <button type="button" id="sbLoad">Load latest</button>';b.querySelector('#sbLoad').onclick=async()=>{try{await pullAll();location.reload()}catch(e){say(e.message,true)}}}
 /* ---- auth ---- */
 function setS(j){S={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||(S&&S.email)||''};_set.call(localStorage,AUTHK,JSON.stringify(S))}
@@ -734,19 +786,45 @@ function msg(t,bad){const m=$('bsMsg');m.textContent=t||'';m.style.color=bad?'#b
 async function sb(path,opt){const r=await window.sbApi(path,opt);if(!r.ok){const t=await r.text();throw new Error(r.status===401||r.status===403?'Not allowed on the server ('+r.status+'): '+(opt&&opt.method&&opt.method!=='GET'?'this account is view-only.':'sign in with a staff account.'):'Server error '+r.status+': '+t.slice(0,140))}return r}
 async function get(path){return (await sb(path)).json()}
 function render(){
- $('bsBatches').innerHTML=batches.length?batches.map(b=>`<label class="bsb"><input type="checkbox" value="${esc(b.prefix)}"> <b>${esc(b.prefix)}</b> · ${esc(b.regulation)} · ${esc(b.cohort)} · ${esc(b.entry_type)}</label>`).join(''):'<span class="small">No batches on the server.</span>';
- const bs=$('bsBranch'),v=bs.value;bs.innerHTML='<option value="">— select —</option>'+branches.map(b=>`<option value="${esc(b.branch_code)}">${esc(b.name)} (${esc(b.branch_code)})</option>`).join('');bs.value=v;if(!window.__bsDone){window.__bsDone=1;const w=window.__work||{};(w.ps||[]).forEach(p=>{const i=document.querySelector('#bsBatches input[value="'+p+'"]');if(i)i.checked=true});if(w.f&&w.f.bsBranch)bs.value=w.f.bsBranch}}
+ const G={};batches.forEach(b=>{(G[b.cohort]=G[b.cohort]||[]).push(b)});
+ const yrs=Object.keys(G).sort().reverse();
+ $('bsBatches').innerHTML=yrs.length?yrs.map(c=>{const y=parseInt(c,10),reg=[...new Set(G[c].map(b=>b.regulation))].join(' / ');
+  return `<div class="bsy"><h4>${esc(c)} admission</h4><div class="bsy-sub">Course period ${y}–${y+4} · Regulation ${esc(reg)}</div>`+G[c].sort((a,b)=>a.entry_type<b.entry_type?1:-1).map(b=>`<label class="bsb"><input type="checkbox" data-p="1" value="${esc(b.prefix)}"> ${b.entry_type==='lateral'?'Lateral entry (joins 2nd year)':'Regular (1st year)'} · <b>${esc(b.prefix)}</b></label>`).join('')+`</div>`}).join(''):'<span class="small">No admission years on the server.</span>';
+ document.querySelectorAll('#bsBatches input').forEach(i=>i.onchange=()=>{document.querySelectorAll('#bsBatches .bsy').forEach(d=>d.classList.toggle('sel',!!d.querySelector('input:checked')))});
+ const bs=$('bsBranch'),v=bs.value;bs.innerHTML='<option value="">— select —</option>'+branches.filter(b=>b.branch_code==='05'||b.branch_code==='66').map(b=>`<option value="${esc(b.branch_code)}">${esc(b.name)}</option>`).join('');bs.value=v;if(!window.__bsDone){window.__bsDone=1;const w=window.__work||{};(w.ps||[]).forEach(p=>{const i=document.querySelector('#bsBatches input[value="'+p+'"]');if(i){i.checked=true;i.onchange&&i.onchange()}});if(w.f&&w.f.bsBranch)bs.value=w.f.bsBranch}}
 async function loadMeta(){
  if(!ready()){msg('Server not connected. Use the Uploads page to import a roster file.',true);return false}
  try{[batches,branches]=await Promise.all([get('/rest/v1/batch_regulations?select=prefix,regulation,cohort,entry_type&order=prefix.asc'),get('/rest/v1/branches?select=branch_code,name&order=branch_code.asc')]);render();metaOk=true;msg('');return true}
  catch(e){if(!/Signed out/.test(e.message))msg(e.message,true);return false}}
 function bad(ids,m){document.querySelectorAll('.req-bad').forEach(e=>e.classList.remove('req-bad'));ids.forEach(id=>{const f=$(id).closest('.field')||$(id);f.classList.add('req-bad')});msg(m,true)}
 $('bsRefresh').onclick=loadMeta;
+$('bsImport').onclick=async()=>{
+ if($('examType').value==='SUPPLEMENTARY'){msg('Supply rosters come from the supply list on the Uploads page.',true);return}
+ const f=$('bsFile').files[0];
+ if(!metaOk&&!(await loadMeta()))return;
+ const ps=[...document.querySelectorAll('#bsBatches input[data-p]:checked')].map(i=>i.value),bc=$('bsBranch').value;
+ if(!ps.length){bad(['bsBatches'],'Tick at least one admission year.');return}
+ if(!bc){bad(['bsBranch'],'Select a branch.');return}
+ if(!f){bad(['bsFile'],'Choose a roster file to upload.');return}
+ document.querySelectorAll('.req-bad').forEach(e=>e.classList.remove('req-bad'));
+ try{let rows=null;try{rows=await parseWorkbook(f)}catch(e){}
+  if(rows&&rows.length){const odd0=rows.filter(x=>{const h=String(x.ht||'').trim().toUpperCase();return !ps.some(p=>h.startsWith(p))||h.substr(6,2)!==bc}).map(x=>x.ht);
+   if(odd0.length){const bn0=(branches.find(b=>b.branch_code===bc)||{}).name||bc;msg('Not imported: '+odd0.length+' of '+rows.length+' hall tickets do not belong to '+bn0+' / '+ps.join(', ')+' (e.g. '+odd0.slice(0,4).join(', ')+'). Tick the right admission years and branch, or fix the file.',true);return}}}catch(e){}
+ try{const dt=new DataTransfer();dt.items.add(f);$('file').files=dt.files}catch(e){msg('This browser cannot pass the file on. Use the Uploads page.',true);return}
+ if(bc in BR){$('examBranch').selectedIndex=BR[bc];$('examBranch').dispatchEvent(new Event('change'))}
+ await $('loadBtn').onclick();
+ const odd=students.filter(x=>!ps.some(p=>String(x.ht).toUpperCase().startsWith(p))||String(x.ht).toUpperCase().substr(6,2)!==bc).map(x=>x.ht);
+ const bn=(branches.find(b=>b.branch_code===bc)||{}).name||bc;
+ let m='Imported '+students.length+' students for '+bn+' ('+ps.join(', ')+').';
+ if(odd.length)m+=' Warning: '+odd.length+' hall ticket(s) do not match the ticked years or branch (e.g. '+odd.slice(0,4).join(', ')+').';
+ else m+=' Press Save to keep this roster on the server.';
+ msg(m,odd.length>0)};
+
 $('bsLoad').onclick=async()=>{
  if($('examType').value==='SUPPLEMENTARY'){msg('Supply rosters come from the supply list on the Uploads page.',true);return}
  if(!metaOk&&!(await loadMeta()))return;
- const ps=[...document.querySelectorAll('#bsBatches input:checked')].map(i=>i.value),bc=$('bsBranch').value;
- if(!ps.length){bad(['bsBatches'],'Tick at least one batch.');return}
+ const ps=[...document.querySelectorAll('#bsBatches input[data-p]:checked')].map(i=>i.value),bc=$('bsBranch').value;
+ if(!ps.length){bad(['bsBatches'],'Tick at least one admission year.');return}
  if(!bc){bad(['bsBranch'],'Select a branch.');return}
  document.querySelectorAll('.req-bad').forEach(e=>e.classList.remove('req-bad'));
  try{let rows=[];for(let off=0;;off+=1000){const part=await get('/rest/v1/students?select=htno,name,section,status&branch_code=eq.'+encodeURIComponent(bc)+'&or=('+ps.map(p=>'htno.like.'+encodeURIComponent(p)+'*').join(',')+')&order=htno.asc&limit=1000&offset='+off);rows=rows.concat(part);if(part.length<1000)break}
@@ -786,7 +864,7 @@ let tries=0;const t=setInterval(async()=>{if(metaOk||++tries>40){clearInterval(t
 const KEY='kmitWork',$=id=>document.getElementById(id);
 const IDS=['examCategory','examKind','examType','examBranch','examYear','examSem','examReg','acadYear','subject','subCode','examDate','examEnd','session','ttType','ttPick','roomsCSE','roomsCSM','noRepeat','orient','seatCols','seatTime','sheetName','roomSetUseOnly','bsBranch'];
 function snap(){const f={};IDS.forEach(id=>{const e=$(id);if(e)f[id]=e.type==='checkbox'?e.checked:e.value});
- return{v:1,f,rooms:rooms.map(r=>({room:r.room,capacity:r.capacity,block:r.block,floor:r.floor,off:!!r.off})),ps:[...document.querySelectorAll('#bsBatches input:checked')].map(i=>i.value)}}
+ return{v:1,f,rooms:rooms.map(r=>({room:r.room,capacity:r.capacity,block:r.block,floor:r.floor,off:!!r.off})),ps:[...document.querySelectorAll('#bsBatches input[data-p]:checked')].map(i=>i.value)}}
 try{let w=JSON.parse(localStorage.getItem(KEY)||'null');if(w&&w.v===1){window.__work=w;
  IDS.forEach(id=>{const e=$(id);if(!e||!(id in w.f)||id==='roomsCSE'||id==='roomsCSM')return;if(e.type==='checkbox')e.checked=!!w.f[id];else if(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===w.f[id]))e.value=w.f[id]});
  if(Array.isArray(w.rooms)&&w.rooms.length){rooms.length=0;w.rooms.forEach(r=>rooms.push({room:String(r.room||''),capacity:Math.max(1,parseInt(r.capacity)||1),block:r.block||BLOCKS[1],floor:r.floor||FLOORS[1],off:!!r.off}));roomTable()}
