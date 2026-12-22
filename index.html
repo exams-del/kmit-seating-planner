@@ -184,7 +184,7 @@ button{min-height:42px;padding:10px 14px}
 <div class="field"><label for="mpHt">Hall ticket number</label><input id="mpHt" placeholder="e.g. 23BD1A05D8" autocapitalize="characters" autocomplete="off"></div>
 <div class="field"><label for="mpName">Student name</label><input id="mpName"></div>
 <div class="field" style="grid-column:1/-1"><div id="mpFound" class="small" style="font-weight:650"></div></div>
-<div class="field"><label for="mpSubject">Subject</label><input id="mpSubject"></div>
+<div class="field" style="grid-column:1/-1"><label for="mpPick">Subject (dropdown — fills subject, code, date and session)</label><select id="mpPick"><option value="">— enter the hall ticket first, or pick any exam —</option></select></div><div class="field"><label for="mpSubject">Subject</label><input id="mpSubject"></div>
 <div class="field"><label for="mpCode">Subject code</label><input id="mpCode" placeholder="e.g. 233AE"></div>
 <div class="field"><label for="mpDate">Date of exam</label><input id="mpDate" type="date"></div>
 <div class="field"><label for="mpSess">Session</label><select id="mpSess"><option>FN</option><option>AN</option></select></div>
@@ -966,13 +966,26 @@ function findStudent(ht){ht=ht.trim().toUpperCase();if(!ht)return null;let name=
 function find(){let ht=g('mpHt').value.trim().toUpperCase();g('mpHt').value=ht;let f=g('mpFound');if(ht.length<10){f.textContent='';return}
  let r=findStudent(ht),reg=window.regOfHt?regOfHt(ht):'';if(reg)g('mpReg').value=reg;else if(!g('mpReg').value)try{g('mpReg').value=g('examReg').value}catch(e){}
  if(r){g('mpName').value=r.name;let ex=g('mpExam').value,mine=r.seat.filter(x=>ex&&x.indexOf(ex.split('|')[1])===0);f.textContent='Found: '+r.name+(r.seat.length?' · seated: '+r.seat.slice(0,4).join('; ')+(r.seat.length>4?' …':''):'')}else f.textContent='Not found in the loaded rosters or sessions. Type the name.'}
-g('mpHt').oninput=find;
+let PICKS=[];
+function nmOf(x){return x.subName||((typeof MASTER!=='undefined'&&MASTER.find(m=>m.code&&m.code===x.subCode))||{}).name||x.subCode||''}
+function buildPick(ht,auto){let all=[],mine=[];sessKeys().forEach(k=>{let a=sessionAllocations[k]||{},e=a.exam||{},q=k.split('|'),b=+q[2]||0,st=null,rm='';((a.rooms)||[]).forEach(r=>(r.students||[]).forEach(x=>{if(ht&&String(x.ht).toUpperCase()===ht){st=x;rm=r.room}}));
+ let sub='',code='';try{sub=examSubject(e,b)||''}catch(x){}try{code=(e.subCode&&String(e.subCode).trim())||(window.findSubjectCode?findSubjectCode(sub):'')||''}catch(x){}
+ if(st&&st._sup===true){sub=nmOf(st)||sub;code=st.subCode||code}
+ let o={k,date:q[0],sess:q[1],b,sub,code,room:rm,ys:st&&st.ys||'',type:e.type||'',seated:!!st};all.push(o);if(st)mine.push(o)});
+ let L=ht&&mine.length?mine:all;PICKS=L;let p=g('mpPick');
+ p.innerHTML='<option value="">'+(ht&&mine.length?'— '+mine.length+' exam(s) for this student —':(ht?'— not seated in any session; all exams —':'— pick an exam —'))+'</option>'+L.map((o,i)=>'<option value="'+i+'">'+E(FD(o.date)+' · '+o.sess+' · '+(o.sub||'(no subject)')+(o.code?' ('+o.code+')':'')+(o.room?' · room '+o.room:''))+'</option>').join('');
+ if(auto&&ht&&mine.length===1){p.value='0';applyPick()}}
+function applyPick(){let o=PICKS[+g('mpPick').value];if(!o)return;g('mpSubject').value=o.sub;g('mpCode').value=o.code;g('mpDate').value=o.date;g('mpSess').value=o.sess;g('mpExam').value=o.k;
+ let e=(sessionAllocations[o.k]||{}).exam||{};g('mpExamName').value=examName(e.type||'',o.date);
+ let m=/\b(IV|III|II|I)\s*YEAR\s*(II|I)\s*SEM/i.exec(o.ys||'');if(m){g('mpYr').value=m[1].toUpperCase();g('mpSem').value=m[2].toUpperCase()}else{try{g('mpYr').value=g('examYear').value;g('mpSem').value=g('examSem').value}catch(x){}}}
+g('mpPick').onchange=applyPick;
+g('mpHt').oninput=function(){find();buildPick(g('mpHt').value.trim().toUpperCase().length>=10?g('mpHt').value.trim().toUpperCase():'',true)};
 function ruleSync(){let o=g('mpRule').value==='other';g('mpRuleNoBox').style.display=o?'':'none';if(!o){g('mpPun').value=R1A.pun;g('mpRuleTxt').value='Section 1(A) Rule: '+R1A.txt}}
 g('mpRule').onchange=function(){ruleSync();if(this.value==='other'){g('mpPun').value='';g('mpRuleTxt').value=''}};
 function nextSerial(){let yy=((g('mpDate').value||new Date().toISOString()).slice(2,4));let mx=0;S.cases.forEach(c=>{let m=/(\d{3})$/.exec(c.serial||'');if(m)mx=Math.max(mx,+m[1])});return yy+'001'+String(mx+1).padStart(3,'0')}
 function form(){return{ht:g('mpHt').value.trim().toUpperCase(),name:g('mpName').value.trim(),reg:g('mpReg').value.trim(),subject:g('mpSubject').value.trim(),code:g('mpCode').value.trim(),date:g('mpDate').value,sess:g('mpSess').value,yr:g('mpYr').value,sem:g('mpSem').value,exam:g('mpExamName').value.trim(),nature:g('mpNature').value.trim(),inv:g('mpInv').value.trim(),rule:g('mpRule').value==='other'?(g('mpRuleNo').value.trim()||'?'):'1.A',pun:g('mpPun').value.trim(),ruleTxt:g('mpRuleTxt').value.trim(),serial:g('mpSerial').value.trim()}}
 function setForm(c){g('mpHt').value=c.ht;g('mpName').value=c.name;g('mpReg').value=c.reg;g('mpSubject').value=c.subject;g('mpCode').value=c.code;g('mpDate').value=c.date;g('mpSess').value=c.sess;g('mpYr').value=c.yr;g('mpSem').value=c.sem;g('mpExamName').value=c.exam;g('mpNature').value=c.nature;g('mpInv').value=c.inv;let o=c.rule!=='1.A';g('mpRule').value=o?'other':'1.A';g('mpRuleNo').value=o?c.rule:'';g('mpRuleNoBox').style.display=o?'':'none';g('mpPun').value=c.pun;g('mpRuleTxt').value=c.ruleTxt;g('mpSerial').value=c.serial;g('mpFound').textContent=''}
-function clearForm(){edit=null;['mpHt','mpName','mpSubject','mpCode','mpNature','mpInv','mpRuleNo','mpSerial','mpReg','mpExamName'].forEach(i=>g(i).value='');g('mpDate').value='';g('mpExam').value='';g('mpRule').value='1.A';ruleSync();g('mpFound').textContent='';g('mpAdd').textContent='Add case'}
+function clearForm(){edit=null;['mpHt','mpName','mpSubject','mpCode','mpNature','mpInv','mpRuleNo','mpSerial','mpReg','mpExamName'].forEach(i=>g(i).value='');g('mpDate').value='';g('mpExam').value='';buildPick('',false);g('mpRule').value='1.A';ruleSync();g('mpFound').textContent='';g('mpAdd').textContent='Add case'}
 g('mpClear').onclick=()=>{clearForm();g('mpMsg').textContent=''};
 g('mpAdd').onclick=function(){let c=form(),miss=[];[['ht','hall ticket'],['name','student name'],['subject','subject'],['code','subject code'],['date','exam date'],['nature','nature of malpractice'],['pun','punishment']].forEach(p=>{if(!c[p[0]])miss.push(p[1])});if(miss.length){g('mpMsg').textContent='Fill: '+miss.join(', ')+'.';return}
  if(!c.reg)c.reg=window.regOfHt?regOfHt(c.ht):'';if(!c.serial)c.serial=nextSerial();
@@ -1015,7 +1028,7 @@ function printKinds(kinds){let cs=S.cases.filter(c=>c.sel!==false);if(!cs.length
  window.addEventListener('afterprint',fin,{once:true});window.print();setTimeout(fin,1500)}
 g('mpPrintAll').onclick=()=>printKinds(['circular','mom','order','form']);
 document.querySelectorAll('[data-mpp]').forEach(b=>b.onclick=()=>printKinds([b.dataset.mpp]));
-window.mpOpen=function(){load();fillExams();render()};
+window.mpOpen=function(){load();fillExams();buildPick(g('mpHt').value.trim().toUpperCase().length>=10?g('mpHt').value.trim().toUpperCase():'',false);render()};
 window.__mpBuild=BUILD;window.__mpState=()=>S;
 load();ruleSync();render();
 })();
