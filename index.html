@@ -1085,7 +1085,7 @@ function buildPick(ht,auto){let all=[],mine=[];sessKeys().forEach(k=>{let a=sess
 }}catch(x){}
  let o={k,date:q[0],sess:q[1],b,sub,code,room:rm,ys:st&&st.ys||'',type:e.type||'',seated:!!st};all.push(o);if(st)mine.push(o)});
  let L=ht&&mine.length?mine:all;PICKS=L;let p=g('mpPick');
- p.innerHTML='<option value="">'+(ht&&mine.length?'— '+mine.length+' exam(s) for this student —':(ht?'— not seated in any session; all exams —':'— pick an exam —'))+'</option>'+L.map((o,i)=>'<option value="'+i+'">'+E(FD(o.date)+' · '+o.sess)+'</option>').join('');
+ p.innerHTML='<option value="">'+(ht&&mine.length?'— '+mine.length+' exam(s) for this student —':(ht?'— not seated in any session; all exams —':'— pick an exam —'))+'</option>'+L.map((o,i)=>'<option value="'+i+'">'+E(FD(o.date)+' · '+o.sess+(ht&&mine.length&&o.sub?' · '+o.sub+(o.code?' ('+o.code+')':''):''))+'</option>').join('');
  if(auto&&ht&&mine.length===1){p.value='0';applyPick()}}
 function applyPick(){let o=PICKS[+g('mpPick').value];if(!o)return;g('mpSubject').value=o.sub;g('mpCode').value=o.code;g('mpDate').value=o.date;g('mpSess').value=o.sess;g('mpExam').value=o.k;
  let e=(sessionAllocations[o.k]||{}).exam||{};g('mpExamName').value=examName(e.type||'',o.date);expFill();
