@@ -188,7 +188,37 @@ nav.steps button{flex:0 0 auto!important;min-width:0!important;white-space:nowra
 nav.steps button .ic{width:16px;height:16px}
 }
 </style>
-</head><body class="locked">
+<style id="navhide">
+#navToggle{position:fixed;z-index:40;width:36px;height:36px;border-radius:10px;border:1px solid #d5dbe5;background:#fff;color:#0b2a4a;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(11,42,74,.12);transition:left .3s ease,transform .2s,background .2s}
+#navToggle:hover{background:#eaf1fb;transform:scale(1.06)}#navToggle svg{width:18px;height:18px;transition:transform .3s}
+body.navhide #navToggle svg{transform:rotate(180deg)}
+[data-step].on{animation:stepIn .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+nav.steps button{position:relative;overflow:hidden}
+nav.steps button:active{transform:scale(.97)}
+@media screen and (min-width:900px){
+#navToggle{top:14px;left:192px}body.navhide #navToggle{left:12px}
+nav.steps{transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .25s}
+body>header,main{transition:margin-left .32s cubic-bezier(.2,.7,.2,1)}
+body.navhide nav.steps{transform:translateX(-105%);opacity:0;pointer-events:none}
+body.navhide>header,body.navhide main{margin-left:0}
+body.navhide>header{padding-left:56px}
+}
+@media screen and (max-width:899px){
+#navToggle{bottom:16px;left:14px;width:42px;height:42px;border-radius:50%;background:#0b2a4a;color:#fff;border-color:#0b2a4a;box-shadow:0 6px 16px rgba(11,42,74,.35)}
+#navToggle:hover{background:#12406f}
+nav.steps{transition:max-height .3s ease,opacity .25s,padding .3s;max-height:80px}
+body.navhide nav.steps{max-height:0;opacity:0;padding-top:0;padding-bottom:0;overflow:hidden;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style id="chipnav">
+@media screen and (min-width:900px){
+nav.steps{padding-bottom:84px}
+#sbChip{left:12px!important;right:auto!important;bottom:12px!important;width:212px;max-width:212px!important;box-sizing:border-box;border-radius:12px!important;padding:9px 12px!important;line-height:1.45;word-break:break-word;box-shadow:0 4px 14px rgba(11,42,74,.25);transition:left .32s cubic-bezier(.2,.7,.2,1),transform .3s}
+body.navhide #sbChip{left:auto!important;right:10px!important;width:auto;max-width:70vw!important}
+}
+@media screen and (max-width:899px){#sbChip{bottom:70px!important}}
+</style></head><body class="locked">
 <div id="authWrap"><div class="authbox"><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="authsub">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div>
 <form id="authLogin" autocomplete="off"><h2>Sign in</h2><div class="field"><label for="authUser">User name</label><input id="authUser" value="Admin" readonly autocomplete="username"></div><div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="linkbtn" id="toChange">Change password</button></div></form>
 <form id="authChange" autocomplete="off" hidden><h2>Change password</h2><div class="field"><label for="chUser">User name</label><input id="chUser" value="Admin" readonly></div><div class="field"><label for="chOld">Current password</label><input id="chOld" type="password"></div><div class="field"><label for="chNew">New password (min 6 characters)</label><input id="chNew" type="password"></div><div class="field"><label for="chNew2">Confirm new password</label><input id="chNew2" type="password"></div><div class="actions"><button type="submit">Update password</button><button type="button" class="linkbtn" id="chCancel">Cancel</button></div></form>
@@ -1212,4 +1242,9 @@ ldS();ldB();
 <script id="navjs">(function(){var nav=document.getElementById('steps');if(!nav)return;
 function sync(){nav.querySelectorAll('.sg').forEach(function(g){var on=!!g.querySelector('button.on');g.classList.toggle('has-on',on);if(on&&!g.classList.contains('open')&&!g.dataset.m){g.classList.add('open');g.querySelector('.sgl').setAttribute('aria-expanded','true')}})}
 nav.querySelectorAll('.sgl').forEach(function(h){function t(){var g=h.parentNode,o=!g.classList.contains('open');g.classList.toggle('open',o);h.setAttribute('aria-expanded',o);g.dataset.m=o?'':'1'}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
-new MutationObserver(sync).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});sync()})();</script></body></html>
+new MutationObserver(sync).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});sync()})();</script><script id="navhidejs">(function(){var K='kmitNavHide',b=document.createElement('button');b.id='navToggle';b.type='button';b.className='screen-only';b.title='Hide / show menu  ( [ )';b.setAttribute('aria-label','Toggle menu');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';document.body.appendChild(b);
+function set(h){document.body.classList.toggle('navhide',h);try{localStorage.setItem(K,h?'1':'')}catch(e){}}
+try{if(localStorage.getItem(K)==='1')document.body.classList.add('navhide')}catch(e){}
+b.onclick=function(){set(!document.body.classList.contains('navhide'))};
+document.addEventListener('keydown',function(e){if(e.key==='['&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')){set(!document.body.classList.contains('navhide'))}});
+document.addEventListener('click',function(e){if(innerWidth<900&&e.target.closest&&e.target.closest('#steps button'))setTimeout(function(){set(true)},250)})})();</script></body></html>
