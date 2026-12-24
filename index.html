@@ -767,7 +767,7 @@ if(c)m=pool.find(x=>mNorm(x.code)===c)||L.find(x=>mNorm(x.code)===c);
 if(!m)m=pool.find(x=>mNorm(x.name)===n)||pool.find(x=>x.abbr&&mNorm(x.abbr)===n);
 if(!m&&n.length<=6){let ys=mNorm(r.ys),p2=pool.filter(x=>(!ys||!x.ys||mNorm(x.ys)===ys)&&ini(x.name)===n);if(p2.length===1)m=p2[0]}
 return m&&m.name&&mNorm(m.name).length>n.length?m.name.toUpperCase():r.name}catch(e){return r.name}}
-function buildMasterTT(){let k=$('examKind').value,sup=k==='SUPPLEMENTARY',both=k==='BOTH',L=[],hasReg=new Set(MASTER.filter(r=>r.kind==='Regular').map(r=>r.date+'|'+r.sess)),hasSup=new Set(MASTER.filter(r=>r.kind==='Supply').map(r=>r.date+'|'+r.sess));
+window.fullSubj=fullSubj;function buildMasterTT(){let k=$('examKind').value,sup=k==='SUPPLEMENTARY',both=k==='BOTH',L=[],hasReg=new Set(MASTER.filter(r=>r.kind==='Regular').map(r=>r.date+'|'+r.sess)),hasSup=new Set(MASTER.filter(r=>r.kind==='Supply').map(r=>r.date+'|'+r.sess));
 if(!sup)MASTER.filter(r=>r.kind==='Regular').forEach(r=>L.push({date:r.date,sess:r.sess,subject:fullSubj(r)+(both&&hasSup.has(r.date+'|'+r.sess)?' (+ supply)':''),ai:r.bc==='66'||r.bc==='67',examType:'EXTERNAL',reg:r.reg,kind:'Regular',bc:r.bc,sheet:'Master'}));
 if(sup||both){let g=new Map();MASTER.filter(r=>r.kind==='Supply'&&!(both&&hasReg.has(r.date+'|'+r.sess))).forEach(r=>{let q=r.date+'|'+r.sess;if(!g.has(q))g.set(q,{date:r.date,sess:r.sess,n:new Set(),g:new Set()});g.get(q).n.add(fullSubj(r));g.get(q).g.add(r.reg)});g.forEach(o=>L.push({date:o.date,sess:o.sess,subject:[...o.n].join(' / '),ai:false,examType:'SUPPLEMENTARY',reg:[...o.g].join(', '),kind:'Supply',sheet:'Master'}))}
 const rk=x=>x==='FN'?0:1;L.sort((a,b)=>a.date.localeCompare(b.date)||rk(a.sess)-rk(b.sess)||String(a.bc||'').localeCompare(String(b.bc||'')));
@@ -1077,9 +1077,15 @@ function nmOf(x){return x.subName||((typeof MASTER!=='undefined'&&MASTER.find(m=
 function buildPick(ht,auto){let all=[],mine=[];sessKeys().forEach(k=>{let a=sessionAllocations[k]||{},e=a.exam||{},q=k.split('|'),b=+q[2]||0,st=null,rm='';((a.rooms)||[]).forEach(r=>(r.students||[]).forEach(x=>{if(ht&&String(x.ht).toUpperCase()===ht){st=x;rm=r.room}}));
  let sub='',code='';try{sub=examSubject(e,b)||''}catch(x){}try{code=(e.subCode&&String(e.subCode).trim())||(window.findSubjectCode?findSubjectCode(sub):'')||''}catch(x){}
  if(st&&st._sup===true){sub=nmOf(st)||sub;code=st.subCode||code}
+ try{if(ht&&st){let bc=ht.slice(6,8),rg=(st.reg||(typeof regOfHt==='function'?regOfHt(ht):'')||''),sup=st._sup===true,M=(typeof MASTER!=='undefined'?MASTER:[]).filter(m=>m.date===q[0]&&m.sess===q[1]&&m.bc===bc&&m.kind===(sup?'Supply':'Regular'));
+  if(M.length>1&&rg){let M2=M.filter(m=>m.reg===rg);if(M2.length)M=M2}
+  if(sup&&M.length>1){let n=mNorm(sub),c0=mNorm(code),M3=M.filter(m=>(c0&&mNorm(m.code)===c0)||mNorm(m.name)===n||(m.abbr&&mNorm(m.abbr)===n));if(M3.length)M=M3}
+  let m=M[0],orig=code;if(m&&m.name){sub=fullSubj(Object.assign({},m,{reg:m.reg||rg}))||sub;code=m.code||(orig&&orig!==m.abbr?orig:'')}
+  let SM=JSON.parse(localStorage.getItem('kmitSubjMaster')||'[]');if(SM.length&&sub){let n=mNorm(sub),h=SM.find(x=>x.reg===rg&&(!x.bc||x.bc===bc)&&mNorm(x.name)===n)||SM.find(x=>mNorm(x.name)===n&&(!x.bc||x.bc===bc));if(h){if(!code)code=h.code;if(h.name)sub=h.name}}
+}}catch(x){}
  let o={k,date:q[0],sess:q[1],b,sub,code,room:rm,ys:st&&st.ys||'',type:e.type||'',seated:!!st};all.push(o);if(st)mine.push(o)});
  let L=ht&&mine.length?mine:all;PICKS=L;let p=g('mpPick');
- p.innerHTML='<option value="">'+(ht&&mine.length?'— '+mine.length+' exam(s) for this student —':(ht?'— not seated in any session; all exams —':'— pick an exam —'))+'</option>'+L.map((o,i)=>'<option value="'+i+'">'+E(FD(o.date)+' · '+o.sess+' · '+(o.sub||'(no subject)')+(o.code?' ('+o.code+')':'')+(o.room?' · room '+o.room:''))+'</option>').join('');
+ p.innerHTML='<option value="">'+(ht&&mine.length?'— '+mine.length+' exam(s) for this student —':(ht?'— not seated in any session; all exams —':'— pick an exam —'))+'</option>'+L.map((o,i)=>'<option value="'+i+'">'+E(FD(o.date)+' · '+o.sess)+'</option>').join('');
  if(auto&&ht&&mine.length===1){p.value='0';applyPick()}}
 function applyPick(){let o=PICKS[+g('mpPick').value];if(!o)return;g('mpSubject').value=o.sub;g('mpCode').value=o.code;g('mpDate').value=o.date;g('mpSess').value=o.sess;g('mpExam').value=o.k;
  let e=(sessionAllocations[o.k]||{}).exam||{};g('mpExamName').value=examName(e.type||'',o.date);expFill();
@@ -1155,7 +1161,39 @@ g('rcApply').onclick=function(){let a=current(),m=g('rcMsg');if(!a){m.textConten
  if(other){r.room=other.room;r.block=other.block;r.floor=other.floor;r.capacity=other.capacity;other.room=old.room;other.block=old.block;other.floor=old.floor;other.capacity=old.capacity;m.textContent='Swapped '+old.room+' and '+nn+'. Reprint both rooms.'}
  else{let lib=rooms.find(x=>String(x.room).trim().toLowerCase()===nn.toLowerCase());r.room=nn;r.block=blk;r.floor=flr;if(lib&&lib.capacity)r.capacity=lib.capacity;if(r.students.length>r.capacity){m.textContent='Room '+nn+' now has capacity '+r.capacity+' but '+r.students.length+' students. Check it.'}else m.textContent='Room '+old.room+' changed to '+nn+'. Students not moved. Reprint that room.'}
  try{saveStore()}catch(e){}try{showReport(activeTab)}catch(e){}fill()};
-['sessPick','tabs'].forEach(id=>{let e=g(id);if(e)e.addEventListener('change',()=>setTimeout(fill,50))});document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#steps button,#nextBtn,#backBtn,#tabs'))setTimeout(fill,80)});fill();window.__rcFill=fill})();</script>
+['sessPick','tabs'].forEach(id=>{let e=g(id);if(e)e.addEventListener('change',()=>setTimeout(fill,50))});document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#steps button,#nextBtn,#backBtn,#tabs'))setTimeout(fill,80)});fill();window.__rcFill=fill})();</script><div class="card screen-only" id="rrBox" data-step="5"><h3 style="margin:0 0 6px;font-size:15px">Restore rooms from a printed notice</h3><div class="small" style="margin-bottom:8px">Use this when the rooms of a saved session were changed and you still have the old printout. Type one line per room: <b>room | floor | ranges</b>, ranges separated by commas, a range written <b>FROM-TO</b>, a single student alone. Block defaults to B - BLOCK; add it as a 4th part to change it. The students of the session chosen above are re-seated exactly as in the printout. Nothing changes unless every student is matched. Below is your 28-12-2026 AN notice; clear it for other sessions.</div>
+<textarea id="rrTxt" rows="14" style="width:100%;font-family:monospace;font-size:12px">406 | THIRD FLOOR | 25BD1A6601-25BD1A660Q
+204 | FIRST FLOOR | 25BD1A660R-25BD1A661L
+301 | SECOND FLOOR | 25BD1A661M-25BD1A662C
+303A | SECOND FLOOR | 25BD1A662D-25BD1A6634
+203 | FIRST FLOOR | 25BD1A6635-25BD1A663V
+304 | SECOND FLOOR | 25BD1A663W-25BD1A664L
+303B | SECOND FLOOR | 25BD1A664M-25BD1A665C
+401 | THIRD FLOOR | 25BD1A665D-25BD1A6664
+403 | THIRD FLOOR | 25BD1A6665-25BD1A666W
+404 | THIRD FLOOR | 25BD1A666X-25BD1A667U
+408 | THIRD FLOOR | 25BD1A667V-25BD1A668W
+206 | FIRST FLOOR | 25BD1A668X-25BD1A669P
+405 | THIRD FLOOR | 25BD1A669Q-25BD1A669X, 25BD1A66K1-25BD1A66K2, 26BD5A6601-26BD5A6615
+402 | THIRD FLOOR | 26BD5A6617-26BD5A6636, 21BD1A05CT, 22BD1A0584, 23BD1A05CL-23BD1A05DX
+302 | SECOND FLOOR | 21BD1A1281, 23BD1A12A9, 23BD1A664V-23BD1A665H, 24BD1A054F-24BD1A05HJ, 24BD1A6687-24BD1A669T, 24BD5A0528-24BD5A0530, 24BD5A1214, 25BD5A0520</textarea>
+<div class="actions" style="margin-top:6px"><button type="button" class="secondary" id="rrCheck">Check</button><button type="button" id="rrApply">Restore these rooms</button></div><div id="rrMsg" class="small" style="margin-top:6px;font-weight:650;white-space:pre-line" role="status"></div></div>
+<script id="rrjs">(function(){const g=id=>document.getElementById(id);
+function parse(){let out=[],bad=[];g('rrTxt').value.split(/\n/).forEach((ln,i)=>{ln=ln.trim();if(!ln)return;let p=ln.split('|').map(x=>x.trim());if(p.length<3){bad.push('Line '+(i+1)+': needs room | floor | ranges');return}
+ let fl=FLOORS.find(f=>f.toLowerCase()===p[1].toLowerCase()||f.toLowerCase().startsWith(p[1].toLowerCase()));if(!fl){bad.push('Line '+(i+1)+': floor "'+p[1]+'" not recognised');return}
+ let bl=BLOCKS[1];if(p[3]){bl=BLOCKS.find(b=>b.replace(/\s/g,'').toLowerCase()===p[3].replace(/\s/g,'').toLowerCase())||p[3]}
+ let rg=p[2].split(',').map(x=>x.trim().toUpperCase()).filter(Boolean).map(x=>{let m=x.split(/\s*[-–]\s*/);return m.length>=2?[m[0],m[m.length-1]]:[x,x]});out.push({room:p[0],floor:fl,block:bl,rg})});return{out,bad}}
+function run(apply){let m=g('rrMsg'),a=current();if(!a){m.textContent='Pick a saved day / session above first.';return}let P=parse();if(P.bad.length){m.textContent=P.bad.join('\n');return}
+ let pool=[];a.rooms.forEach(r=>r.students.forEach(s=>pool.push(s)));let used=new Set(),res=[],dup=[];
+ P.out.forEach(L=>{let st=[];L.rg.forEach(([f,t])=>{pool.filter(s=>{let h=String(s.ht).toUpperCase();return h>=f&&h<=t}).sort((x,y)=>String(x.ht).localeCompare(String(y.ht))).forEach(s=>{if(used.has(s.ht))dup.push(s.ht);else{used.add(s.ht);st.push(s)}})});res.push({L,st})});
+ let miss=pool.filter(s=>!used.has(s.ht));let lines=res.map(x=>x.L.room+': '+x.st.length+' students').join('\n');
+ let head='Session has '+pool.length+' students; printout restores '+used.size+'.\n';
+ if(miss.length||dup.length){m.textContent=head+(miss.length?miss.length+' student(s) not in any room: '+miss.slice(0,12).map(s=>s.ht).join(', ')+'\n':'')+(dup.length?'Listed twice: '+dup.slice(0,12).join(', ')+'\n':'')+'Nothing was changed. Fix the lines and try again.\n'+lines;return}
+ if(!apply){m.textContent=head+'All students matched. Click "Restore these rooms" to apply.\n'+lines;return}
+ let old=a.rooms;a.rooms=res.map((x,i)=>{let b=old.find(r=>String(r.room).trim().toLowerCase()===x.L.room.toLowerCase())||{},lib=rooms.find(r=>String(r.room).trim().toLowerCase()===x.L.room.toLowerCase())||{};return Object.assign({},b,{room:x.L.room,block:x.L.block,floor:x.L.floor,capacity:Math.max(lib.capacity||b.capacity||0,x.st.length),idx:i,students:x.st})});
+ try{saveStore()}catch(e){}try{showReport(activeTab)}catch(e){}try{window.__rcFill&&window.__rcFill()}catch(e){}m.textContent=head+'Rooms restored from the printout.\n'+lines}
+g('rrCheck').onclick=()=>run(false);g('rrApply').onclick=()=>run(true)})();</script>
+
 <script id="refjs">document.getElementById("refreshApp").onclick=function(){try{if(window.__flushWork)window.__flushWork()}catch(e){}var u=location.pathname+"?r="+Date.now();location.replace(u)};</script><script id="smtbjs">
 (function(){
 const g=id=>document.getElementById(id),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
