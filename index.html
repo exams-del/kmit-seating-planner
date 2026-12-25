@@ -309,7 +309,7 @@ async function count(path){try{let r=await window.sbApi(path,{headers:{Prefer:'c
 const FD=d=>d?d.split('-').reverse().join('-'):'';
 window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morning':h<17?'Good afternoon':'Good evening',who='';try{who=JSON.parse(localStorage.getItem('kmitSb_auth')).email||''}catch(e){}
  g('hmHi').textContent=gr+'. Welcome to the KMIT Exam Tools';g('hmDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- let on=typeof window.sbApi==='function';g('hmChips').innerHTML='<span class="hm-chip '+(on?'ok':'bad')+'">'+(on?'Connected to server':'Server not connected')+'</span>'+(who?'<span class="hm-chip">'+E(who)+'</span>':'');
+ const paint=function(){let on=typeof window.sbApi==='function';g('hmChips').innerHTML='<span class="hm-chip '+(on?'ok':'bad')+'">'+(on?'Connected to server':'Server not connected')+'</span>'+(who?'<span class="hm-chip">'+E(who)+'</span>':'');};paint();if(window.__hmT)clearInterval(window.__hmT);let _n=0;window.__hmT=setInterval(function(){_n++;if(!document.getElementById('hmChips')||_n>40){clearInterval(window.__hmT);return}paint()},750);
  let keys=Object.keys(typeof sessionAllocations!=='undefined'?sessionAllocations:{}),seated=0;keys.forEach(k=>(sessionAllocations[k].rooms||[]).forEach(r=>seated+=(r.students||[]).length));
  let sm=[];try{sm=JSON.parse(localStorage.getItem('kmitSubjMaster')||'[]')}catch(e){}let regs=new Set(sm.map(x=>x.reg)),mp=0;try{mp=(JSON.parse(localStorage.getItem('kmitMalpractice')||'{}').cases||[]).length}catch(e){}
  let mt=0;try{mt=(typeof MASTER!=='undefined'?MASTER.length:0)}catch(e){}
