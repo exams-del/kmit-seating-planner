@@ -6,6 +6,46 @@
 .exam-title{font-family:'Times New Roman',Times,serif;font-weight:bold;font-size:16px;text-align:center;margin:6px 0}.m2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-family:'Times New Roman',Times,serif;font-weight:bold;font-size:14px;margin:6px 0}.m2 .mr{font-size:16px;text-align:right;white-space:nowrap}.invh{height:95px}.absr td{height:28px}@media print{.room.nrp,.room.sp{height:318mm;display:flex;flex-direction:column;box-sizing:border-box}.nr-g{flex:1;min-height:0}.room.sp>:not(.sp-g),.room.nrp>:not(.nr-g){flex:none}.note{line-height:1.5;margin:8px 0;clear:both}.sp-t td{height:36px!important;vertical-align:middle;text-align:left}.sp-t{border-spacing:8px;border-collapse:separate}.nr{height:100%}.nr td{vertical-align:middle}body.land .room.nrp{height:304mm}body.land .room{zoom:.62}body.land .nb{zoom:.7}body.land .room.sp{zoom:1;height:184mm;display:flex;flex-direction:column}.sp-g{flex:1;min-height:0}.sp-t{height:100%}body.land .sp-t td{font-size:14px;vertical-align:middle}}.hd>div{flex:1;min-width:0;container-type:inline-size}.statline{font-family:'Times New Roman',Times,serif;font-size:13px;margin:6px 0}.nr td{height:22px;white-space:nowrap}.nr td:last-child{white-space:normal}.nr th{font-size:10px}.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{height:64px;width:auto;object-fit:contain}.nb{font-family:'Bell MT',Georgia,serif;color:#000;text-align:center}.nb-college{font-size:20px;font-size:3.85cqw;font-weight:bold;white-space:nowrap}.nb-sub{font-size:16px;font-weight:bold}.nb-title{font-size:17px;font-weight:bold;margin-top:6px}.nb table{margin-top:10px;font-size:16pt;font-family:'Times New Roman',Times,serif;line-height:1.3}.nb th,.nb td{border:1px solid #000;text-align:center;padding:4px 7px}.nb th{background:#fff;color:#000;font-size:14pt}.nb tbody tr{background:#fff!important}.nb .nb-b{font-weight:bold;white-space:nowrap}.nb .nb-l{text-align:left}.nb .nb-room{font-size:16pt;font-weight:bold}.nb .nb-ht{font-size:16pt;font-weight:bold}.nb+.nb{margin-top:18px}
 @media(max-width:760px){.grid,.stats{grid-template-columns:1fr 1fr}header{padding:18px}.roomgrid{grid-template-columns:1fr}}
 @media print{body{background:#fff}header,.setup,.room-config,.tabs,.toolbar-actions,.screen-only,.stats.overviewStats{display:none!important}main{margin:0;padding:0;max-width:none}.results{border:0;box-shadow:none;padding:0}.room{break-inside:avoid;break-after:page;border:1px solid #888;margin-bottom:10px;border-radius:0}.room:last-child{break-after:auto}.nb{break-inside:auto}.nb+.nb{break-before:page}.nb tr{break-inside:avoid}.nb table{font-size:16pt;font-family:'Times New Roman',Times,serif;line-height:1.22;margin-top:6px}.nb th,.nb td{padding:2px 7px}.nb th{font-size:14pt}.nb .nb-room{font-size:16pt}.nb .nb-ht{font-size:16pt}.logo{height:46px}.room{padding:6px;zoom:.88}.room table{line-height:1.2}.room th,.room td{padding:2px 5px}.ft td{padding:3px 6px}.absr td{height:20px}.invh{height:48px}.sigline{margin-top:18px}.official-head{padding:2px 0 4px;margin-bottom:4px}.official-title{margin:4px 0 6px}.roomgrid{display:block}.room table{font-size:11px}th,td{padding:4px}.official-head .college{font-size:19px;font-size:3.85cqw}.noticeboard .notice-row{break-inside:avoid}.print-only{display:block}}
+/* KMIT institutional redesign v2 — CSS-only layer. Functional markup and scripts remain untouched. */
+:root{--brand-950:#10243e;--brand-900:#143456;--brand-800:#1b4774;--brand-700:#245d96;--accent:#2d6cdf;--canvas:#f4f7fb;--ink:#1b2b40;--muted:#718096;--stroke:#e3eaf2;--panel:#fff;--radius:15px;--elev:0 8px 26px rgba(16,36,62,.055)}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:var(--canvas);color:var(--ink);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.55}
+body>header{position:relative;margin:0 0 0 270px;min-height:132px;padding:24px 34px 22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;background:linear-gradient(112deg,#10243e 0%,#163d64 62%,#225989 100%);box-shadow:0 5px 18px rgba(16,36,62,.13)}
+body>header h1{font-family:inherit;font-size:clamp(19px,2vw,25px);font-weight:800;letter-spacing:.025em;line-height:1.25}
+body>header .sub{margin-top:5px;color:#dbe8f6;font-size:11px;letter-spacing:.13em}
+body>header .aff{color:#b8cbe0;font-size:10px;letter-spacing:.035em}
+body>header .appname{margin-top:11px;color:#c5d9ef;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+body>header .userbar{position:absolute;right:24px;top:16px;padding:6px 10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.09);color:#eaf2fb;font-size:11px;backdrop-filter:blur(8px)}
+body>header .userbar button{padding:5px 8px;font-size:11px;background:transparent;color:#fff;border:0;box-shadow:none}
+main{max-width:none;margin:0 0 0 270px;padding:24px 30px 42px;display:block}
+nav.steps{position:fixed;z-index:30;left:0;top:0;bottom:0;width:250px;overflow-y:auto;overscroll-behavior:contain;padding:24px 14px 30px;background:#fff;border-right:1px solid var(--stroke);box-shadow:5px 0 24px rgba(16,36,62,.045);border-radius:0}
+nav.steps:before{content:"KMIT EXAM PORTAL";display:block;padding:5px 11px 18px;color:#8a9bb0;font-size:10px;font-weight:850;letter-spacing:.16em}
+.sg{margin:0 0 12px}.sgl{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;color:#8190a4;font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.sgl .chev{width:13px;height:13px;opacity:.65}
+.sgb{padding:0 0 0 5px}.sgi{margin:2px 0 0 8px;padding-left:8px;border-left:1px solid #e8edf4}.sgi button,nav.steps button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;margin:2px 0;padding:10px 11px;border:1px solid transparent;border-radius:9px;background:transparent;color:#42566f;box-shadow:none;font-size:12px;font-weight:650;transition:background .15s,color .15s,border-color .15s}
+nav.steps button .ic{width:16px;height:16px;flex:none;opacity:.75}.sgi button:hover,nav.steps button:hover{background:#f2f6fb;color:#1d4f83;transform:none;box-shadow:none}.sgi button.on,nav.steps button.on{background:#eaf2fd;color:#174f89;border-color:#dce9fa;font-weight:800;box-shadow:inset 3px 0 #2d6cdf}
+#status{margin:0 0 18px;padding:12px 15px;border:1px solid #dce8f7;border-left:4px solid #397bd1;border-radius:11px;background:#f5f9ff;color:#345b83;font-size:12px}
+.card{padding:21px 22px;margin:0 0 18px;border:1px solid var(--stroke);border-radius:var(--radius);background:var(--panel);box-shadow:var(--elev);transition:box-shadow .18s,border-color .18s}
+.card:hover{border-color:#d8e2ee;box-shadow:0 10px 30px rgba(16,36,62,.07)}
+.card h2{display:flex;align-items:center;gap:10px;margin:0 0 17px;color:#183a5d;font-size:16px;font-weight:800;letter-spacing:-.015em}
+.card h2:before{content:"";display:block;width:4px;height:18px;flex:none;border-radius:8px;background:linear-gradient(180deg,#4b91ee,#205b9b)}
+h3{color:#234766;font-size:14px}.small,.caption{color:var(--muted)}
+.grid{gap:14px}.field label{margin-bottom:6px;color:#53677e;font-size:11px;font-weight:800;letter-spacing:.025em}
+.field input,.field textarea,.field select,.sessbar select,.actions select{min-height:42px;padding:10px 12px;border:1px solid #d4deea;border-radius:9px;background:#fff;color:#1b2f47;font:inherit;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus,.field select:focus,#hmQ:focus,.sessbar select:focus{outline:0;border-color:#75a3e2;box-shadow:0 0 0 3px rgba(45,108,223,.13)}
+button{border-radius:9px;padding:10px 15px;background:linear-gradient(115deg,#2c6bd1,#2056a5);color:#fff;font-weight:750;box-shadow:0 3px 9px rgba(35,94,173,.14);transition:filter .15s,transform .15s,box-shadow .15s}
+button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 15px rgba(35,94,173,.18)}button:active{transform:translateY(0)}button.secondary,.tab{border:1px solid #dfe7f0;background:#f0f4f9;color:#35516e;box-shadow:none}button.secondary:hover,.tab:hover{background:#e8eff7;box-shadow:none}button.danger{border:1px solid #f2dada;background:#fff2f2;color:#a33333;box-shadow:none}button.linkbtn{box-shadow:none}
+.actions{gap:9px;margin-top:15px}.stats{gap:12px}.stat{min-height:92px;padding:15px 16px;border:1px solid #e2eaf3;border-radius:12px;background:linear-gradient(145deg,#fff,#f5f8fc)}.stat b{color:#174a7d;font-size:25px;font-weight:850;letter-spacing:-.04em}.stat span{color:#7a8ba0;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+table{font-size:12px}th{background:#edf3f9;color:#35516e;font-size:10px;font-weight:850;letter-spacing:.05em;text-transform:uppercase}th,td{padding:9px 10px;border-color:#e3eaf2}tbody tr:nth-child(even){background:#f9fbfd}
+.notice{border:1px solid #dce8f7;border-left:4px solid #397bd1;border-radius:10px;background:#f5f9ff;color:#345b83;padding:12px 15px}
+.tabs{gap:7px}.tab{padding:9px 13px;border-radius:9px}.tab.active{border-color:#1d5798;background:#1d5798;color:white;box-shadow:0 3px 10px rgba(29,87,152,.16)}
+.room{border:1px solid #e1e8f0;border-radius:12px;box-shadow:0 4px 14px rgba(20,43,74,.035)}
+#homeCard{overflow:hidden;padding:0;border:1px solid #dfe7f0}#homeCard .hm-hero{padding:27px 27px 24px;background:radial-gradient(circle at 90% 0%,rgba(116,174,244,.25),transparent 35%),linear-gradient(115deg,#102b4e,#1b4d80);color:#fff}#homeCard .hm-hero h2{margin:0 0 5px;color:#fff;font-size:25px}#homeCard .hm-hero h2:before{display:none}#homeCard .hm-hero p{margin:0;color:#c6d9ee;font-size:13px}#homeCard .hm-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}#homeCard .hm-chip{padding:6px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.12);color:#f3f8ff;font-size:11px}#homeCard .hm-h{margin:21px 21px 8px;color:#8091a7;font-size:10px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}#homeCard .hm-box{margin:0 21px 5px;border-color:#e3eaf2;border-radius:11px;box-shadow:none}#homeCard #hmQ{min-height:45px}#homeCard .hm-acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 21px}#homeCard .hm-act{display:flex;min-height:130px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:14px 13px;border:1px solid #e0e8f1;border-radius:11px;background:#fff;color:#21415f;text-align:left;white-space:normal;box-shadow:0 3px 10px rgba(20,43,74,.035)}#homeCard .hm-act:hover{border-color:#bcd2ed;background:#f8fbff;transform:translateY(-2px)}#homeCard .hm-act svg{width:22px;height:22px;color:#2c69b5}#homeCard .hm-act b{font-size:12px;line-height:1.4}#homeCard .hm-act small{color:#75879c;font-size:10.5px;line-height:1.45}#homeCard>#hmSess{margin-bottom:20px}#homeCard .hm-row{padding:12px 2px}#homeCard .hm-date{color:#234c77}
+#authWrap .authbox{border:1px solid #e2e9f1;border-radius:18px;box-shadow:0 22px 70px rgba(8,28,52,.22)}#authWrap .authbox h1{font-family:inherit;font-size:18px;font-weight:850;letter-spacing:.015em}
+@media(max-width:1150px){#homeCard .hm-acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){body>header{margin:0;min-height:0;padding:20px 18px 17px;align-items:center;text-align:center}body>header .userbar{position:static;margin-top:13px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}main{margin:0;padding:15px 16px 32px}nav.steps{position:sticky;top:0;bottom:auto;left:auto;width:100%;max-height:none;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:8px;margin:0 0 14px;border:1px solid var(--stroke);border-radius:12px;background:rgba(255,255,255,.97);box-shadow:0 4px 16px rgba(16,36,62,.07);backdrop-filter:blur(12px)}nav.steps:before{display:none}.sg{display:flex;align-items:center;flex:none;margin:0}.sgl{display:none}.sgb{display:flex;gap:5px;padding:0}.sgi{display:flex;gap:5px;margin:0;padding:0;border:0}.sgi button{width:auto;white-space:nowrap;padding:9px 11px;font-size:11px}.sgi button .ic{display:none}#homeCard .hm-acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){body>header{padding:17px 12px 15px}body>header h1{font-size:17px}body>header .aff{font-size:9px}body>header .appname{font-size:9px}main{padding:11px 10px 25px}.card{padding:14px;border-radius:12px;margin-bottom:12px}.card h2{font-size:14px;margin-bottom:13px}.grid,.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:78px;padding:11px}.stat b{font-size:21px}.field input,.field textarea,.field select{font-size:16px}.actions button{flex:1 1 auto}nav.steps{top:0;padding:6px;margin-bottom:11px;border-radius:10px}#homeCard .hm-hero{padding:20px 16px}#homeCard .hm-hero h2{font-size:21px}#homeCard .hm-h{margin:17px 13px 7px}#homeCard .hm-box{margin:0 13px 5px}#homeCard .hm-acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 13px}#homeCard .hm-act{min-height:112px;padding:11px 10px}#homeCard .hm-act b{font-size:11px}#homeCard .hm-act small{font-size:10px}}
+@media print{body,body>header{background:#fff!important;box-shadow:none!important}body>header{margin:0!important;color:#000!important}body>header .sub,body>header .aff,body>header .appname{color:#000!important}main{margin:0!important;padding:0!important;display:block!important}nav.steps{display:none!important}.card{box-shadow:none!important;border-radius:0!important}}
+
 </style><style id="seatfix">
 /* Seating plan: smaller boxes, clear gaps, no overlap with footer */
 .room.sp .sp-t{border-spacing:12px 14px!important;border-collapse:separate!important;width:100%;table-layout:fixed}
@@ -218,74 +258,7 @@ nav.steps{padding-bottom:84px}
 body.navhide #sbChip{left:auto!important;right:10px!important;width:auto;max-width:70vw!important}
 }
 @media screen and (max-width:899px){#sbChip{bottom:70px!important}}
-</style><style id="kmit-ui-refresh">
-/* KMIT UI refresh — presentation layer only; existing IDs, controls and workflows are preserved. */
-:root{
-  --navy:#102b4e;--blue:#2463d7;--bg:#f4f7fb;--line:#e1e8f0;--text:#172b45;--muted:#6b7d93;
-  --nv:#102b4e;--nvb:#2463d7;--nvl:#edf4ff;--surface:#fff;--shadow:0 10px 30px rgba(20,43,74,.055);
-}
-html{scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#f7f9fc 0,#f2f6fb 55%,#f7f9fc 100%);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.005em}
-body>header{background:linear-gradient(118deg,#0d2542 0%,#153b67 58%,#1e5489 100%);padding:24px 28px 20px;box-shadow:0 5px 22px rgba(10,35,65,.14);text-align:left;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-body>header h1{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(19px,2vw,25px);font-weight:800;letter-spacing:.035em}
-body>header .sub{font-size:12px;letter-spacing:.11em;margin-top:6px;color:#dce9f8}
-body>header .aff{font-size:11px;color:#c3d4e8;letter-spacing:.035em}
-body>header .appname{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b9d2ef;margin-top:13px}
-body>header .userbar{top:12px;right:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;color:#edf5ff;backdrop-filter:blur(8px)}
-main{max-width:1500px;padding:0 26px;margin:25px auto 36px}
-@media screen and (min-width:900px){body>header,main{margin-left:260px}nav.steps{width:246px;padding:19px 13px;background:#fff;border-right:1px solid #e4ebf3;box-shadow:5px 0 24px rgba(17,42,72,.045)}nav.steps::before{content:"KMIT EXAM PORTAL";font-size:12px;letter-spacing:.13em;color:#8a9bb0;font-weight:800;padding:10px 10px 15px;margin-bottom:13px}.sg{margin-bottom:8px}.sgl{font-size:10px;letter-spacing:.14em;padding:9px 10px}.sgi{margin-left:8px;padding-left:7px;border-left:1px solid #e7edf5}nav.steps button{padding:10px 11px;font-size:13px;border-radius:9px}nav.steps button.on{background:linear-gradient(100deg,#123a68,#1f5ca2);box-shadow:0 5px 12px rgba(25,77,135,.16)}}
-.card{background:var(--surface);border:1px solid #e4eaf2;border-radius:16px;padding:21px;margin-bottom:18px;box-shadow:var(--shadow);transition:box-shadow .18s,border-color .18s}
-.card h2{font-size:17px;font-weight:800;letter-spacing:-.015em;color:#173554;margin:0 0 17px;display:flex;align-items:center;gap:10px}
-.card h2:before{content:"";width:4px;height:19px;border-radius:5px;background:linear-gradient(180deg,#2f78e4,#174b87);display:inline-block;flex:none}
-h3{color:#1b3b5e}
-.small,.caption{color:#71839a}
-.notice{background:#f0f6ff;border:1px solid #dceaff;border-left:3px solid #4c8ce5;color:#31577f;border-radius:10px;padding:12px 14px;line-height:1.55}
-.grid{gap:14px}
-.field label{font-size:12px;color:#52677f;font-weight:750;letter-spacing:.015em;margin-bottom:7px}
-.field input,.field textarea,.field select,.sessbar select,.actions select{border:1px solid #d4deea;border-radius:10px;background:#fff;color:#1c324d;padding:10px 12px;min-height:41px;transition:border-color .15s,box-shadow .15s}
-.field input:focus,.field textarea:focus,.field select:focus,#hmQ:focus,.sessbar select:focus{outline:none;border-color:#6a9ce5;box-shadow:0 0 0 3px rgba(56,123,218,.13)}
-button{border-radius:10px;padding:10px 15px;font-weight:700;letter-spacing:.005em;background:linear-gradient(115deg,#2463d7,#1e55b4);box-shadow:0 3px 8px rgba(36,99,215,.13);transition:transform .15s,box-shadow .15s,filter .15s}
-button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 14px rgba(36,99,215,.17)}
-button:active{transform:translateY(0)}
-button.secondary,.tab{background:#edf3fa;color:#284866;border:1px solid #dfe8f2;box-shadow:none}
-button.secondary:hover,.tab:hover{background:#e4eef9;box-shadow:none}
-button.danger{background:#fff0f0;color:#a33131;border:1px solid #f6d6d6;box-shadow:none}
-button.linkbtn{box-shadow:none}
-.actions{gap:9px;margin-top:15px}
-.stats{gap:12px}
-.stat{background:linear-gradient(145deg,#fbfdff,#f3f7fc);border:1px solid #e2eaf4;border-radius:13px;padding:15px 16px;min-height:90px}
-.stat b{font-size:25px;color:#173f6c;font-weight:800;letter-spacing:-.04em}
-.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#778ba3}
-.room{border:1px solid #e1e8f0;border-radius:13px;box-shadow:0 4px 14px rgba(20,43,74,.04)}
-table{font-size:12.5px}th{background:#eff4fa;color:#294966;font-size:11px;letter-spacing:.035em;text-transform:uppercase}th,td{padding:9px 10px;border-color:#e2e9f1}tbody tr:nth-child(even){background:#f9fbfd}
-.tabs{gap:7px}.tab{border-radius:9px;padding:9px 13px}.tab.active{background:#1b579f;color:white;border-color:#1b579f;box-shadow:0 3px 9px rgba(27,87,159,.16)}
-#status{border-radius:10px}
-#homeCard{padding:0;overflow:hidden;border:1px solid #e0e8f2}
-#homeCard .hm-hero{padding:25px 25px 23px;background:radial-gradient(circle at 90% 0%,rgba(116,174,244,.28),transparent 35%),linear-gradient(115deg,#102b4e,#1b4d80);color:#fff}
-#homeCard .hm-hero h2{color:#fff;font-size:24px;margin:0 0 5px;letter-spacing:-.025em}
-#homeCard .hm-hero h2:before{display:none}
-#homeCard .hm-hero p{color:#c6d9ee;margin:0;font-size:13px}
-#homeCard .hm-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-#homeCard .hm-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#f3f8ff;border-radius:999px;padding:6px 11px;font-size:11px}
-#homeCard .hm-h{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#8192a8;font-weight:800;margin:21px 20px 8px}
-#homeCard .hm-box{margin:0 20px 5px;border-color:#e3eaf2;border-radius:12px;box-shadow:none}
-#homeCard #hmQ{min-height:45px}
-#homeCard .hm-acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 20px}
-#homeCard .hm-act{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;min-height:135px;padding:15px 13px;text-align:left;background:#fff;color:#21415f;border:1px solid #e0e8f1;box-shadow:0 3px 10px rgba(20,43,74,.035);white-space:normal}
-#homeCard .hm-act:hover{background:#f8fbff;border-color:#bcd2ed;transform:translateY(-2px)}
-#homeCard .hm-act svg{width:23px;height:23px;color:#2c69b5}
-#homeCard .hm-act b{font-size:13px;line-height:1.35}
-#homeCard .hm-act small{font-size:11px;color:#75879c;line-height:1.4}
-#homeCard>#hmSess{margin-bottom:20px}
-#homeCard .hm-row{padding:12px 2px}
-#homeCard .hm-date{color:#234c77}
-@media(max-width:1100px){#homeCard .hm-acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:899px){main{padding:0 16px;margin:17px auto 28px}body>header{min-height:0;padding:19px 16px 17px;text-align:center}body>header .userbar{position:static;margin-top:13px;display:inline-flex;align-items:center;gap:8px}nav.steps{border:1px solid #e3eaf2;border-radius:12px;padding:7px;background:rgba(255,255,255,.94);box-shadow:0 4px 15px rgba(20,43,74,.05);top:6px}nav.steps button{border-radius:9px;background:#f1f5fa;border:1px solid #e5ebf3}nav.steps button.on{background:#174b83;color:#fff;border-color:#174b83}.sgl{display:none}}
-@media(max-width:640px){main{padding:0 10px;margin:12px auto 25px}.card{padding:14px;border-radius:13px;margin-bottom:13px}.card h2{font-size:15px;margin-bottom:13px}.stats{gap:8px}.stat{padding:11px;min-height:80px}.stat b{font-size:21px}#homeCard .hm-hero{padding:20px 17px}#homeCard .hm-hero h2{font-size:21px}#homeCard .hm-h{margin:17px 14px 7px}#homeCard .hm-box{margin:0 14px 5px}#homeCard .hm-acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 14px}#homeCard .hm-act{min-height:118px;padding:12px 10px}#homeCard .hm-act b{font-size:12px}#homeCard .hm-act small{font-size:10.5px}nav.steps{margin:0 0 12px;top:4px}nav.steps button{font-size:12px;padding:9px 11px!important}}
-@media print{body,body>header{background:#fff!important;box-shadow:none!important}body>header{color:#000!important}body>header .sub,body>header .aff,body>header .appname{color:#000!important}main{margin:0!important;padding:0!important}.card{box-shadow:none;border-radius:0}}
-
-</style>
-</head><body class="locked">
+</style></head><body class="locked">
 <div id="authWrap"><div class="authbox"><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="authsub">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div>
 <form id="authLogin" autocomplete="off"><h2>Sign in</h2><div class="field"><label for="authUser">User name</label><input id="authUser" value="Admin" readonly autocomplete="username"></div><div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="linkbtn" id="toChange">Change password</button></div></form>
 <form id="authChange" autocomplete="off" hidden><h2>Change password</h2><div class="field"><label for="chUser">User name</label><input id="chUser" value="Admin" readonly></div><div class="field"><label for="chOld">Current password</label><input id="chOld" type="password"></div><div class="field"><label for="chNew">New password (min 6 characters)</label><input id="chNew" type="password"></div><div class="field"><label for="chNew2">Confirm new password</label><input id="chNew2" type="password"></div><div class="actions"><button type="submit">Update password</button><button type="button" class="linkbtn" id="chCancel">Cancel</button></div></form>
