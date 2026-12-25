@@ -218,7 +218,74 @@ nav.steps{padding-bottom:84px}
 body.navhide #sbChip{left:auto!important;right:10px!important;width:auto;max-width:70vw!important}
 }
 @media screen and (max-width:899px){#sbChip{bottom:70px!important}}
-</style></head><body class="locked">
+</style><style id="kmit-ui-refresh">
+/* KMIT UI refresh — presentation layer only; existing IDs, controls and workflows are preserved. */
+:root{
+  --navy:#102b4e;--blue:#2463d7;--bg:#f4f7fb;--line:#e1e8f0;--text:#172b45;--muted:#6b7d93;
+  --nv:#102b4e;--nvb:#2463d7;--nvl:#edf4ff;--surface:#fff;--shadow:0 10px 30px rgba(20,43,74,.055);
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f7f9fc 0,#f2f6fb 55%,#f7f9fc 100%);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:.005em}
+body>header{background:linear-gradient(118deg,#0d2542 0%,#153b67 58%,#1e5489 100%);padding:24px 28px 20px;box-shadow:0 5px 22px rgba(10,35,65,.14);text-align:left;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body>header h1{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(19px,2vw,25px);font-weight:800;letter-spacing:.035em}
+body>header .sub{font-size:12px;letter-spacing:.11em;margin-top:6px;color:#dce9f8}
+body>header .aff{font-size:11px;color:#c3d4e8;letter-spacing:.035em}
+body>header .appname{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b9d2ef;margin-top:13px}
+body>header .userbar{top:12px;right:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;color:#edf5ff;backdrop-filter:blur(8px)}
+main{max-width:1500px;padding:0 26px;margin:25px auto 36px}
+@media screen and (min-width:900px){body>header,main{margin-left:260px}nav.steps{width:246px;padding:19px 13px;background:#fff;border-right:1px solid #e4ebf3;box-shadow:5px 0 24px rgba(17,42,72,.045)}nav.steps::before{content:"KMIT EXAM PORTAL";font-size:12px;letter-spacing:.13em;color:#8a9bb0;font-weight:800;padding:10px 10px 15px;margin-bottom:13px}.sg{margin-bottom:8px}.sgl{font-size:10px;letter-spacing:.14em;padding:9px 10px}.sgi{margin-left:8px;padding-left:7px;border-left:1px solid #e7edf5}nav.steps button{padding:10px 11px;font-size:13px;border-radius:9px}nav.steps button.on{background:linear-gradient(100deg,#123a68,#1f5ca2);box-shadow:0 5px 12px rgba(25,77,135,.16)}}
+.card{background:var(--surface);border:1px solid #e4eaf2;border-radius:16px;padding:21px;margin-bottom:18px;box-shadow:var(--shadow);transition:box-shadow .18s,border-color .18s}
+.card h2{font-size:17px;font-weight:800;letter-spacing:-.015em;color:#173554;margin:0 0 17px;display:flex;align-items:center;gap:10px}
+.card h2:before{content:"";width:4px;height:19px;border-radius:5px;background:linear-gradient(180deg,#2f78e4,#174b87);display:inline-block;flex:none}
+h3{color:#1b3b5e}
+.small,.caption{color:#71839a}
+.notice{background:#f0f6ff;border:1px solid #dceaff;border-left:3px solid #4c8ce5;color:#31577f;border-radius:10px;padding:12px 14px;line-height:1.55}
+.grid{gap:14px}
+.field label{font-size:12px;color:#52677f;font-weight:750;letter-spacing:.015em;margin-bottom:7px}
+.field input,.field textarea,.field select,.sessbar select,.actions select{border:1px solid #d4deea;border-radius:10px;background:#fff;color:#1c324d;padding:10px 12px;min-height:41px;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus,.field select:focus,#hmQ:focus,.sessbar select:focus{outline:none;border-color:#6a9ce5;box-shadow:0 0 0 3px rgba(56,123,218,.13)}
+button{border-radius:10px;padding:10px 15px;font-weight:700;letter-spacing:.005em;background:linear-gradient(115deg,#2463d7,#1e55b4);box-shadow:0 3px 8px rgba(36,99,215,.13);transition:transform .15s,box-shadow .15s,filter .15s}
+button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 14px rgba(36,99,215,.17)}
+button:active{transform:translateY(0)}
+button.secondary,.tab{background:#edf3fa;color:#284866;border:1px solid #dfe8f2;box-shadow:none}
+button.secondary:hover,.tab:hover{background:#e4eef9;box-shadow:none}
+button.danger{background:#fff0f0;color:#a33131;border:1px solid #f6d6d6;box-shadow:none}
+button.linkbtn{box-shadow:none}
+.actions{gap:9px;margin-top:15px}
+.stats{gap:12px}
+.stat{background:linear-gradient(145deg,#fbfdff,#f3f7fc);border:1px solid #e2eaf4;border-radius:13px;padding:15px 16px;min-height:90px}
+.stat b{font-size:25px;color:#173f6c;font-weight:800;letter-spacing:-.04em}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#778ba3}
+.room{border:1px solid #e1e8f0;border-radius:13px;box-shadow:0 4px 14px rgba(20,43,74,.04)}
+table{font-size:12.5px}th{background:#eff4fa;color:#294966;font-size:11px;letter-spacing:.035em;text-transform:uppercase}th,td{padding:9px 10px;border-color:#e2e9f1}tbody tr:nth-child(even){background:#f9fbfd}
+.tabs{gap:7px}.tab{border-radius:9px;padding:9px 13px}.tab.active{background:#1b579f;color:white;border-color:#1b579f;box-shadow:0 3px 9px rgba(27,87,159,.16)}
+#status{border-radius:10px}
+#homeCard{padding:0;overflow:hidden;border:1px solid #e0e8f2}
+#homeCard .hm-hero{padding:25px 25px 23px;background:radial-gradient(circle at 90% 0%,rgba(116,174,244,.28),transparent 35%),linear-gradient(115deg,#102b4e,#1b4d80);color:#fff}
+#homeCard .hm-hero h2{color:#fff;font-size:24px;margin:0 0 5px;letter-spacing:-.025em}
+#homeCard .hm-hero h2:before{display:none}
+#homeCard .hm-hero p{color:#c6d9ee;margin:0;font-size:13px}
+#homeCard .hm-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+#homeCard .hm-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#f3f8ff;border-radius:999px;padding:6px 11px;font-size:11px}
+#homeCard .hm-h{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#8192a8;font-weight:800;margin:21px 20px 8px}
+#homeCard .hm-box{margin:0 20px 5px;border-color:#e3eaf2;border-radius:12px;box-shadow:none}
+#homeCard #hmQ{min-height:45px}
+#homeCard .hm-acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 20px}
+#homeCard .hm-act{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;min-height:135px;padding:15px 13px;text-align:left;background:#fff;color:#21415f;border:1px solid #e0e8f1;box-shadow:0 3px 10px rgba(20,43,74,.035);white-space:normal}
+#homeCard .hm-act:hover{background:#f8fbff;border-color:#bcd2ed;transform:translateY(-2px)}
+#homeCard .hm-act svg{width:23px;height:23px;color:#2c69b5}
+#homeCard .hm-act b{font-size:13px;line-height:1.35}
+#homeCard .hm-act small{font-size:11px;color:#75879c;line-height:1.4}
+#homeCard>#hmSess{margin-bottom:20px}
+#homeCard .hm-row{padding:12px 2px}
+#homeCard .hm-date{color:#234c77}
+@media(max-width:1100px){#homeCard .hm-acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){main{padding:0 16px;margin:17px auto 28px}body>header{min-height:0;padding:19px 16px 17px;text-align:center}body>header .userbar{position:static;margin-top:13px;display:inline-flex;align-items:center;gap:8px}nav.steps{border:1px solid #e3eaf2;border-radius:12px;padding:7px;background:rgba(255,255,255,.94);box-shadow:0 4px 15px rgba(20,43,74,.05);top:6px}nav.steps button{border-radius:9px;background:#f1f5fa;border:1px solid #e5ebf3}nav.steps button.on{background:#174b83;color:#fff;border-color:#174b83}.sgl{display:none}}
+@media(max-width:640px){main{padding:0 10px;margin:12px auto 25px}.card{padding:14px;border-radius:13px;margin-bottom:13px}.card h2{font-size:15px;margin-bottom:13px}.stats{gap:8px}.stat{padding:11px;min-height:80px}.stat b{font-size:21px}#homeCard .hm-hero{padding:20px 17px}#homeCard .hm-hero h2{font-size:21px}#homeCard .hm-h{margin:17px 14px 7px}#homeCard .hm-box{margin:0 14px 5px}#homeCard .hm-acts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 14px}#homeCard .hm-act{min-height:118px;padding:12px 10px}#homeCard .hm-act b{font-size:12px}#homeCard .hm-act small{font-size:10.5px}nav.steps{margin:0 0 12px;top:4px}nav.steps button{font-size:12px;padding:9px 11px!important}}
+@media print{body,body>header{background:#fff!important;box-shadow:none!important}body>header{color:#000!important}body>header .sub,body>header .aff,body>header .appname{color:#000!important}main{margin:0!important;padding:0!important}.card{box-shadow:none;border-radius:0}}
+
+</style>
+</head><body class="locked">
 <div id="authWrap"><div class="authbox"><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="authsub">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div>
 <form id="authLogin" autocomplete="off"><h2>Sign in</h2><div class="field"><label for="authUser">User name</label><input id="authUser" value="Admin" readonly autocomplete="username"></div><div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="linkbtn" id="toChange">Change password</button></div></form>
 <form id="authChange" autocomplete="off" hidden><h2>Change password</h2><div class="field"><label for="chUser">User name</label><input id="chUser" value="Admin" readonly></div><div class="field"><label for="chOld">Current password</label><input id="chOld" type="password"></div><div class="field"><label for="chNew">New password (min 6 characters)</label><input id="chNew" type="password"></div><div class="field"><label for="chNew2">Confirm new password</label><input id="chNew2" type="password"></div><div class="actions"><button type="submit">Update password</button><button type="button" class="linkbtn" id="chCancel">Cancel</button></div></form>
