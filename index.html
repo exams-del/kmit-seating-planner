@@ -1499,6 +1499,7 @@ document.addEventListener('click',function(e){if(innerWidth<900&&e.target.closes
 }
 @media screen and (min-width:900px){body>header h1{padding-right:430px}}
 .kpclk{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.03em;margin-right:8px;padding-right:10px;border-right:1px solid rgba(255,255,255,.3)}.kpclk.big{display:block;margin:6px 0 2px;padding:0;border:0;font-size:26px;letter-spacing:.04em;color:#fff;opacity:.95}
+.kpfh{display:flex!important;align-items:center;gap:8px;user-select:none}.kpfh .kpcnt:empty{display:none}.kpfh .kpcnt{background:#e8eef7;color:#35516e;border-radius:999px;padding:0 8px;font-size:11px;font-weight:800;letter-spacing:0;line-height:18px}.kpfold{margin-left:auto;padding:3px 12px;border-radius:999px;font-size:11px;font-weight:750;background:#fff;color:#1d5798;border:1px solid #cfdcec;box-shadow:none;text-transform:none;letter-spacing:0}.kpfold.off{background:#1d5798;color:#fff;border-color:#1d5798}.kpcol{display:none!important}
 @media print{#kpBar,#kpToast,#kpBan,#kpHist,.kpbuild{display:none!important}}
 </style>
 <script id="kpjs">(function(){
@@ -1552,8 +1553,9 @@ function renderPlans(){var box=g('hmSess');if(!box||typeof sessionAllocations===
  box.innerHTML='<div class="kpchips">'+defs.map(function(d){return'<button type="button" data-f="'+d[0]+'" class="'+(d[0]===FILT?'on':'')+'">'+d[1]+' '+L.filter(d[2]).length+'</button>'}).join('')+'</div>'+(shown.length?shown.map(function(x){return'<div class="hm-row" data-k="'+E(x.k)+'" style="cursor:pointer;flex-wrap:wrap"><span class="hm-date">'+E(FD(x.d))+'</span><span class="hm-tag '+(x.s==='AN'?'an':'')+'">'+E(x.s)+'</span><span style="flex:1;min-width:140px">'+E(x.sub.length>60?x.sub.slice(0,58)+'…':x.sub||'—')+'</span><span class="small">'+x.n+' students · '+x.r+' rooms</span><div style="flex-basis:100%;padding-left:2px">'+x.tg.map(function(t){return'<span class="kptag '+t.c+'">'+E(t.t)+'</span>'}).join('')+'</div></div>'}).join(''):'<div class="hm-empty">'+(L.length?'No plans match this filter.':'No seating plans generated yet. Start with Master subjects, then the Timetable builder.')+'</div>');
  box.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){FILT=b.dataset.f;renderPlans()}});
  box.querySelectorAll('[data-k]').forEach(function(r){r.onclick=function(){var bt=document.querySelector('#steps button[data-go="5"]');if(bt)bt.click();setTimeout(function(){var p=g('sessPick');if(p){p.value=r.dataset.k;p.dispatchEvent(new Event('change',{bubbles:true}))}},60)}})}
+var _rp=renderPlans;renderPlans=function(){_rp();try{fold()}catch(e){}};
 var _ho=window.homeOpen;
-window.homeOpen=async function(){var r=_ho?await _ho.apply(this,arguments):0;try{renderPlans();buildLine()}catch(e){}return r};
+window.homeOpen=async function(){var r=_ho?await _ho.apply(this,arguments):0;try{renderPlans();buildLine();fold()}catch(e){}return r};
 function decorate(){var p=g('sessPick');if(!p||typeof sessionAllocations==='undefined')return;[].forEach.call(p.options,function(o){var a=sessionAllocations[o.value];if(!a||o.dataset.kp)return;var P=jp('kmitPrinted',{})[o.value];o.textContent+=P?(P.sig!==sigL(a)?'  ⚠ changed after print':'  ✓ printed'):'  ● not printed';o.dataset.kp=1})}
 var _rs=window.renderSessPick;if(typeof _rs==='function')window.renderSessPick=function(){var r=_rs.apply(this,arguments);try{decorate()}catch(e){}return r};
 /* ---------- build line + integrity ---------- */
@@ -1567,11 +1569,20 @@ function watchStatus(){var s=g('status');if(!s)return;var last=s.textContent;new
 function countUp(){['total','roomCount','capacity','unassigned'].forEach(function(id){var b=g(id);if(!b)return;var shown=+b.textContent||0;new MutationObserver(function(){if(b.__kb)return;var to=+b.textContent;if(!isFinite(to)||to===shown||window.matchMedia('(prefers-reduced-motion:reduce)').matches){shown=isFinite(to)?to:shown;return}var from=shown,t0=performance.now();b.__kb=1;(function step(t){var p=Math.min(1,(t-t0)/450),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));b.textContent=v;if(p<1)requestAnimationFrame(step);else{shown=to;b.__kb=0}})(t0)}).observe(b,{childList:true,characterData:true})})}
 function syncBar(){if(window.kmitSyncReady)return;var b=document.createElement('div');b.id='kpBar';b.className='screen-only';document.body.appendChild(b);var n=0,iv=setInterval(function(){n++;if(window.kmitSyncReady||n>40){clearInterval(iv);b.remove()}},300)}
 function clk(){var d=new Date(),h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;var p=function(n){return(n<10?'0':'')+n};return p(h)+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' '+ap}
+var FOLD=['hmAttn','hmSess'];
+function fold(){var H=jp('kmitHmHide',{});FOLD.forEach(function(id){var box=g(id);if(!box)return;var h=box.previousElementSibling;if(!h||!/\bhm-h\b/.test(h.className))return;
+ if(!h.dataset.kpf){h.dataset.kpf=1;h.classList.add('kpfh');h.dataset.t=h.textContent;var b=document.createElement('button');b.type='button';b.className='kpfold';b.setAttribute('aria-expanded','true');h.appendChild(b);
+  var tg=function(){var hide=!box.classList.contains('kpcol');box.classList.toggle('kpcol',hide);if(!hide){box.style.animation='none';void box.offsetWidth;box.style.animation=''}var S=jp('kmitHmHide',{});S[id]=hide?1:0;try{localStorage.setItem('kmitHmHide',JSON.stringify(S))}catch(e){}paint()};
+  h.onclick=tg;b.onclick=function(e){e.stopPropagation();tg()};h.style.cursor='pointer';
+  if(H[id])box.classList.add('kpcol')}
+ paint();function paint(){var hide=box.classList.contains('kpcol'),b=h.querySelector('.kpfold'),n=box.querySelectorAll('.hm-row').length;
+  var cnt=h.querySelector('.kpcnt');if(!cnt){cnt=document.createElement('span');cnt.className='kpcnt';h.insertBefore(cnt,b)}cnt.textContent=n?String(n):'';
+  b.textContent=hide?'View':'Hide';b.setAttribute('aria-expanded',hide?'false':'true');b.className='kpfold'+(hide?' off':'')}})}
 function addClock(){var ub=document.querySelector('body>header .userbar');if(ub&&!g('kpClk1')){var c=document.createElement('span');c.id='kpClk1';c.className='kpclk';c.title='Current time';ub.insertBefore(c,ub.firstChild);ub.insertBefore(document.createTextNode(' '),c.nextSibling)}
  var hd=g('hmDate');if(hd&&!g('kpClk2')){var c2=document.createElement('span');c2.id='kpClk2';c2.className='kpclk big';hd.parentNode.insertBefore(c2,hd.nextSibling)}
  var t=clk();document.querySelectorAll('.kpclk').forEach(function(e){if(e.textContent!==t)e.textContent=t})}
 setInterval(function(){try{addClock()}catch(e){}},1000);
-function init(){addClock();addHistBtn();try{decorate()}catch(e){}watchChip();watchStatus();countUp();syncBar();if(g('hmSess')){try{renderPlans();buildLine()}catch(e){}}}
+function init(){addClock();addHistBtn();try{fold()}catch(e){}try{decorate()}catch(e){}watchChip();watchStatus();countUp();syncBar();if(g('hmSess')){try{renderPlans();buildLine()}catch(e){}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.__kmitEnd=1;window.__kmitBuild=BUILD;window.__kp={tagsFor:tagsFor,issues:issues,renderPlans:renderPlans};
 })();</script>
