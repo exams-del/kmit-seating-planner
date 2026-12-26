@@ -421,7 +421,7 @@ window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morni
  <div class="field"><label for="acFile">Upload academic calendar</label><input id="acFile" type="file" accept=".pdf,.xlsx,.xls,.csv"></div>
 </div>
 <p class="small"><b>Branch scope:</b> Common for all branches. No branch selection is required. Upload separate calendar records only when the regulation or semester calendar differs.</p>
-<div class="actions"><button type="button" id="acImport">Read calendar file</button><button type="button" class="secondary" id="acAdd">Add date manually</button><button type="button" class="secondary" id="acExport">Export calendar (Excel)</button></div>
+<div class="actions"><button type="button" id="acImport">Read calendar file</button><button type="button" class="secondary" id="acAdd">Add date manually</button><button type="button" class="secondary" id="acCheck">Check against timetable</button><button type="button" class="secondary" id="acExport">Export calendar (Excel)</button></div>
 <div id="acMsg" class="notice" role="status">No calendar uploaded yet. Upload a file to extract dates, or add entries manually.</div>
 <div style="overflow-x:auto;margin-top:12px"><table id="acTable"><thead><tr><th style="min-width:145px">Date</th><th style="min-width:190px">Event / activity</th><th style="min-width:150px">Category</th><th style="min-width:180px">Remarks</th><th>Remove</th></tr></thead><tbody id="acRows"><tr><td colspan="5" class="small">No calendar entries yet.</td></tr></tbody></table></div>
 <div class="actions"><button type="button" id="acSave">Save approved calendar</button><button type="button" class="secondary" id="acClear">Clear entries</button></div>
@@ -1079,7 +1079,7 @@ window.sbApi=api;
 /* ---- data sync ---- */
 async function pullAll(){let r=await api('/rest/v1/planner_store?select=key,value,version,updated_at,updated_by');if(!r.ok){let t=await r.text();throw new Error(r.status===401||r.status===403?'Your account is not on the staff list.':'Load failed ('+r.status+') '+t.slice(0,100))}
 let rows=await r.json(),changed=false;
-for(const row of rows){if(!KEYS.includes(row.key))continue;let local=localStorage.getItem(row.key),kv=V[row.key]||0;if(row.version===kv)continue;
+for(const row of rows){if(!KEYS.includes(row.key))continue;let local=localStorage.getItem(row.key),kv=V[row.key]||0;if(row.version===kv&&(local||row.value===''))continue;
 if(dirty.has(row.key)&&(local||'')!==row.value){if(confirm('"'+label(row.key)+'" was changed by '+(row.updated_by||'someone')+' while you also have unsaved changes here.\n\nOK = keep MY copy (overwrite theirs)\nCancel = take THEIR copy')){V[row.key]=row.version;continue}}
 if(row.value==='')_rem.call(localStorage,row.key);else _set.call(localStorage,row.key,row.value);V[row.key]=row.version;dirty.delete(row.key);changed=true}
 KEYS.forEach(k=>{if(!rows.some(x=>x.key===k)&&localStorage.getItem(k)!=null){V[k]=0;dirty.add(k)}});
