@@ -349,7 +349,7 @@ document.querySelectorAll('[data-go9]').forEach(b=>b.onclick=()=>{let t=document
 async function count(path){try{let r=await window.sbApi(path,{headers:{Prefer:'count=exact',Range:'0-0'}});let c=r.headers.get('content-range');return c?+c.split('/')[1]:null}catch(e){return null}}
 const FD=d=>d?d.split('-').reverse().join('-'):'';
 window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morning':h<17?'Good afternoon':'Good evening',who='';try{who=JSON.parse(localStorage.getItem('kmitSb_auth')).email||''}catch(e){}
- g('hmHi').textContent=gr+'. Welcome to the KMIT Exam Tools';g('hmDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ g('hmHi').textContent=gr+'. Welcome to the KMIT Exam Tools';g('hmDate').textContent=(d0=>d0.toLocaleDateString('en-IN',{weekday:'long'})+', '+String(d0.getDate()).padStart(2,'0')+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+d0.getFullYear())(new Date());
  const paint=function(){let on=typeof window.sbApi==='function';g('hmChips').innerHTML='<span class="hm-chip '+(on?'ok':'bad')+'">'+(on?'Connected to server':'Server not connected')+'</span>'+(who?'<span class="hm-chip">'+E(who)+'</span>':'');};paint();if(window.__hmT)clearInterval(window.__hmT);let _n=0;window.__hmT=setInterval(function(){_n++;if(!document.getElementById('hmChips')||_n>40){clearInterval(window.__hmT);return}paint()},750);
  let keys=Object.keys(typeof sessionAllocations!=='undefined'?sessionAllocations:{}),seated=0;keys.forEach(k=>(sessionAllocations[k].rooms||[]).forEach(r=>seated+=(r.students||[]).length));
  let sm=[];try{sm=JSON.parse(localStorage.getItem('kmitSubjMaster')||'[]')}catch(e){}let regs=new Set(sm.map(x=>x.reg)),mp=0;try{mp=(JSON.parse(localStorage.getItem('kmitMalpractice')||'{}').cases||[]).length}catch(e){}
@@ -911,14 +911,14 @@ goStep(9);
   list.sort((a,b)=>FS==='past'?b.x.date.localeCompare(a.x.date):(a.x.date||'9').localeCompare(b.x.date||'9'));
   let nxt=all.filter(r=>r.st.k==='up'&&r.x.date&&(FY<0||r.y===FY)&&r.x.category==='Examination').sort((a,b)=>a.x.date.localeCompare(b.x.date))[0];
   let h='<div class="acbar"><div class="acchips">'+[-1,1,2,3,4,0].map(y=>{let n=all.filter(r=>y<0||r.y===y).length;return `<button type="button" class="acchip${FY===y?' on':''}" data-y="${y}">${y<0?'All':YN[y]} <b>${n}</b></button>`}).join('')+'</div><div class="acseg">'+[['up','Upcoming',cu],['past','Past',cp],['all','All',byY.length]].map(a=>`<button type="button" class="${FS===a[0]?'on':''}" data-s="${a[0]}">${a[1]} <b>${a[2]}</b></button>`).join('')+'</div></div>';
-  if(nxt)h+=`<div class="acnext"><span>Next exam event</span><b>${esc(nxt.x.event.replace(/^KR\d+\s+[IV]+\s*\/\s*[IV]+:\s*/,''))}</b><em>${new Date(U(nxt.x.date)).getUTCDate()} ${MON[new Date(U(nxt.x.date)).getUTCMonth()]} ${nxt.x.date.slice(0,4)} · ${nxt.st.t}${yrOf(nxt.x)?' · '+YN[yrOf(nxt.x)]:''}</em></div>`;
+  if(nxt)h+=`<div class="acnext"><span>Next exam event</span><b>${esc(nxt.x.event.replace(/^KR\d+\s+[IV]+\s*\/\s*[IV]+:\s*/,''))}</b><em>${nxt.x.date.slice(8,10)}-${nxt.x.date.slice(5,7)}-${nxt.x.date.slice(0,4)} · ${nxt.st.t}${yrOf(nxt.x)?' · '+YN[yrOf(nxt.x)]:''}</em></div>`;
   if(!entries.length)h+='<div class="acempty">No calendar entries yet. Read a calendar file or add a date.</div>';
   else if(!list.length)h+='<div class="acempty">'+(FS==='up'?'Nothing upcoming':FS==='past'?'Nothing completed yet':'No entries')+(FY>=0?' for '+YN[FY]:'')+'.</div>';
   let grp='';list.forEach(r=>{let x=r.x,i=r.i,s=semOf(x),g=(r.y?YN[r.y]+(s?' · '+(s===1?'I':'II')+' Sem':''):'General');
    if(g!==grp){grp=g;h+=`<div class="acgh">${esc(g)}</div>`}
    let d=x.date?new Date(U(x.date)):null,cls=CC[x.category]||'oth';
    if(x._e){h+=`<div class="accard edit"><div class="aced"><label>Date<input type="date" data-i="${i}" data-k="date" value="${x.date||''}"></label><label class="w2">Event<input data-i="${i}" data-k="event" value="${esc(x.event)}" placeholder="Event / activity"></label><label>Category<select data-i="${i}" data-k="category">${Object.keys(CC).map(c=>`<option ${x.category===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Year<select data-i="${i}" data-k="yr"><option value="">Auto</option>${[1,2,3,4].map(y=>`<option value="${y}" ${String(x.yr)===String(y)?'selected':''}>${YN[y]}</option>`).join('')}<option value="0" ${String(x.yr)==='0'?'selected':''}>General</option></select></label><label class="w2">Remarks<input data-i="${i}" data-k="remarks" value="${esc(x.remarks)}" placeholder="Optional"></label></div><div class="acact"><button type="button" data-done="${i}">Done</button><button type="button" class="danger" data-del="${i}">Remove</button></div></div>`;return}
-   h+=`<div class="accard ${r.st.k}"><div class="acdate">${d?`<b>${d.getUTCDate()}</b><span>${MON[d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}</span><small>${DOW[d.getUTCDay()]}</small>`:'<b>?</b>'}</div><div class="acbody"><div class="acev">${esc(x.event)||'<i>Untitled</i>'}</div><div class="acmeta"><span class="acpill ${cls}">${esc(x.category||'Other')}</span>${x.remarks?`<span class="acrem">${esc(x.remarks)}</span>`:''}</div></div><div class="acrt"><span class="acst ${r.st.k}">${r.st.t}</span><div class="acact"><button type="button" class="secondary" data-ed="${i}" aria-label="Edit">Edit</button><button type="button" class="danger" data-del="${i}" aria-label="Remove entry">×</button></div></div></div>`});
+   h+=`<div class="accard ${r.st.k}"><div class="acdate">${d?`<b>${d.getUTCDate()}</b><span>${String(d.getUTCMonth()+1).padStart(2,'0')}-${d.getUTCFullYear()}</span><small>${DOW[d.getUTCDay()]}</small>`:'<b>?</b>'}</div><div class="acbody"><div class="acev">${esc(x.event)||'<i>Untitled</i>'}</div><div class="acmeta"><span class="acpill ${cls}">${esc(x.category||'Other')}</span>${x.remarks?`<span class="acrem">${esc(x.remarks)}</span>`:''}</div></div><div class="acrt"><span class="acst ${r.st.k}">${r.st.t}</span><div class="acact"><button type="button" class="secondary" data-ed="${i}" aria-label="Edit">Edit</button><button type="button" class="danger" data-del="${i}" aria-label="Remove entry">×</button></div></div></div>`});
   v.innerHTML=h;
   v.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{FY=+b.dataset.y;render()});v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{FS=b.dataset.s;render()});
   v.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{entries[+b.dataset.ed]._e=1;render()});
@@ -941,7 +941,7 @@ goStep(9);
  $('acAdd').onclick=()=>add('','','Other','');
  $('acSave').onclick=()=>{entries.forEach(x=>delete x._e);entries=entries.filter(x=>x.date||x.event);if(entries.some(x=>!x.date||!x.event)){msg('Each saved entry needs both a date and an event name.',true);return}entries.sort((a,b)=>a.date.localeCompare(b.date));render();localStorage.setItem(KEY,JSON.stringify({academicYear:$('acYear').value.trim(),regulation:$('acReg').value,semester:$('acSem').value,calendarType:$('acType').value,version:$('acVersion').value,branchScope:'All branches',updatedAt:new Date().toISOString(),entries}));msg(`Saved ${entries.length} entries for ${$('acYear').value||'the selected academic year'} · ${$('acReg').value||'Regulation not specified'} · ${$('acSem').selectedOptions[0]?.text||'Semester not specified'} · all branches${window.sbApi?' (device copy and shared sync queued).':' on this device. Sign in to sync across staff.'}`)};
  $('acClear').onclick=()=>{if(!confirm('Clear all academic calendar entries from this screen?'))return;entries=[];render();msg('Entries cleared from the screen. Save to update the stored calendar.')};
- $('acExport').onclick=()=>{if(!entries.length){msg('There are no entries to export.',true);return}let wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(entries.map(x=>({Date:x.date,Event:x.event,Category:x.category,Remarks:x.remarks,Year:(yrOf(x)?YN[yrOf(x)]:'General')})));XLSX.utils.book_append_sheet(wb,ws,'Academic Calendar');XLSX.writeFile(wb,'KMIT_Academic_Calendar.xlsx')};
+ $('acExport').onclick=()=>{if(!entries.length){msg('There are no entries to export.',true);return}let wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(entries.map(x=>({Date:(x.date?x.date.slice(8,10)+'-'+x.date.slice(5,7)+'-'+x.date.slice(0,4):''),Event:x.event,Category:x.category,Remarks:x.remarks,Year:(yrOf(x)?YN[yrOf(x)]:'General')})));XLSX.utils.book_append_sheet(wb,ws,'Academic Calendar');XLSX.writeFile(wb,'KMIT_Academic_Calendar.xlsx')};
  $('acCheck').onclick=()=>{let tt=[];try{tt=Array.isArray(TT)?TT:[]}catch(e){}if(!tt.length){msg('Upload an exam timetable first, then run this check.',true);return}let blocked=new Map(entries.filter(x=>/holiday|vacation/i.test(x.category+' '+x.event)).map(x=>[x.date,x.event||x.category]));let hits=tt.filter(x=>{let d=dateISO(x.date||x.examDate);return d&&blocked.has(d)});if(hits.length){let lines=[...new Set(hits.map(x=>{let d=dateISO(x.date||x.examDate);return d+' — '+(blocked.get(d)||'Holiday / vacation')}))];msg('Potential calendar conflicts found: '+lines.join('; '),true)}else msg('No timetable dates matched entries categorized as Holiday or Vacation. This is a date-match check only; review the calendar and timetable manually.')};
  window.academicOpen=function(){try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){$('acYear').value=x.academicYear||'';$('acReg').value=x.regulation||'';$('acSem').value=x.semester||'';$('acType').value=x.calendarType||'Regular';$('acVersion').value=x.version||'Original';entries=Array.isArray(x.entries)?x.entries:[];render();msg(`${entries.length} saved entries loaded · ${x.academicYear||'year not specified'} · ${x.regulation||'regulation not specified'} · all branches. Review or update as needed.`)}}catch(e){msg('Saved calendar data could not be read.',true)}};
  window.academicOpen();
@@ -1716,6 +1716,25 @@ function linkAll(){let ch=0;calEntries().map(parseEv).filter(Boolean).forEach(p=
 window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
+<script id="ddmmjs">
+(function(){
+ const iso=s=>{s=String(s==null?'':s).trim();let m=/^(\d{1,2})[-\/. ](\d{1,2})[-\/. ](\d{4})$/.exec(s);if(m){let d=+m[1],mo=+m[2];if(d<1||d>31||mo<1||mo>12)return'';return m[3]+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0')}return/^\d{4}-\d{2}-\d{2}$/.test(s)?s:''};
+ const disp=v=>{let m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v||'');return m?m[3]+'-'+m[2]+'-'+m[1]:''};
+ const NV=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+ function enh(el){if(el.dataset.ddmm)return;el.dataset.ddmm='1';let cur=el.value;
+  el.type='text';el.placeholder='dd-mm-yyyy';el.maxLength=10;el.setAttribute('inputmode','numeric');el.autocomplete='off';
+  Object.defineProperty(el,'value',{configurable:true,get(){return iso(NV.get.call(el))},set(v){v=String(v==null?'':v);NV.set.call(el,disp(v)||(iso(v)?disp(iso(v)):''))}});
+  NV.set.call(el,disp(cur));
+  el.addEventListener('input',function(){let raw=NV.get.call(el);if(/[^\d\-\/. ]/.test(raw)){NV.set.call(el,raw.replace(/[^\d\-\/. ]/g,''));return}
+   if(/^\d+$/.test(raw)&&raw.length>=3){let d=raw;NV.set.call(el,d.length>4?d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4,8):d.slice(0,2)+'-'+d.slice(2))}
+   else if(/^\d{2}-\d{2}$/.test(raw)){NV.set.call(el,raw+'-')}
+   el.style.outline=''});
+  el.addEventListener('blur',function(){let raw=NV.get.call(el).trim();if(!raw){el.style.outline='';return}let v=iso(raw);if(v){NV.set.call(el,disp(v));el.style.outline=''}else el.style.outline='2px solid #dc2626'});
+ }
+ function scan(r){(r||document).querySelectorAll('input[type=date]').forEach(enh)}
+ scan();new MutationObserver(m=>{m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('input[type=date]'))enh(n);else if(n.querySelectorAll)scan(n)}}))}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 <script id="kpjs">(function(){
 var BUILD='2026-12-26.1',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
@@ -1734,7 +1753,7 @@ Storage.prototype.setItem=function(k,v){
    if(ch)_set.call(localStorage,'kmitSeatingHistory',JSON.stringify(h))}
  }catch(e){}}
  return _set.apply(this,arguments)};
-function fmtT(t){try{return new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+function fmtT(t){try{return (d0=>String(d0.getDate()).padStart(2,'0')+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+d0.getFullYear()+' '+d0.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}))(new Date(t))}catch(e){return''}}
 function openHist(){var p=g('sessPick'),k=p&&p.value;if(!k){alert('Pick a saved day / session first.');return}
  var L=(jp('kmitSeatingHistory',{})[k])||[],o=g('kpHist');if(o)o.remove();o=document.createElement('div');o.id='kpHist';o.className='screen-only';
  var rows=L.length?L.map(function(a,i){var n=0;(a.rooms||[]).forEach(function(r){n+=(r.s||[]).length});return'<div class="it"><div style="flex:1"><b>'+E(fmtT(a.savedAt))+'</b><div class="small">'+(a.rooms||[]).length+' rooms · '+n+' students · rooms: '+E((a.rooms||[]).map(function(r){return r.room}).join(', ').slice(0,60))+'</div></div><button type="button" data-i="'+i+'">Restore</button></div>'}).join(''):'<div class="small" style="padding:8px 0">No earlier versions yet. A version is kept each time the rooms or seats of this session change.</div>';
