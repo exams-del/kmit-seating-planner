@@ -259,10 +259,28 @@ nav.steps{padding-bottom:84px}
 body.navhide #sbChip{left:auto!important;right:10px!important;width:auto;max-width:70vw!important}
 }
 @media screen and (max-width:899px){#sbChip{display:none!important}}
-</style></head><body class="locked">
+</style>
+<style id="kmit-v2-polish">
+/* V2 usability and accessibility refinements */
+:where(button,input,select,textarea,a,[tabindex]):focus-visible{outline:3px solid #78aaf2;outline-offset:2px}
+button{transition:background-color .15s ease,box-shadow .15s ease,transform .15s ease}
+button:active{transform:translateY(1px)}
+.card{min-width:0}
+@media(max-width:640px){
+  .card table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .card th,.card td{white-space:nowrap}
+  .card textarea{max-width:100%}
+  .actions button{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{.card table{display:table;overflow:visible}.card th,.card td{white-space:normal}}
+</style>
+</head><body class="locked">
 <div id="authWrap"><div class="authbox"><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="authsub">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div>
 <form id="authLogin" autocomplete="off"><h2>Sign in</h2><div class="field"><label for="authUser">User name</label><input id="authUser" value="Admin" readonly autocomplete="username"></div><div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="linkbtn" id="toChange">Change password</button></div></form>
-<form id="authChange" autocomplete="off" hidden><h2>Change password</h2><div class="field"><label for="chUser">User name</label><input id="chUser" value="Admin" readonly></div><div class="field"><label for="chOld">Current password</label><input id="chOld" type="password"></div><div class="field"><label for="chNew">New password (min 6 characters)</label><input id="chNew" type="password"></div><div class="field"><label for="chNew2">Confirm new password</label><input id="chNew2" type="password"></div><div class="actions"><button type="submit">Update password</button><button type="button" class="linkbtn" id="chCancel">Cancel</button></div></form>
+<form id="authChange" autocomplete="off" hidden><h2>Change password</h2><div class="field"><label for="chUser">User name</label><input id="chUser" value="Admin" readonly></div><div class="field"><label for="chOld">Current password</label><input id="chOld" type="password"></div><div class="field"><label for="chNew">New password (min 8 characters)</label><input id="chNew" type="password"></div><div class="field"><label for="chNew2">Confirm new password</label><input id="chNew2" type="password"></div><div class="actions"><button type="submit">Update password</button><button type="button" class="linkbtn" id="chCancel">Cancel</button></div></form>
 <div id="authMsg" role="alert"></div></div></div>
 <header><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="sub">(AN AUTONOMOUS INSTITUTE)</div><div class="aff">APPROVED BY AICTE, AFFILIATED TO JNTUH, HYDERABAD - 029</div><div class="appname">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div><div class="userbar screen-only">Signed in: <b id="whoami"></b> · <button type="button" class="linkbtn light" id="chgPw" hidden>Change password</button><button type="button" class="linkbtn light" id="refreshApp" title="Load the latest version of this page">Refresh</button> · <button type="button" class="linkbtn light" id="hdPw">Password</button> · <button type="button" class="linkbtn light" id="logout">Sign out</button></div></header>
 <main>
@@ -993,14 +1011,14 @@ const inn=()=>sessionStorage.getItem(SS)==='1';
 function view(v,msg,ok){$('authLogin').hidden=v!=='login';$('authChange').hidden=v!=='change';$('authMsg').textContent=msg||'';$('authMsg').className=ok?'ok':'';['authPass','chOld','chNew','chNew2'].forEach(i=>$(i).value='')}
 function lock(){document.body.classList.add('locked');sessionStorage.removeItem(SS);view('login');setTimeout(()=>$('authPass').focus(),0)}
 function unlock(){document.body.classList.remove('locked');sessionStorage.setItem(SS,'1');$('whoami').textContent=cred().user;window.scrollTo(0,0)}
-$('authLogin').onsubmit=e=>{e.preventDefault();const c=cred();if(true&&H($('authPass').value)===c.h)unlock();else view('login','Wrong password.')};
+$('authLogin').onsubmit=e=>{e.preventDefault();const c=cred();if(H($('authPass').value)===c.h)unlock();else view('login','Wrong password.')};
 $('toChange').onclick=()=>{view('change');$('chOld').focus()};
 $('chgPw').onclick=()=>{document.body.classList.add('locked');view('change');$('chOld').focus()};
 $('chCancel').onclick=()=>inn()?unlock():view('login');
 $('hdPw').onclick=()=>{if(window.kmitChangePw)window.kmitChangePw()};$('logout').onclick=()=>{if(window.kmitSignOut)window.kmitSignOut();else{try{localStorage.removeItem('kmitSb_auth')}catch(e){}location.reload()}};
 $('authChange').onsubmit=e=>{e.preventDefault();const c=cred(),n=$('chNew').value;
 if(H($('chOld').value)!==c.h)return view('change','Current password is wrong.');
-if(n.length<6)return view('change','New password must be at least 6 characters.');
+if(n.length<8)return view('change','New password must be at least 8 characters.');
 if(n!==$('chNew2').value)return view('change','New password and confirmation do not match.');
 if(n===$('chOld').value)return view('change','New password must be different from the current one.');
 try{localStorage.setItem(KEY,JSON.stringify({user:'Admin',h:H(n)}))}catch(err){return view('change','Could not save: browser storage is unavailable.')}
@@ -1790,7 +1808,7 @@ window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
 <script id="kpjs">(function(){
-var BUILD='2026-12-26.1',g=function(i){return document.getElementById(i)};
+var BUILD='2026-12-29.1',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function jp(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
