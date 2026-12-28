@@ -1815,7 +1815,24 @@ function openHist(){var p=g('sessPick'),k=p&&p.value;if(!k){alert('Pick a saved 
  document.body.appendChild(o);g('kpHx').onclick=function(){o.remove()};
  o.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var a=L[+b.dataset.i];if(!a||!confirm('Restore this version? The current rooms are kept as an earlier version, so you can undo.'))return;
   var st=jp('kmitSeatingStore',null);if(!st||!st.a)return;var c=JSON.parse(JSON.stringify(a));delete c.savedAt;st.a[k]=c;localStorage.setItem('kmitSeatingStore',JSON.stringify(st));g('kpHm').textContent='Restored. Reloading...';setTimeout(function(){location.reload()},3000)}})}
-function addHistBtn(){var p=g('sessPick');if(!p||g('kpHistBtn'))return;var b=document.createElement('button');b.type='button';b.id='kpHistBtn';b.className='secondary';b.textContent='Earlier versions';b.style.marginLeft='8px';b.onclick=openHist;p.parentNode.appendChild(b)}
+function planLabel(k){var q=sessOf(k);return FD(q.d)+' '+q.s+' ('+(q.b===2?'Supply':q.b===1?'CSE AI&ML':'CSE')+')'}
+function delPlan(){var p=g('sessPick'),k=p&&p.value;if(!k||!sessionAllocations[k]){alert('Pick a saved day / session first.');return}
+ if(!confirm('Delete the seating plan '+planLabel(k)+'?\n\nIt is kept under "Restore deleted plan", so you can bring it back.'))return;
+ var st=jp('kmitSeatingStore',null);if(!st||!st.a||!st.a[k]){alert('This plan was not found in the saved store.');return}
+ var h=jp('kmitSeatingHistory',{}),c=JSON.parse(JSON.stringify(st.a[k]));c.savedAt=Date.now();c.deleted=1;(h[k]||(h[k]=[])).unshift(c);h[k].length=Math.min(h[k].length,3);
+ _set.call(localStorage,'kmitSeatingHistory',JSON.stringify(h));
+ delete sessionAllocations[k];saveStore();try{renderSessPick()}catch(e){}try{showReport(activeTab)}catch(e){}try{renderPlans()}catch(e){}
+ toast('Deleted '+planLabel(k)+'. Use Restore deleted plan to bring it back.')}
+function openDeleted(){var h=jp('kmitSeatingHistory',{}),st=jp('kmitSeatingStore',{a:{}}),o=g('kpHist');if(o)o.remove();o=document.createElement('div');o.id='kpHist';o.className='screen-only';
+ var ks=Object.keys(h).filter(function(k){return!(st.a&&st.a[k])&&h[k]&&h[k].length&&/^\d{4}-\d{2}-\d{2}\|/.test(k)}).sort();
+ var rows=ks.length?ks.map(function(k){var a=h[k][0],n=0;(a.rooms||[]).forEach(function(r){n+=(r.s||[]).length});return'<div class="it"><div style="flex:1"><b>'+E(planLabel(k))+'</b><div class="small">'+(a.rooms||[]).length+' rooms · '+n+' students · deleted '+E(fmtT(a.savedAt))+'</div></div><button type="button" data-k="'+E(k)+'">Restore</button></div>'}).join(''):'<div class="small" style="padding:8px 0">No deleted plans are kept. Only plans deleted with the Delete plan button here are kept (the last 3 versions of each).</div>';
+ o.innerHTML='<div class="bx"><h3 style="margin:0 0 4px;color:#0b2a4a">Deleted seating plans</h3>'+rows+'<div id="kpHm" class="small" style="min-height:18px;margin-top:8px"></div><div style="text-align:right;margin-top:6px"><button type="button" class="secondary" id="kpHx">Close</button></div></div>';
+ document.body.appendChild(o);g('kpHx').onclick=function(){o.remove()};
+ o.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){var k=b.dataset.k,a=h[k]&&h[k][0];if(!a||!confirm('Restore the plan '+planLabel(k)+'?'))return;
+  var s2=jp('kmitSeatingStore',null);if(!s2||!s2.a)return;var c=JSON.parse(JSON.stringify(a));delete c.savedAt;delete c.deleted;s2.a[k]=c;h[k].shift();if(!h[k].length)delete h[k];_set.call(localStorage,'kmitSeatingHistory',JSON.stringify(h));localStorage.setItem('kmitSeatingStore',JSON.stringify(s2));g('kpHm').textContent='Restored. Reloading...';setTimeout(function(){location.reload()},3000)}})}
+function addHistBtn(){var p=g('sessPick');if(!p||g('kpHistBtn'))return;var b=document.createElement('button');b.type='button';b.id='kpHistBtn';b.className='secondary';b.textContent='Earlier versions';b.style.marginLeft='8px';b.onclick=openHist;p.parentNode.appendChild(b);
+ var d=document.createElement('button');d.type='button';d.id='kpDelBtn';d.className='danger';d.textContent='Delete plan';d.style.marginLeft='8px';d.onclick=delPlan;p.parentNode.appendChild(d);
+ var r=document.createElement('button');r.type='button';r.id='kpResBtn';r.className='secondary';r.textContent='Restore deleted plan';r.style.marginLeft='8px';r.onclick=openDeleted;p.parentNode.appendChild(r)}
 /* ---------- 3. print check + printed mark ---------- */
 function issues(k){var a=sessionAllocations[k],o=[];if(!a)return o;var q=sessOf(k),seen={},dup={};
  (a.rooms||[]).forEach(function(r){var n=(r.students||[]).length;if(!n)o.push('Room '+r.room+' has no students.');if(r.capacity&&n>r.capacity)o.push('Room '+r.room+' has '+n+' students for '+r.capacity+' seats.');(r.students||[]).forEach(function(s){var h=String(s.ht).toUpperCase();if(seen[h]&&seen[h]!==r.room)dup[h]=seen[h]+' and '+r.room;seen[h]=r.room})});
