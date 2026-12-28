@@ -1328,6 +1328,26 @@ function save(){clearTimeout(t);t=setTimeout(()=>{if(window.sbApi&&!window.kmitS
 .mpd table.g{width:100%;border-collapse:collapse;margin:calc(8px*var(--kt,1)) 0}.mpd table.g th,.mpd table.g td{border:1px solid #000;padding:calc(5px*var(--kt,1)) 6px;text-align:center;font-size:calc(10.5pt*var(--kt,1));vertical-align:middle}.mpd table.g.l td,.mpd table.g.l th{text-align:left}.mpd table.g th{font-weight:bold}.mpd table.g td.s{height:calc(34px*var(--kt,1))}
 .mpd .kv{margin:3px 0}.mpd .kv b{font-weight:bold}.mpd ol{margin:4px 0 4px calc(18px*var(--k,1));padding:0}.mpd .cp{margin-top:calc(18px*var(--k,1));font-weight:bold}
 .mpf table.h{width:100%;border-collapse:collapse}.mpf table.h td{border:1px solid #000;padding:calc(6px*var(--k,1)) 8px;text-align:center;font-weight:bold;vertical-align:middle}.mpf table.f{border-collapse:collapse;margin-top:calc(12px*var(--k,1));width:100%}.mpf table.f td{padding:calc(6px*var(--k,1)) 4px;vertical-align:top;font-size:calc(12pt*var(--k,1))}.mpf table.f td:first-child{width:36%}.mpd table,.mpd th,.mpd td{background:#fff!important;color:#000!important;border-color:#000}.mpf table.f td{border:0!important}.mpd table.g td.nw{white-space:nowrap}.mpf .box{border:1px solid #000;padding:calc(6px*var(--k,1)) 8px;margin:calc(10px*var(--k,1)) 0;text-align:justify;font-size:calc(11.5pt*var(--k,1))}.mpf .sig{display:flex;justify-content:space-between;margin-top:calc(70px*var(--k,1));font-weight:bold;text-align:center}
+/* Malpractice circular: compact official A4 typography */
+.mpd.mp-circular{font:10.5pt/1.34 'Times New Roman',Times,serif;color:#000}
+.mpd.mp-circular .lh{gap:8px;padding-bottom:3px;margin-bottom:7px}
+.mpd.mp-circular .lh img{height:48px;width:auto}
+.mpd.mp-circular .lh .c .a{font-size:12.5pt;line-height:1.12}
+.mpd.mp-circular .lh .c .b{font-size:7.5pt}
+.mpd.mp-circular .lh .c .d{font-size:8.5pt}
+.mpd.mp-circular .r{font-size:9.5pt}
+.mpd.mp-circular .ct{margin:6px 0;font-size:11pt}
+.mpd.mp-circular p{margin:5px 0;line-height:1.34}
+.mpd.mp-circular ol{margin:3px 0 3px 20px;padding:0}
+.mpd.mp-circular li{padding:1px 0}
+.mpd.mp-circular .sg{margin-top:24px}
+.mpd.mp-circular .cp{margin-top:12px}
+@media print{
+  @page{size:A4 portrait;margin:12mm 14mm}
+  .mpd.mp-circular{break-after:page;page-break-after:always}
+  .mpd.mp-circular:last-child{break-after:auto;page-break-after:auto}
+}
+
 </style>
 <script id="mpjs">
 (function(){
@@ -1424,7 +1444,7 @@ function lg2(){return typeof LOGO_NAAC!=='undefined'?LOGO_NAAC:''}
 function lh(){return '<div class="lh"><img src="'+lg()+'" alt="">'+'<div class="c"><div class="a">KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</div><div class="b">(AN AUTONOMOUS INSTITUTE)</div><div class="d">Approved by AICTE, Affiliated to JNTUH, Hyderabad-500 029 Ph: 040-23261407</div></div>'+(lg2()?'<img src="'+lg2()+'" alt="">':'')+'</div>'}
 function docDate(cs){return S.docDate?FD(S.docDate):FD(cs[0].date)}
 function copyTo(){return '<div class="cp">Copy to:</div><ol><li>Director</li><li>Academic Director</li><li>Autonomous Examination branch</li><li>Committee members</li></ol>'}
-function circular(cs){let m=commAll(cs);return '<div class="mpd">'+lh()+'<div class="r">Dt:  '+E(docDate(cs))+'</div><div class="ct" style="margin-top:calc(14px*var(--k,1))">CIRCULAR</div><p>A Committee has been formed with the following members to look into malpractice cases and suggest the appropriate punishment.</p><p><b>Committee Members:</b></p><ol>'+m.map(x=>'<li>'+(x.n?E(x.n):'____________________')+(x.d?' ('+E(x.d)+')':'')+'</li>').join('')+'</ol><div class="sg">Chief Controller of Examinations</div>'+copyTo()+'</div>'}
+function circular(cs){let m=commAll(cs);return '<div class="mpd mp-circular">'+lh()+'<div class="r">Dt:  '+E(docDate(cs))+'</div><div class="ct" style="margin-top:calc(10px*var(--k,1))">CIRCULAR</div><p>A Committee has been formed with the following members to look into malpractice cases and suggest the appropriate punishment.</p><p><b>Committee Members:</b></p><ol>'+m.map(x=>'<li>'+(x.n?E(x.n):'____________________')+(x.d?' ('+E(x.d)+')':'')+'</li>').join('')+'</ol><div class="sg">Chief Controller of Examinations</div>'+copyTo()+'</div>'}
 function mom(cs){return cs.map(c=>{let m=commCase(c),sec=paren(c.rule),regd=(c.reg||'').replace(/^KR/,'KR-');return '<div class="mpd">'+lh()+'<div class="r">Dt:  '+E(docDate(cs))+'</div><div class="ct" style="text-decoration:none;margin-top:calc(12px*var(--k,1))">Minutes of Meeting – Malpractice Committee</div><p style="text-indent:36px">After careful observation of the documents submitted by the examination branch, the committee has recommended the following punishment.</p><p>'+(c.rule==='1.A'?'Cancellation of the Subject Paper.':E(c.pun)+'.')+' Under section '+E(sec)+', '+E(regd)+' Regulations of Malpractice rules.</p>'
  +'<div class="kv"><b>Name of the Candidate: '+E(c.name)+'</b></div><div class="kv"><b>Roll No.: '+E(c.ht)+'</b></div><div class="kv"><b>Subject Name: '+E(c.subject)+'</b></div><div class="kv"><b>Subject: '+E(c.code)+'</b></div><div class="kv"><b>Date of Exam: '+E(FD(c.date)+' '+c.sess)+'</b></div><div class="kv"><b>Invigilator (Who booked the complaint):  '+E(c.inv)+'</b></div>'
  +'<table class="g l" style="margin-top:calc(12px*var(--k,1))"><thead><tr><th style="text-align:center;width:36px">S.No</th><th style="text-align:center;width:28%">NAME</th><th style="text-align:center;width:46%">DESIGNATION</th><th style="text-align:center;width:18%">SIGNATURE</th></tr></thead><tbody>'+m.map((x,i)=>'<tr><td class="s" style="text-align:center">'+(i+1)+'</td><td class="s" style="white-space:nowrap;font-size:calc(10pt*var(--kt,1))">'+E(x.n)+'</td><td class="s" style="font-size:calc(10pt*var(--kt,1))">'+E(x.d)+'</td><td class="s"></td></tr>').join('')+'</tbody></table>'
@@ -1450,7 +1470,7 @@ function fitPage(){const H=265,W=178,px=96/25.4,mo=g('mpOut'),sv=mo.style.cssTex
 function printKinds(kinds){let cs=S.cases.filter(c=>c.sel!==false);if(!cs.length){g('mpMsg').textContent='Add a case and tick it first.';return}
  S.comm=g('mpComm').value;S.docDate=g('mpDocDate').value;save();
  let html=kinds.map(k=>BUILD[k](cs)).join('');g('mpOut').innerHTML=html;
- let st=document.createElement('style');st.id='mpPage';st.textContent='@page{size:A4 portrait;margin:14mm 16mm}';document.head.appendChild(st);document.body.classList.add('mpp');try{fitPage()}catch(e){}
+ let st=document.createElement('style');st.id='mpPage';st.textContent='@page{size:A4 portrait;margin:12mm 14mm}';document.head.appendChild(st);document.body.classList.add('mpp');try{fitPage()}catch(e){}
  let done=false,fin=()=>{if(done)return;done=true;document.body.classList.remove('mpp');let s=g('mpPage');if(s)s.remove();g('mpOut').innerHTML=''};
  window.addEventListener('afterprint',fin,{once:true});window.print();setTimeout(fin,1500)}
 g('mpPrintAll').onclick=()=>printKinds(['circular','mom','order','form']);
