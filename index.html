@@ -905,24 +905,55 @@ goStep(9);
  function stat(x,t){if(!x.date)return{k:'up',t:'No date'};let e=endOf(x);if(e<t)return{k:'past',t:'Completed'};if(x.date<=t)return{k:'now',t:x.date===t&&e===t?'Today':'Ongoing'};let n=Math.round((U(x.date)-U(t))/864e5);return{k:'up',t:n===1?'Tomorrow':'in '+n+' days'}}
  function persist(){if(entries.some(x=>!x.date||!x.event))return;let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
   o.entries=entries.map(x=>{let c=Object.assign({},x);Object.keys(c).forEach(k=>{if(k[0]==='_')delete c[k]});return c});o.updatedAt=new Date().toISOString();o.branchScope=o.branchScope||'All branches';try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  let VW='list',CM=null,SEL='';try{VW=localStorage.getItem('kmitAcView')==='cal'?'cal':'list'}catch(e){}
+ const pad=n=>String(n).padStart(2,'0'),fdm=d=>d?d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(0,4):'';
+ const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ function addDays(iso,n){let d=new Date(U(iso)+n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
+ function covers(x,day){if(!x.date)return false;let e=endOf(x);if(e<x.date)e=x.date;return x.date<=day&&day<=e&&(U(e)-U(x.date))/864e5<=62}
+ function shortEv(x){return String(x.event||'').replace(/^R?KR\d+\s+[IV]+\s*\/\s*[IV]+:\s*/,'').replace(/\s*\(to\s*\d{2}-\d{2}-\d{4}\)/i,'')}
+ function warns(day,rows){let w=[],ex=rows.filter(r=>r.x.category==='Examination'),bl=rows.filter(r=>/^(Holiday|Vacation)$/.test(r.x.category));
+  if(ex.length&&bl.length)w.push('Exam on a '+bl[0].x.category.toLowerCase()+' day ('+shortEv(bl[0].x)+').');
+  let byY={};ex.forEach(r=>{let k=r.y||0;(byY[k]=byY[k]||[]).push(r)});Object.keys(byY).forEach(k=>{if(k>0&&byY[k].length>1)w.push(YN[k]+' has '+byY[k].length+' exam entries on this day.')});
+  rows.forEach(r=>{if(r.x.date&&endOf(r.x)<r.x.date)w.push('End date is before start date: '+shortEv(r.x))});return w}
+ function editHtml(x,i){return `<div class="accard edit"><div class="aced"><label>Date<input type="date" data-i="${i}" data-k="date" value="${x.date||''}"></label><label class="w2">Event<input data-i="${i}" data-k="event" value="${esc(x.event)}" placeholder="Event / activity"></label><label>Category<select data-i="${i}" data-k="category">${Object.keys(CC).map(c=>`<option ${x.category===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Year<select data-i="${i}" data-k="yr"><option value="">Auto</option>${[1,2,3,4].map(y=>`<option value="${y}" ${String(x.yr)===String(y)?'selected':''}>${YN[y]}</option>`).join('')}<option value="0" ${String(x.yr)==='0'?'selected':''}>General</option></select></label><label class="w2">Remarks<input data-i="${i}" data-k="remarks" value="${esc(x.remarks)}" placeholder="Optional"></label></div><div class="acact"><button type="button" data-done="${i}">Done</button><button type="button" class="danger" data-del="${i}">Remove</button></div></div>`}
+ function cardHtml(r){let x=r.x,i=r.i;if(x._e)return editHtml(x,i);let d=x.date?new Date(U(x.date)):null,cls=CC[x.category]||'oth';
+  return `<div class="accard ${r.st.k}"><div class="acdate">${d?`<b>${d.getUTCDate()}</b><span>${pad(d.getUTCMonth()+1)}-${d.getUTCFullYear()}</span><small>${DOW[d.getUTCDay()]}</small>`:'<b>?</b>'}</div><div class="acbody"><div class="acev">${esc(x.event)||'<i>Untitled</i>'}</div><div class="acmeta"><span class="acpill ${cls}">${esc(x.category||'Other')}</span>${endOf(x)>x.date?`<span class="acrem">${fdm(x.date)} to ${fdm(endOf(x))}</span>`:''}${x.remarks?`<span class="acrem">${esc(x.remarks)}</span>`:''}</div></div><div class="acrt"><span class="acst ${r.st.k}">${r.st.t}</span><div class="acact"><button type="button" class="secondary" data-ed="${i}" aria-label="Edit">Edit</button><button type="button" class="danger" data-del="${i}" aria-label="Remove entry">×</button></div></div></div>`}
+ const PRI={Examination:0,Holiday:1,Vacation:2,'Academic activity':3,Other:4,Semester:5},PR=(a,b)=>(PRI[a.x.category]??4)-(PRI[b.x.category]??4)||(a.x.date||'').localeCompare(b.x.date||'');
+ function calHtml(all,t){
+  if(!CM){let b=(SEL||t);CM={y:+b.slice(0,4),m:+b.slice(5,7)-1}}if(!SEL)SEL=t;
+  let rows=all.filter(r=>FY<0||r.y===FY||r.y===0),first=new Date(Date.UTC(CM.y,CM.m,1)),st=(first.getUTCDay()+6)%7,dim=new Date(Date.UTC(CM.y,CM.m+1,0)).getUTCDate();
+  let nIssues=0,h=`<div class="accalbar"><button type="button" id="acPrev" aria-label="Previous month">‹</button><b id="acMT">${MN[CM.m]} ${CM.y}</b><button type="button" id="acNext" aria-label="Next month">›</button><button type="button" class="secondary" id="acTod">Today</button></div><div class="accal">`;
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(n=>h+=`<div class="achd">${n}</div>`);
+  let cells=Math.ceil((st+dim)/7)*7;
+  for(let c=0;c<cells;c++){let dn=c-st+1,iso=addDays(CM.y+'-'+pad(CM.m+1)+'-01',dn-1),out=dn<1||dn>dim,es=rows.filter(r=>covers(r.x,iso)).sort(PR),w=warns(iso,es).length;if(w&&!out)nIssues++;
+   h+=`<div class="accell${out?' out':''}${iso===t?' tod':''}${iso===SEL?' sel':''}" tabindex="0" role="button" data-day="${iso}" aria-label="${fdm(iso)}, ${es.length} events"><span class="acdn">${+iso.slice(8,10)}${w?'<i class="acwarn" title="Check this day"></i>':''}</span>`;
+   es.slice(0,2).forEach(r=>h+=`<span class="acchipev ${CC[r.x.category]||'oth'}">${esc(shortEv(r.x))||'Untitled'}</span>`);
+   if(es.length>2)h+=`<span class="acmore">+${es.length-2} more</span>`;
+   if(es.length)h+=`<span class="acdots">${es.slice(0,4).map(r=>`<i class="${CC[r.x.category]||'oth'}"></i>`).join('')}</span>`;
+   h+='</div>'}
+  h+='</div><div class="aclg">'+Object.keys(CC).map(k=>`<span><i class="${CC[k]}"></i>${k}</span>`).join('')+(nIssues?`<span class="acwarnlg"><i class="acwarn"></i>${nIssues} day${nIssues>1?'s':''} to check this month</span>`:'')+'</div>';
+  let day=rows.filter(r=>covers(r.x,SEL)||(r.x._e&&r.x.date===SEL)||(r.x._e&&!r.x.date)).sort(PR),ws=warns(SEL,day);
+  h+=`<div class="acday"><div class="acdayh"><b>${DOW[new Date(U(SEL)).getUTCDay()]}, ${fdm(SEL)}</b><button type="button" id="acDayAdd">+ Add event on this day</button></div>`+ws.map(m=>`<div class="acwn">${esc(m)}</div>`).join('')+(day.length?day.map(cardHtml).join(''):'<div class="acempty">Nothing scheduled on this day.</div>')+'</div>';
+  return h}
  function render(){let v=$('acView');if(!v)return;let t=todayISO(),all=entries.map((x,i)=>({x,i,y:yrOf(x),st:stat(x,t)}));
   let byY=all.filter(r=>FY<0||r.y===FY),cu=byY.filter(r=>r.st.k!=='past').length,cp=byY.filter(r=>r.st.k==='past').length;
   let list=byY.filter(r=>FS==='all'||(FS==='up'?r.st.k!=='past':r.st.k==='past'));
   list.sort((a,b)=>FS==='past'?b.x.date.localeCompare(a.x.date):(a.x.date||'9').localeCompare(b.x.date||'9'));
   let nxt=all.filter(r=>r.st.k==='up'&&r.x.date&&(FY<0||r.y===FY)&&r.x.category==='Examination').sort((a,b)=>a.x.date.localeCompare(b.x.date))[0];
-  let h='<div class="acbar"><div class="acchips">'+[-1,1,2,3,4,0].map(y=>{let n=all.filter(r=>y<0||r.y===y).length;return `<button type="button" class="acchip${FY===y?' on':''}" data-y="${y}">${y<0?'All':YN[y]} <b>${n}</b></button>`}).join('')+'</div><div class="acseg">'+[['up','Upcoming',cu],['past','Past',cp],['all','All',byY.length]].map(a=>`<button type="button" class="${FS===a[0]?'on':''}" data-s="${a[0]}">${a[1]} <b>${a[2]}</b></button>`).join('')+'</div></div>';
-  if(nxt)h+=`<div class="acnext"><span>Next exam event</span><b>${esc(nxt.x.event.replace(/^KR\d+\s+[IV]+\s*\/\s*[IV]+:\s*/,''))}</b><em>${nxt.x.date.slice(8,10)}-${nxt.x.date.slice(5,7)}-${nxt.x.date.slice(0,4)} · ${nxt.st.t}${yrOf(nxt.x)?' · '+YN[yrOf(nxt.x)]:''}</em></div>`;
+  let h='<div class="acbar"><div class="acvw"><button type="button" class="'+(VW==='list'?'on':'')+'" data-vw="list">List view</button><button type="button" class="'+(VW==='cal'?'on':'')+'" data-vw="cal">Calendar view</button></div><div class="acchips">'+[-1,1,2,3,4,0].map(y=>{let n=all.filter(r=>y<0||r.y===y).length;return `<button type="button" class="acchip${FY===y?' on':''}" data-y="${y}">${y<0?'All':YN[y]} <b>${n}</b></button>`}).join('')+'</div>'+(VW==='list'?'<div class="acseg">'+[['up','Upcoming',cu],['past','Past',cp],['all','All',byY.length]].map(a=>`<button type="button" class="${FS===a[0]?'on':''}" data-s="${a[0]}">${a[1]} <b>${a[2]}</b></button>`).join('')+'</div>':'')+'</div>';
+  if(nxt)h+=`<div class="acnext"><span>Next exam event</span><b>${esc(nxt.x.event.replace(/^R?KR\d+\s+[IV]+\s*\/\s*[IV]+:\s*/,''))}</b><em>${fdm(nxt.x.date)} · ${nxt.st.t}${yrOf(nxt.x)?' · '+YN[yrOf(nxt.x)]:''}</em></div>`;
   if(!entries.length)h+='<div class="acempty">No calendar entries yet. Read a calendar file or add a date.</div>';
-  else if(!list.length)h+='<div class="acempty">'+(FS==='up'?'Nothing upcoming':FS==='past'?'Nothing completed yet':'No entries')+(FY>=0?' for '+YN[FY]:'')+'.</div>';
-  let grp='';list.forEach(r=>{let x=r.x,i=r.i,s=semOf(x),g=(r.y?YN[r.y]+(s?' · '+(s===1?'I':'II')+' Sem':''):'General');
-   if(g!==grp){grp=g;h+=`<div class="acgh">${esc(g)}</div>`}
-   let d=x.date?new Date(U(x.date)):null,cls=CC[x.category]||'oth';
-   if(x._e){h+=`<div class="accard edit"><div class="aced"><label>Date<input type="date" data-i="${i}" data-k="date" value="${x.date||''}"></label><label class="w2">Event<input data-i="${i}" data-k="event" value="${esc(x.event)}" placeholder="Event / activity"></label><label>Category<select data-i="${i}" data-k="category">${Object.keys(CC).map(c=>`<option ${x.category===c?'selected':''}>${c}</option>`).join('')}</select></label><label>Year<select data-i="${i}" data-k="yr"><option value="">Auto</option>${[1,2,3,4].map(y=>`<option value="${y}" ${String(x.yr)===String(y)?'selected':''}>${YN[y]}</option>`).join('')}<option value="0" ${String(x.yr)==='0'?'selected':''}>General</option></select></label><label class="w2">Remarks<input data-i="${i}" data-k="remarks" value="${esc(x.remarks)}" placeholder="Optional"></label></div><div class="acact"><button type="button" data-done="${i}">Done</button><button type="button" class="danger" data-del="${i}">Remove</button></div></div>`;return}
-   h+=`<div class="accard ${r.st.k}"><div class="acdate">${d?`<b>${d.getUTCDate()}</b><span>${String(d.getUTCMonth()+1).padStart(2,'0')}-${d.getUTCFullYear()}</span><small>${DOW[d.getUTCDay()]}</small>`:'<b>?</b>'}</div><div class="acbody"><div class="acev">${esc(x.event)||'<i>Untitled</i>'}</div><div class="acmeta"><span class="acpill ${cls}">${esc(x.category||'Other')}</span>${x.remarks?`<span class="acrem">${esc(x.remarks)}</span>`:''}</div></div><div class="acrt"><span class="acst ${r.st.k}">${r.st.t}</span><div class="acact"><button type="button" class="secondary" data-ed="${i}" aria-label="Edit">Edit</button><button type="button" class="danger" data-del="${i}" aria-label="Remove entry">×</button></div></div></div>`});
+  if(VW==='cal')h+=calHtml(all,t);
+  else{if(entries.length&&!list.length)h+='<div class="acempty">'+(FS==='up'?'Nothing upcoming':FS==='past'?'Nothing completed yet':'No entries')+(FY>=0?' for '+YN[FY]:'')+'.</div>';
+   let grp='';list.forEach(r=>{let s=semOf(r.x),g=(r.y?YN[r.y]+(s?' · '+(s===1?'I':'II')+' Sem':''):'General');if(g!==grp){grp=g;h+=`<div class="acgh">${esc(g)}</div>`}h+=cardHtml(r)})}
   v.innerHTML=h;
+  v.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>{VW=b.dataset.vw;try{localStorage.setItem('kmitAcView',VW)}catch(e){}render()});
   v.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{FY=+b.dataset.y;render()});v.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{FS=b.dataset.s;render()});
+  v.querySelectorAll('[data-day]').forEach(c=>{let f=()=>{SEL=c.dataset.day;CM={y:+SEL.slice(0,4),m:+SEL.slice(5,7)-1};render();let d=$('acView').querySelector('.acday');if(d&&innerWidth<700)d.scrollIntoView({block:'nearest',behavior:'smooth'})};c.onclick=f;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+  let mv=n=>{CM.m+=n;if(CM.m<0){CM.m=11;CM.y--}if(CM.m>11){CM.m=0;CM.y++}render()};
+  if($('acPrev')){$('acPrev').onclick=()=>mv(-1);$('acNext').onclick=()=>mv(1);$('acTod').onclick=()=>{SEL=t;CM={y:+t.slice(0,4),m:+t.slice(5,7)-1};render()};$('acDayAdd').onclick=()=>add(SEL,'','Other','')}
   v.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{entries[+b.dataset.ed]._e=1;render()});
-  v.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{let x=entries[+b.dataset.done];if(!x.date||!x.event){msg('Each entry needs both a date and an event name.',true);return}delete x._e;persist();render();msg('Entry updated and saved.')});
+  v.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{let x=entries[+b.dataset.done];if(!x.date||!x.event){msg('Each entry needs both a date and an event name.',true);return}delete x._e;SEL=x.date;CM={y:+SEL.slice(0,4),m:+SEL.slice(5,7)-1};persist();render();msg('Entry updated and saved.')});
   v.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Remove this entry?'))return;entries.splice(+b.dataset.del,1);persist();render()});
   v.querySelectorAll('input[data-i],select[data-i]').forEach(el=>el.addEventListener('change',()=>{let x=entries[+el.dataset.i],k=el.dataset.k;if(k==='yr')x.yr=el.value===''?'':+el.value;else x[k]=el.value}))}
  function add(date='',event='',category='Other',remarks=''){entries.push({date,event,category,remarks,yr:FY>0?FY:(FY===0?0:''),_e:1});render()}
@@ -938,7 +969,7 @@ goStep(9);
  $('acImport').onclick=async()=>{let f=$('acFile').files[0];if(!f){msg('Choose an academic calendar file first.',true);return}try{msg('Reading '+f.name+'…');let got=[];if(/\.pdf$/i.test(f.name))got=await pdfRows(f);else{let wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true});for(let sn of wb.SheetNames){let rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''});got.push(...readRows(rows))}}
   if(!got.length)throw new Error('No date/event rows were detected. Check that the file has Date and Event columns.');entries=got;render();msg(`Extracted ${got.length} possible calendar entries. Review and correct every row before saving.`);
  }catch(e){msg('Could not read calendar: '+e.message,true)}};
- $('acAdd').onclick=()=>add('','','Other','');
+ $('acAdd').onclick=()=>add(VW==='cal'?SEL:'','','Other','');
  $('acSave').onclick=()=>{entries.forEach(x=>delete x._e);entries=entries.filter(x=>x.date||x.event);if(entries.some(x=>!x.date||!x.event)){msg('Each saved entry needs both a date and an event name.',true);return}entries.sort((a,b)=>a.date.localeCompare(b.date));render();localStorage.setItem(KEY,JSON.stringify({academicYear:$('acYear').value.trim(),regulation:$('acReg').value,semester:$('acSem').value,calendarType:$('acType').value,version:$('acVersion').value,branchScope:'All branches',updatedAt:new Date().toISOString(),entries}));msg(`Saved ${entries.length} entries for ${$('acYear').value||'the selected academic year'} · ${$('acReg').value||'Regulation not specified'} · ${$('acSem').selectedOptions[0]?.text||'Semester not specified'} · all branches${window.sbApi?' (device copy and shared sync queued).':' on this device. Sign in to sync across staff.'}`)};
  $('acClear').onclick=()=>{if(!confirm('Clear all academic calendar entries from this screen?'))return;entries=[];render();msg('Entries cleared from the screen. Save to update the stored calendar.')};
  $('acExport').onclick=()=>{if(!entries.length){msg('There are no entries to export.',true);return}let wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(entries.map(x=>({Date:(x.date?x.date.slice(8,10)+'-'+x.date.slice(5,7)+'-'+x.date.slice(0,4):''),Event:x.event,Category:x.category,Remarks:x.remarks,Year:(yrOf(x)?YN[yrOf(x)]:'General')})));XLSX.utils.book_append_sheet(wb,ws,'Academic Calendar');XLSX.writeFile(wb,'KMIT_Academic_Calendar.xlsx')};
@@ -1594,6 +1625,24 @@ document.addEventListener('click',function(e){if(innerWidth<900&&e.target.closes
 #acView .aced{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#acView .aced .w2{grid-column:span 2}
 #acView .aced label{font-size:12px;font-weight:650}#acView .aced input,#acView .aced select{width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin-top:3px}
 #acView .accard.edit .acact{margin-top:10px}
+#acView .acvw{display:flex;background:#eef2f8;padding:3px;border-radius:10px}#acView .acvw button{background:transparent;color:#475569;padding:6px 12px;border-radius:8px}#acView .acvw button.on{background:var(--navy);color:#fff}
+#acView .accalbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}#acView .accalbar b{min-width:150px;text-align:center;font-size:16px;color:var(--navy)}#acView .accalbar button{padding:5px 12px}
+#acView .accal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#acView .achd{font-size:11px;font-weight:700;color:#64748b;text-align:center;padding:3px 0}
+#acView .accell{min-height:76px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:3px 4px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+#acView .accell:hover{border-color:#94a3b8}#acView .accell.out{opacity:.4}#acView .accell.tod{background:#eef6ff}#acView .accell.sel{outline:2px solid var(--blue);outline-offset:-1px}
+#acView .acdn{font-size:12px;font-weight:700;color:#334155;display:flex;justify-content:space-between;align-items:center}
+#acView .acwarn{display:inline-block;width:8px;height:8px;border-radius:50%;background:#dc2626}
+#acView .acchipev{font-size:10px;line-height:1.3;padding:1px 4px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acView .acchipev.sem,#acView .aclg i.sem,#acView .acdots i.sem{background:#dbeafe;color:#1e40af}#acView .acchipev.exm,#acView .aclg i.exm,#acView .acdots i.exm{background:#ffedd5;color:#9a3412}#acView .acchipev.hol,#acView .aclg i.hol,#acView .acdots i.hol{background:#dcfce7;color:#166534}#acView .acchipev.vac,#acView .aclg i.vac,#acView .acdots i.vac{background:#ede9fe;color:#5b21b6}#acView .acchipev.act,#acView .aclg i.act,#acView .acdots i.act{background:#ccfbf1;color:#115e59}#acView .acchipev.oth,#acView .aclg i.oth,#acView .acdots i.oth{background:#e2e8f0;color:#334155}
+#acView .acmore{font-size:10px;color:#64748b}#acView .acdots{display:none;gap:2px;flex-wrap:wrap}#acView .acdots i{width:7px;height:7px;border-radius:50%}
+#acView .aclg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0;font-size:12px;color:#475569}#acView .aclg span{display:inline-flex;align-items:center;gap:5px}#acView .aclg i{width:10px;height:10px;border-radius:3px;display:inline-block}#acView .aclg i.acwarn{width:8px;height:8px;border-radius:50%;background:#dc2626}
+#acView .acday{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#f8fafc}#acView .acdayh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;color:var(--navy)}
+#acView .acwn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:8px;padding:6px 10px;font-size:13px;margin-bottom:8px}
+@media(max-width:600px){#acView .accell{min-height:52px}#acView .acchipev,#acView .acmore{display:none}#acView .acdots{display:flex}#acView .accalbar b{min-width:0;flex:1}}
+.ddw{position:relative;display:inline-block;max-width:100%}.ddw.blk{display:block}.ddw>input{padding-right:30px!important}
+.ddpick{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:26px;height:26px;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#475569!important;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none!important;min-width:0!important}
+.ddpick svg{width:16px;height:16px}.ddnat{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 #acView .acempty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
 @media(max-width:600px){#acView .accard{flex-wrap:wrap}#acView .acrt{flex-direction:row;width:100%;justify-content:space-between}#acView .aced .w2{grid-column:auto}}
 </style>
@@ -1725,14 +1774,19 @@ window.msOpen=function(){load();if(linkAll())save();render()};
   el.type='text';el.placeholder='dd-mm-yyyy';el.maxLength=10;el.setAttribute('inputmode','numeric');el.autocomplete='off';
   Object.defineProperty(el,'value',{configurable:true,get(){return iso(NV.get.call(el))},set(v){v=String(v==null?'':v);NV.set.call(el,disp(v)||(iso(v)?disp(iso(v)):''))}});
   NV.set.call(el,disp(cur));
+  (function(){let w=document.createElement('span'),pc=getComputedStyle(el).width;w.className='ddw'+(/%$/.test(pc)||el.style.width==='100%'?' blk':'');el.parentNode.insertBefore(w,el);w.appendChild(el);
+   let b=document.createElement('button'),n=document.createElement('input');b.type='button';b.className='ddpick';b.setAttribute('aria-label','Pick date from calendar');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>';
+   n.type='date';n.className='ddnat';n.tabIndex=-1;n.setAttribute('data-native','1');n.setAttribute('aria-hidden','true');w.appendChild(b);w.appendChild(n);
+   b.addEventListener('click',function(){n.value=el.value||'';try{n.showPicker()}catch(e){n.focus();n.click()}});
+   n.addEventListener('change',function(){if(!n.value)return;el.value=n.value;el.style.outline='';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))})})();
   el.addEventListener('input',function(){let raw=NV.get.call(el);if(/[^\d\-\/. ]/.test(raw)){NV.set.call(el,raw.replace(/[^\d\-\/. ]/g,''));return}
    if(/^\d+$/.test(raw)&&raw.length>=3){let d=raw;NV.set.call(el,d.length>4?d.slice(0,2)+'-'+d.slice(2,4)+'-'+d.slice(4,8):d.slice(0,2)+'-'+d.slice(2))}
    else if(/^\d{2}-\d{2}$/.test(raw)){NV.set.call(el,raw+'-')}
    el.style.outline=''});
   el.addEventListener('blur',function(){let raw=NV.get.call(el).trim();if(!raw){el.style.outline='';return}let v=iso(raw);if(v){NV.set.call(el,disp(v));el.style.outline=''}else el.style.outline='2px solid #dc2626'});
  }
- function scan(r){(r||document).querySelectorAll('input[type=date]').forEach(enh)}
- scan();new MutationObserver(m=>{m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('input[type=date]'))enh(n);else if(n.querySelectorAll)scan(n)}}))}).observe(document.body,{childList:true,subtree:true});
+ function scan(r){(r||document).querySelectorAll('input[type=date]:not([data-native])').forEach(enh)}
+ scan();new MutationObserver(m=>{m.forEach(x=>x.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('input[type=date]:not([data-native])'))enh(n);else if(n.querySelectorAll)scan(n)}}))}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 <script id="kpjs">(function(){
