@@ -1364,7 +1364,6 @@ function save(){clearTimeout(t);t=setTimeout(()=>{if(window.sbApi&&!window.kmitS
 .mpd.mp-circular ol{margin-bottom:44px}
 .mpd.mp-circular .sg{margin-top:60px}
 @media print{
-  @page{size:A4 portrait;margin:12mm 14mm}
   .mpd.mp-circular{break-after:page;page-break-after:always}
   .mpd.mp-circular:last-child{break-after:auto;page-break-after:auto}
 }
@@ -1849,7 +1848,7 @@ window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
 <script id="kpjs">(function(){
-var BUILD='2026-12-29.4',g=function(i){return document.getElementById(i)};
+var BUILD='2026-12-29.6',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function jp(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
