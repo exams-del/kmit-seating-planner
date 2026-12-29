@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KMIT Exam Room Allocation</title><script>window.addEventListener('load',function(){setTimeout(function(){if(window.__kmitEnd)return;var b=document.createElement('div');b.id='kpBan';b.style.cssText='position:fixed;left:0;right:0;top:0;z-index:100002;background:#b42318;color:#fff;font:600 13px/1.4 Arial,sans-serif;padding:10px 14px;text-align:center';b.textContent='This page file is incomplete (the upload was cut off). Upload index.html again as a file on GitHub, wait for Vercel to finish, then reload.';document.body.appendChild(b)},2500)})</script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KMIT Exam Room Allocation</title><script>window.addEventListener('load',function(){setTimeout(function(){if(window.__kmitEnd)return;var b=document.createElement('div');b.id='kpBan';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:100002;background:#b42318;color:#fff;font:600 14px/1.45 Arial,sans-serif;padding:12px 16px;text-align:center;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.2)';b.textContent='The app did not finish starting. Refresh the page; if the problem continues, contact your administrator.';document.body.appendChild(b)},4000)})</script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
@@ -277,6 +277,20 @@ button:active{transform:translateY(1px)}
 }
 @media print{.card table{display:table;overflow:visible}.card th,.card td{white-space:normal}}
 </style>
+<style id="ux-fixes">
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(39,131,222,.7);outline-offset:2px}
+@media(max-width:899px){
+ nav.steps button{width:auto!important;min-width:max-content!important;min-height:44px;flex:0 0 auto!important;white-space:nowrap}
+ nav.steps{scrollbar-width:thin;scrollbar-color:#a9bbd1 transparent}
+ body:not(.navhide) #navToggle{display:none!important}
+ body.navhide #navToggle{display:flex!important}
+}
+@media(max-width:640px){
+ body>header .userbar{box-sizing:border-box;width:100%;max-width:calc(100vw - 24px);padding:5px 7px;gap:2px 4px;font-size:10px;line-height:1.45}
+ body>header .userbar button{padding:4px 5px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head><body class="locked">
 <div id="authWrap"><div class="authbox"><h1>KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</h1><div class="authsub">EXAMINATION BRANCH · NOMINAL LIST · SEATING PLAN · NOTICE BOARD</div>
 <form id="authLogin" autocomplete="off"><h2>Sign in</h2><div class="field"><label for="authUser">User name</label><input id="authUser" value="Admin" readonly autocomplete="username"></div><div class="field"><label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password"></div><div class="actions"><button type="submit">Sign in</button><button type="button" class="linkbtn" id="toChange">Change password</button></div></form>
@@ -369,14 +383,14 @@ main:has(#homeCard.on) #status,main:has(#smCard.on) #status,main:has(#tbCard.on)
 document.querySelectorAll('[data-go9]').forEach(b=>b.onclick=()=>{let t=document.querySelector('#steps button[data-go="'+b.dataset.go9+'"]');if(t)t.click();else goStep(+b.dataset.go9)});
 async function count(path){try{let r=await window.sbApi(path,{headers:{Prefer:'count=exact',Range:'0-0'}});let c=r.headers.get('content-range');return c?+c.split('/')[1]:null}catch(e){return null}}
 const FD=d=>d?d.split('-').reverse().join('-'):'';
-window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morning':h<17?'Good afternoon':'Good evening',who='';try{who=JSON.parse(localStorage.getItem('kmitSb_auth')).email||''}catch(e){}
+window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morning':h<17?'Good afternoon':'Good evening',who='',serverOnline=typeof window.sbApi==='function';try{who=JSON.parse(localStorage.getItem('kmitSb_auth')).email||''}catch(e){}
  g('hmHi').textContent=gr+'. Welcome to the KMIT Exam Tools';g('hmDate').textContent=(d0=>d0.toLocaleDateString('en-IN',{weekday:'long'})+', '+String(d0.getDate()).padStart(2,'0')+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+d0.getFullYear())(new Date());
- const paint=function(){let on=typeof window.sbApi==='function';g('hmChips').innerHTML='<span class="hm-chip '+(on?'ok':'bad')+'">'+(on?'Connected to server':'Server not connected')+'</span>'+(who?'<span class="hm-chip">'+E(who)+'</span>':'');};paint();if(window.__hmT)clearInterval(window.__hmT);let _n=0;window.__hmT=setInterval(function(){_n++;if(!document.getElementById('hmChips')||_n>40){clearInterval(window.__hmT);return}paint()},750);
+ const paint=function(){g('hmChips').innerHTML='<span class="hm-chip '+(serverOnline?'ok':'bad')+'">'+(serverOnline?'Connected to server':'Server not connected')+'</span>'+(who?'<span class="hm-chip">'+E(who)+'</span>':'');};paint();if(window.__hmT)clearInterval(window.__hmT);let _n=0;window.__hmT=setInterval(function(){_n++;if(!document.getElementById('hmChips')||_n>40){clearInterval(window.__hmT);return}paint()},750);
  let keys=Object.keys(typeof sessionAllocations!=='undefined'?sessionAllocations:{}),seated=0;keys.forEach(k=>(sessionAllocations[k].rooms||[]).forEach(r=>seated+=(r.students||[]).length));
  let sm=[];try{sm=JSON.parse(localStorage.getItem('kmitSubjMaster')||'[]')}catch(e){}let regs=new Set(sm.map(x=>x.reg)),mp=0;try{mp=(JSON.parse(localStorage.getItem('kmitMalpractice')||'{}').cases||[]).length}catch(e){}
  let mt=0;try{mt=(typeof MASTER!=='undefined'?MASTER.length:0)}catch(e){}
  let st=[['…','Students on server'],[sm.length,'Subjects ('+regs.size+' regulations)'],[mt,'Timetable papers'],[keys.length,'Seating plans'],[seated,'Seats allotted'],[mp,'Malpractice cases']];
-  let L=keys.map(k=>{let q=k.split('|'),a=sessionAllocations[k],n=0;(a.rooms||[]).forEach(r=>n+=(r.students||[]).length);return{d:q[0],s:q[1],n,r:(a.rooms||[]).length,sub:(a.exam||{}).subject||''}}).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s)),today=new Date().toISOString().slice(0,10),up=L.filter(x=>x.d>=today),show=(up.length?up:L).slice(0,8);
+  let L=keys.map(k=>{let q=k.split('|'),a=sessionAllocations[k],n=0;(a.rooms||[]).forEach(r=>n+=(r.students||[]).length);return{d:q[0],s:q[1],n,r:(a.rooms||[]).length,sub:(a.exam||{}).subject||''}}).sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s)),today=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date()),up=L.filter(x=>x.d>=today),show=(up.length?up:L).slice(0,8);
  let tdays=(function(){let m={};let add=(d,s,n)=>{if(!d||!s)return;let k=d+'|'+s;(m[k]=m[k]||{d,s,n:new Set()}).n.add(n||'')};try{(typeof MASTER!=='undefined'?MASTER:[]).forEach(r=>add(r.date,r.sess,r.name))}catch(e){}try{(typeof TT!=='undefined'?TT:[]).forEach(r=>add(r.date,r.sess,r.subject))}catch(e){}return m})();
  let gen=k=>keys.filter(x=>x.indexOf(k+'|')===0),open=k=>{let p=g('sessPick'),kk=gen(k)[0];let b=document.querySelector('#steps button[data-go="5"]');if(b)b.click();setTimeout(()=>{if(p&&kk){p.value=kk;p.dispatchEvent(new Event('change',{bubbles:true}))}},60)};
  let tk=Object.keys(tdays).filter(k=>k.slice(0,10)===today).sort(),tl=[...new Set(keys.filter(k=>k.slice(0,10)===today).map(k=>k.slice(0,13)))];tk=[...new Set(tk.concat(tl))].sort();
@@ -386,9 +400,9 @@ window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morni
  try{let nc=(typeof MASTER!=='undefined'?MASTER:[]).filter(r=>!String(r.code||'').trim()).length;if(nc)A.push(nc+' timetable paper'+(nc>1?'s':'')+' without a subject code')}catch(e){}
  if(!sm.length)A.push('Master subjects not uploaded yet');
  g('hmAttn').innerHTML=A.length?A.slice(0,8).map(x=>'<div class="hm-row"><span style="color:#b42318;font-weight:800">!</span><span style="flex:1">'+E(x)+'</span></div>').join('')+(A.length>8?'<div class="hm-empty">+ '+(A.length-8)+' more</div>':''):'<div class="hm-empty">All clear. Nothing needs attention.</div>';
- let q=g('hmQ');q.oninput=async function(){let h=q.value.trim().toUpperCase().replace(/\s+/g,''),o=g('hmQr');if(h.length<8){o.innerHTML='';return}
+ let q=g('hmQ'),searchRun=0;q.oninput=async function(){let run=++searchRun,h=q.value.trim().toUpperCase().replace(/\s+/g,''),o=g('hmQr');if(h.length<8){o.innerHTML='';return}
   let rows=[],nm='';keys.forEach(k=>{let a=sessionAllocations[k];(a.rooms||[]).forEach(r=>(r.students||[]).forEach(s=>{if(String(s.ht).toUpperCase()===h){nm=nm||s.name;rows.push({d:k.slice(0,10),s:k.split('|')[1],room:r.room,sub:(a.exam||{}).subject||'',sup:s._sup})}}))});
-  let info='';if(on){try{let r=await (await window.sbApi('/rest/v1/students?htno=eq.'+encodeURIComponent(h)+'&select=name,regulation,branch_code,year_sem,status')).json();if(r&&r[0]){nm=nm||r[0].name;info=[r[0].regulation,r[0].year_sem,r[0].status&&r[0].status!=='active'?r[0].status.toUpperCase():''].filter(Boolean).join(' · ')}}catch(e){}}
+  let info='';if(serverOnline){try{let r=await (await window.sbApi('/rest/v1/students?htno=eq.'+encodeURIComponent(h)+'&select=name,regulation,branch_code,year_sem,status')).json();if(r&&r[0]){nm=nm||r[0].name;info=[r[0].regulation,r[0].year_sem,r[0].status&&r[0].status!=='active'?r[0].status.toUpperCase():''].filter(Boolean).join(' · ')}}catch(e){}}if(run!==searchRun)return;
   let cases=[];try{cases=(JSON.parse(localStorage.getItem('kmitMalpractice')||'{}').cases||[]).filter(c=>String(c.ht).toUpperCase()===h)}catch(e){}
   if(!nm&&!rows.length){o.innerHTML='<span class="small">No student found for '+E(h)+'.</span>';return}
   rows.sort((a,b)=>(a.d+a.s).localeCompare(b.d+b.s));
@@ -889,7 +903,7 @@ function applyCat(cat){lastCat=cat;const ex=cat==='EXTERNAL',t=$('examType');[..
 function goStep(n){n=Math.min(11,Math.max(0,n));const cat=$('examCategory').value;if(n>=7||(n>=5&&Object.keys(sessionAllocations||{}).length)){}else if(n>0&&!cat){n=0;setStatus('Select Internal or External, then press Next.')}else if(n>0&&cat!==lastCat)applyCat(cat);step=n;
 document.querySelectorAll('[data-step]').forEach(el=>el.classList.toggle('on',+el.dataset.step===step));
 document.querySelectorAll('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.go===step));
-$('backBtn').style.visibility=(step===0||step>=7)?'hidden':'visible';$('nextBtn').style.visibility=step>=6?'hidden':'visible';if(step===6&&window.mpOpen)window.mpOpen();if(step===7&&window.smOpen)window.smOpen();if(step===8&&window.tbOpen)window.tbOpen();if(step===9&&window.homeOpen)window.homeOpen();if(step===10&&window.academicOpen)window.academicOpen();if(step===11&&window.msOpen)window.msOpen();
+$('backBtn').style.visibility=(step===0||step>=7)?'hidden':'visible';$('nextBtn').style.visibility=step>=6?'hidden':'visible';var stepNav=document.querySelector('.stepnav');if(stepNav)stepNav.style.display=step>=7?'none':'';if(step===6&&window.mpOpen)window.mpOpen();if(step===7&&window.smOpen)window.smOpen();if(step===8&&window.tbOpen)window.tbOpen();if(step===9&&window.homeOpen)window.homeOpen();if(step===10&&window.academicOpen)window.academicOpen();if(step===11&&window.msOpen)window.msOpen();
 window.scrollTo(0,0)}
 document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>goStep(+b.dataset.go));
 $('backBtn').onclick=()=>goStep(step-1);$('nextBtn').onclick=()=>goStep(step+1);
