@@ -296,6 +296,8 @@ button:active{transform:translateY(1px)}
 <div class="actions"><button type="button" id="rcApply">Change room</button></div><div id="rcMsg" class="small" style="margin-top:6px;font-weight:650" role="status"></div></div>
 <div class="tabs" id="tabs"></div><div id="report"><div class="empty">Import students, set rooms, then generate an allocation on page 4.</div></div></section>
 <section class="card screen-only" id="mpCard" data-step="6"><h2>Malpractice</h2>
+<div class="actions" style="margin:0 0 8px"><button type="button" class="secondary" id="mpDetToggle" aria-expanded="true">Hide details</button></div>
+<div id="mpDetails">
 <div class="small" style="margin-bottom:10px">Enter the student's hall ticket. Name, regulation and exam details are filled in for you. Then print the Circular, Minutes of Meeting, Order copy and Malpractice form.</div>
 <div class="grid">
 <div class="field" style="grid-column:1/-1"><label for="mpExam">Exam date and session (from the sessions generated on page 5), then enter the hall ticket</label><select id="mpExam"><option value="">— pick, or fill the fields below —</option></select></div>
@@ -319,6 +321,7 @@ button:active{transform:translateY(1px)}
 <div class="field"><label for="mpSerial">Serial no. (Malpractice form)</label><input id="mpSerial"></div>
 </div>
 <div class="actions"><button type="button" id="mpAdd">Add case</button><button type="button" class="secondary" id="mpClear">Clear form</button></div>
+</div>
 <div id="mpMsg" class="small" style="margin-top:6px;font-weight:650" role="status"></div>
 <h3 style="margin:16px 0 6px;font-size:15px">Cases</h3>
 <div style="overflow-x:auto"><table id="mpTable" class="mptab"><thead><tr><th style="width:34px"><input type="checkbox" id="mpAll" checked aria-label="Select all"></th><th>Hall ticket</th><th>Name</th><th>Subject</th><th>Date</th><th>Rule</th><th style="width:130px">Action</th></tr></thead><tbody></tbody></table></div>
@@ -1832,7 +1835,7 @@ window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
 <script id="kpjs">(function(){
-var BUILD='2026-12-29.3',g=function(i){return document.getElementById(i)};
+var BUILD='2026-12-29.4',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function jp(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
@@ -1932,4 +1935,9 @@ function init(){addClock();addHistBtn();try{fold()}catch(e){}try{decorate()}catc
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.__kmitEnd=1;window.__kmitBuild=BUILD;window.__kp={tagsFor:tagsFor,issues:issues,renderPlans:renderPlans};
 })();</script>
+<script id="mpfoldjs">(function(){var K='kmitMpHide',d=document.getElementById('mpDetails'),t=document.getElementById('mpDetToggle');if(!d||!t)return;
+function set(h,save){d.style.display=h?'none':'';t.textContent=h?'View details':'Hide details';t.setAttribute('aria-expanded',h?'false':'true');if(save){try{localStorage.setItem(K,h?'1':'0')}catch(e){}}}
+var h=false;try{h=localStorage.getItem(K)==='1'}catch(e){}set(h,false);
+t.onclick=function(){set(d.style.display!=='none',true)};
+var tb=document.getElementById('mpTable');if(tb)tb.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-e]');if(b&&d.style.display==='none'){set(false,false);try{d.scrollIntoView({block:'start'})}catch(x){}}},true)})();</script>
 </body></html>
