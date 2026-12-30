@@ -1583,7 +1583,7 @@ g('rcApply').onclick=function(){let a=current(),m=g('rcMsg');if(!a){m.textConten
  if(other){r.room=other.room;r.block=other.block;r.floor=other.floor;r.capacity=other.capacity;other.room=old.room;other.block=old.block;other.floor=old.floor;other.capacity=old.capacity;m.textContent='Swapped '+old.room+' and '+nn+'. Reprint both rooms.'}
  else{let lib=rooms.find(x=>String(x.room).trim().toLowerCase()===nn.toLowerCase());r.room=nn;r.block=blk;r.floor=flr;if(lib&&lib.capacity)r.capacity=lib.capacity;if(r.students.length>r.capacity){m.textContent='Room '+nn+' now has capacity '+r.capacity+' but '+r.students.length+' students. Check it.'}else m.textContent='Room '+old.room+' changed to '+nn+'. Students not moved. Reprint that room.'}
  try{saveStore()}catch(e){}try{showReport(activeTab)}catch(e){}fill()};
-['sessPick','tabs'].forEach(id=>{let e=g(id);if(e)e.addEventListener('change',()=>setTimeout(fill,50))});document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#steps button,#nextBtn,#backBtn,#tabs'))setTimeout(fill,80)});fill();window.__rcFill=fill})();</script><div class="card screen-only" id="rrBox" data-step="5"><h3 style="margin:0 0 6px;font-size:15px">Restore rooms from a printed notice</h3><div class="small" style="margin-bottom:8px">Use this when the rooms of a saved session were changed and you still have the old printout. Type one line per room: <b>room | floor | ranges</b>, ranges separated by commas, a range written <b>FROM-TO</b>, a single student alone. Block defaults to B - BLOCK; add it as a 4th part to change it. The students of the session chosen above are re-seated exactly as in the printout. Nothing changes unless every student is matched. Below is your 28-12-2026 AN notice; clear it for other sessions.</div>
+['sessPick','tabs'].forEach(id=>{let e=g(id);if(e)e.addEventListener('change',()=>setTimeout(fill,50))});document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#steps button,#nextBtn,#backBtn,#tabs'))setTimeout(fill,80)});fill();window.__rcFill=fill})();</script><div class="card screen-only" id="rrBox" data-step="5"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px"><h3 style="margin:0;font-size:15px">Restore rooms from a printed notice</h3><button type="button" class="secondary" id="rrToggle" aria-expanded="true" aria-controls="rrDetails">Hide details</button></div><div id="rrDetails"><div class="small" style="margin-bottom:8px">Use this when the rooms of a saved session were changed and you still have the old printout. Type one line per room: <b>room | floor | ranges</b>, ranges separated by commas, a range written <b>FROM-TO</b>, a single student alone. Block defaults to B - BLOCK; add it as a 4th part to change it. The students of the session chosen above are re-seated exactly as in the printout. Nothing changes unless every student is matched. Below is your 28-12-2026 AN notice; clear it for other sessions.</div>
 <textarea id="rrTxt" rows="14" style="width:100%;font-family:monospace;font-size:12px">406 | THIRD FLOOR | 25BD1A6601-25BD1A660Q
 204 | FIRST FLOOR | 25BD1A660R-25BD1A661L
 301 | SECOND FLOOR | 25BD1A661M-25BD1A662C
@@ -1599,7 +1599,7 @@ g('rcApply').onclick=function(){let a=current(),m=g('rcMsg');if(!a){m.textConten
 405 | THIRD FLOOR | 25BD1A669Q-25BD1A669X, 25BD1A66K1-25BD1A66K2, 26BD5A6601-26BD5A6615
 402 | THIRD FLOOR | 26BD5A6617-26BD5A6636, 21BD1A05CT, 22BD1A0584, 23BD1A05CL-23BD1A05DX
 302 | SECOND FLOOR | 21BD1A1281, 23BD1A12A9, 23BD1A664V-23BD1A665H, 24BD1A054F-24BD1A05HJ, 24BD1A6687-24BD1A669T, 24BD5A0528-24BD5A0530, 24BD5A1214, 25BD5A0520</textarea>
-<div class="actions" style="margin-top:6px"><button type="button" class="secondary" id="rrCheck">Check</button><button type="button" id="rrApply">Restore these rooms</button></div><div id="rrMsg" class="small" style="margin-top:6px;font-weight:650;white-space:pre-line" role="status"></div></div>
+<div class="actions" style="margin-top:6px"><button type="button" class="secondary" id="rrCheck">Check</button><button type="button" id="rrApply">Restore these rooms</button></div><div id="rrMsg" class="small" style="margin-top:6px;font-weight:650;white-space:pre-line" role="status"></div></div></div>
 <script id="rrjs">(function(){const g=id=>document.getElementById(id);
 function parse(){let out=[],bad=[];g('rrTxt').value.split(/\n/).forEach((ln,i)=>{ln=ln.trim();if(!ln)return;let p=ln.split('|').map(x=>x.trim());if(p.length<3){bad.push('Line '+(i+1)+': needs room | floor | ranges');return}
  let fl=FLOORS.find(f=>f.toLowerCase()===p[1].toLowerCase()||f.toLowerCase().startsWith(p[1].toLowerCase()));if(!fl){bad.push('Line '+(i+1)+': floor "'+p[1]+'" not recognised');return}
@@ -1919,7 +1919,7 @@ window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
 <script id="kpjs">(function(){
-var BUILD='2026-12-30.7',g=function(i){return document.getElementById(i)};
+var BUILD='2026-12-30.8',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function jp(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
@@ -2113,4 +2113,8 @@ body>header .userbar .kpclk{display:none}
 }
 @media print{body>header{position:static!important}}
 </style>
+<script id="rrfoldjs">(function(){var b=document.getElementById('rrToggle'),d=document.getElementById('rrDetails');if(!b||!d)return;
+function set(h){d.hidden=h;d.style.display=h?'none':'';b.textContent=h?'View details':'Hide details';b.setAttribute('aria-expanded',h?'false':'true')}
+var h=false;try{h=localStorage.getItem('kmitRrHide')==='1'}catch(e){}set(h);
+b.addEventListener('click',function(){h=!h;set(h);try{localStorage.setItem('kmitRrHide',h?'1':'0')}catch(e){}})})();</script>
 </body></html>
