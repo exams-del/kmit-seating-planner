@@ -1912,7 +1912,7 @@ const work=d=>{const w=dow(d);return w!==0&&!(w===6&&!S.sat)&&!isHol(d)};
 function nextWork(d){let n=0;while(!work(d)&&n<60){d=add(d,1);n++}return d}
 const WIN=[['m1','Mid I'],['m2','Mid II'],['e','End semester (theory)']];
 function gen(t,w){const r=S.rules[t.y]||S.rules[1];const n=w==='e'?r.tp:r.md,g=Math.max(1,w==='e'?r.tg:r.mg),a=t[w+'F'];if(!a||!(n>0))return[];const pins=(t.pins&&t.pins[w])||[];const out=[];let cur=null;for(let i=0;i<n;i++){let d;if(pins[i])d=pins[i];else d=i===0?nextWork(a):nextWork(add(cur,g));out.push(d);cur=d}return out}
-const label=t=>t.batch+' '+(t.reg||'')+' · Year '+t.y+' Sem '+t.sem;
+const label=t=>(/^\d{2}BD$/i.test(String(t.batch))?'20'+String(t.batch).slice(0,2):t.batch)+' '+(t.reg||'')+' · Year '+t.y+' Sem '+t.sem;
 function plans(){const o={};try{const a=(JSON.parse(localStorage.getItem('kmitSeatingStore')||'{}')||{}).a||{};Object.keys(a).forEach(k=>{const p=k.split('|');if(p.length>=2&&p[0]){(o[p[0]]=o[p[0]]||new Set()).add(p[1])}})}catch(e){}return o}
 function render(){
  $('msSat').checked=!!S.sat;
@@ -1933,7 +1933,7 @@ function render(){
   return h}).join('');
  rows.sort((a,b)=>a.d.localeCompare(b.d)||a.t.y-b.t.y);
  const cnt={};rows.forEach(r=>cnt[r.d]=(cnt[r.d]||0)+1);
- $('msAll').innerHTML='<tr><th>Date</th><th>Day</th><th>Batch</th><th>Year / Sem</th><th>Exam</th><th>Seating plan (page 5)</th></tr>'+rows.map(r=>`<tr class="${cnt[r.d]>1?'clash':''}"><td>${fmt(r.d)}</td><td>${DAYS[dow(r.d)]}</td><td>${esc(r.t.batch)}</td><td>${r.t.y} / ${r.t.sem}</td><td>${r.nm} ${r.nm.startsWith('End')?'paper ':'day '}${r.i}</td><td>${PL[r.d]?[...PL[r.d]].sort().join(', '):''}</td></tr>`).join('');
+ $('msAll').innerHTML='<tr><th>Date</th><th>Day</th><th>Batch</th><th>Year / Sem</th><th>Exam</th><th>Seating plan (page 5)</th></tr>'+rows.map(r=>`<tr class="${cnt[r.d]>1?'clash':''}"><td>${fmt(r.d)}</td><td>${DAYS[dow(r.d)]}</td><td>${esc(/^\d{2}BD$/i.test(String(r.t.batch))?'20'+String(r.t.batch).slice(0,2):r.t.batch)}</td><td>${r.t.y} / ${r.t.sem}</td><td>${r.nm} ${r.nm.startsWith('End')?'paper ':'day '}${r.i}</td><td>${PL[r.d]?[...PL[r.d]].sort().join(', '):''}</td></tr>`).join('');
  const known=new Set(rows.map(r=>r.d)),extra=Object.keys(PL).filter(d=>!known.has(d)).sort();
  $('msPl').innerHTML=Object.keys(PL).length?'<b>Seating plans generated:</b> '+Object.keys(PL).sort().map(d=>fmt(d)+' '+[...PL[d]].sort().join('+')).join(' · ')+(extra.length?'<br><span class="wn">Not in the schedule above: '+extra.map(fmt).join(', ')+'</span>':''):'No seating plans generated yet.';
  const cl=Object.keys(cnt).filter(d=>cnt[d]>1).length;
@@ -1982,6 +1982,7 @@ const dnum=s=>Math.round(U(s)/864e5);
 function rng(a,b){if(!a)return'';const p=a.split('-'),q=b?b.split('-'):null,m=x=>MON3[+x[1]-1];if(!q||b===a)return p[2]+' '+m(p)+' '+p[0];if(p[0]===q[0]&&p[1]===q[1])return p[2]+' to '+q[2]+' '+m(q)+' '+q[0];if(p[0]===q[0])return p[2]+' '+m(p)+' to '+q[2]+' '+m(q)+' '+q[0];return p[2]+' '+m(p)+' '+p[0]+' to '+q[2]+' '+m(q)+' '+q[0]}
 const sdate=s=>LONGD[dow(s)]+' '+s.slice(8,10)+' '+MON3[+s.slice(5,7)-1];
 function ysKey(x){x=String(x||'').toUpperCase();let m=/^\s*([1-4])\s*[-\/]\s*([12])\s*$/.exec(x);if(m)return m[1]+'-'+m[2];m=/(IV|III|II|I)\s*YEAR\s*[-,]?\s*(II|I)\s*SEM/.exec(x);return m?RM[m[1]]+'-'+RM[m[2]]:''}
+const bl=b=>/^\d{2}BD$/i.test(String(b))?'20'+String(b).slice(0,2):String(b||'');
 const ay4=b=>{let y=+String(b).slice(0,2);return y?'20'+y+'-'+(y+4):''};
 const ayOf=(b,y)=>{let n=+String(b).slice(0,2);if(!n)return'';return(2000+n+y-1)+'-'+String((n+y)%100).padStart(2,'0')};
 const vis=()=>S.terms.filter(t=>(!window.__acl||__acl.yearOK(t.y,true))&&(!V.batch||t.batch===V.batch));
@@ -2045,7 +2046,7 @@ function msTop(){
  const bs=[...new Set(S.terms.filter(t=>!window.__acl||__acl.yearOK(t.y,true)).map(t=>t.batch))].sort().reverse();
  if(V.batch&&!bs.includes(V.batch))V.batch='';
  const regOf=b=>(S.terms.find(t=>t.batch===b)||{}).reg||'';
- $('msChips').innerHTML='<span class="lb">Batch</span><button type="button" class="chip" data-chip="" aria-pressed="'+(!V.batch)+'">All</button>'+bs.map(b=>'<button type="button" class="chip" data-chip="'+esc(b)+'" aria-pressed="'+(V.batch===b)+'">'+esc(b)+' · '+esc(regOf(b))+' · '+ay4(b)+'</button>').join('');
+ $('msChips').innerHTML='<span class="lb">Batch</span><button type="button" class="chip" data-chip="" aria-pressed="'+(!V.batch)+'">All</button>'+bs.map(b=>'<button type="button" class="chip" data-chip="'+esc(b)+'" aria-pressed="'+(V.batch===b)+'">'+esc(bl(b))+' · '+esc(regOf(b))+' · '+ay4(b)+'</button>').join('');
  // overview
  let h='';const vt=vis();
  [1,2,3,4].forEach(y=>{if(window.__acl&&!__acl.yearOK(y,true))return;const ts=vt.filter(t=>t.y===y);if(!V.batch&&!ts.length)return;
@@ -2054,7 +2055,7 @@ function msTop(){
    L.forEach(t=>{if(t.ph){h+='<div class="msc"><div class="h"><b>'+y+'-'+sm+'</b><span class="st s-none">Needs calendar</span></div><div class="w"><span class="n small" style="font-weight:400">No dates for this semester yet.</span></div><div class="f"><button type="button" class="secondary" data-addsem="'+y+':'+sm+'">Add this semester</button></div></div>';return}
     const st=status(t),e=gen(t,'e');
     const W=[['Mid I','k-m1',rng(t.m1F,t.m1T||lastDate(t,'m1'))],['Mid II','k-m2',rng(t.m2F,t.m2T||lastDate(t,'m2'))],['External','k-e',rng(t.eF,t.eT||e[e.length-1])],['Lab','k-lb',t.pF?rng(t.pF,t.pT):''],['Supply','k-sp',t.sF?rng(t.sF,t.sT):'']];
-    h+='<div class="msc'+(V.tid===t.id?' sel':'')+'" data-pv="'+esc(t.id)+'"><div class="h"><b>'+y+'-'+sm+'</b>'+(V.batch?'':'<small>'+esc(t.batch)+' '+esc(t.reg)+'</small>')+'<span class="st '+st[1]+'">'+st[0]+'</span></div>'+W.map(x=>'<div class="w"><i class="dot '+x[1]+'"></i><span class="n">'+x[0]+'</span><span class="d">'+(x[2]?esc(x[2]):'<span style="color:#8a99ac">Awaiting calendar</span>')+'</span></div>').join('')+'<div class="f"><button type="button" class="secondary" data-pvb="'+esc(t.id)+'">Preview papers</button></div></div>'})});
+    h+='<div class="msc'+(V.tid===t.id?' sel':'')+'" data-pv="'+esc(t.id)+'"><div class="h"><b>'+y+'-'+sm+'</b>'+(V.batch?'':'<small>'+esc(bl(t.batch))+' '+esc(t.reg)+'</small>')+'<span class="st '+st[1]+'">'+st[0]+'</span></div>'+W.map(x=>'<div class="w"><i class="dot '+x[1]+'"></i><span class="n">'+x[0]+'</span><span class="d">'+(x[2]?esc(x[2]):'<span style="color:#8a99ac">Awaiting calendar</span>')+'</span></div>').join('')+'<div class="f"><button type="button" class="secondary" data-pvb="'+esc(t.id)+'">Preview papers</button></div></div>'})});
   h+='</div>'});
  $('msOv').innerHTML=h||'<div class="small">No semesters yet. Add one below, or press Build schedule after uploading the Academic calendar.</div>';
  // choose preview term
@@ -2065,7 +2066,7 @@ function msTop(){
  const c=calc(t,V.w,V.bc),R=S.pr,sv=(t.sv||{})[V.w+'|'+V.bc];
  const slotOpts=[];c.labPre.concat(c.rows,c.labRows).forEach(r=>{if(r.skip)return;['FN','AN'].forEach(sx=>slotOpts.push('<option value="'+r.d+'|'+sx+'">'+sdate(r.d)+' · '+sx+'</option>'))});
  const opts=slotOpts.join('');
- let L='<div class="pvh"><h3>Schedule preview</h3><span class="small">'+esc(t.batch+' '+(t.reg||''))+' · '+t.y+'-'+t.sem+' '+WN[V.w]+' · '+(V.bc?esc(BRN[V.bc]||V.bc):'All branches')+(c.dates.length?' · '+esc(rng(c.dates[0],c.dates[c.dates.length-1])):'')+'</span><span class="st '+(sv&&sv===c.sig?'s-done':'s-draft')+'">'+(sv&&sv===c.sig?'Saved to timetable':'Draft, not saved')+'</span></div>';
+ let L='<div class="pvh"><h3>Schedule preview</h3><span class="small">'+esc(bl(t.batch)+' '+(t.reg||''))+' · '+t.y+'-'+t.sem+' '+WN[V.w]+' · '+(V.bc?esc(BRN[V.bc]||V.bc):'All branches')+(c.dates.length?' · '+esc(rng(c.dates[0],c.dates[c.dates.length-1])):'')+'</span><span class="st '+(sv&&sv===c.sig?'s-done':'s-draft')+'">'+(sv&&sv===c.sig?'Saved to timetable':'Draft, not saved')+'</span></div>';
  L+='<div class="tabs" role="group" aria-label="Exam window">'+['m1','m2','e'].map(k=>'<button type="button" class="secondary" data-win="'+k+'" aria-pressed="'+(V.w===k)+'">'+WN[k]+'</button>').join('')+'<span style="margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:#4a5b70">Branch <select id="msBr" style="width:auto"><option value="">All branches</option>'+allBc.map(b=>'<option value="'+esc(b)+'"'+(V.bc===b?' selected':'')+'>'+esc(BRN[b]||b||'Common')+'</option>').join('')+'</select></span></div>';
  if(!c.rows.length&&!c.labPre.length){L+='<div class="small" style="padding:12px;border:1px dashed #c5d3e4;border-radius:10px">'+(c.list.length?'No dates yet for this window. Enter its start date in the editor below or press Build schedule.':'No subjects found. Upload them on Master subjects (or build a timetable once), then come back.')+'</div>'}
  else{L+='<table class="pv"><thead><tr><th scope="col" style="width:20%">Date</th><th scope="col" style="width:40%">Forenoon (FN)</th><th scope="col" style="width:40%">Afternoon (AN)</th></tr></thead><tbody>';
@@ -2155,7 +2156,7 @@ window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
 <script id="kpjs">(function(){
-var BUILD='2026-12-31.1',g=function(i){return document.getElementById(i)};
+var BUILD='2026-12-31.2',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function jp(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
