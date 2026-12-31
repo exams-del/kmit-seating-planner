@@ -1173,7 +1173,7 @@ const cred=()=>{try{let o=JSON.parse(localStorage.getItem(KEY));if(o&&o.h)return
 const inn=()=>sessionStorage.getItem(SS)==='1';
 function view(v,msg,ok){$('authLogin').hidden=v!=='login';$('authChange').hidden=v!=='change';$('authMsg').textContent=msg||'';$('authMsg').className=ok?'ok':'';['authPass','chOld','chNew','chNew2'].forEach(i=>$(i).value='')}
 function lock(){document.body.classList.add('locked');sessionStorage.removeItem(SS);view('login');setTimeout(()=>$('authPass').focus(),0)}
-function unlock(){document.body.classList.remove('locked');sessionStorage.setItem(SS,'1');$('whoami').textContent=cred().user;window.scrollTo(0,0)}
+function unlock(){document.body.classList.remove('locked');sessionStorage.setItem(SS,'1');$('whoami').textContent='';window.scrollTo(0,0)}
 $('authLogin').onsubmit=e=>{e.preventDefault();const c=cred();if(H($('authPass').value)===c.h)unlock();else view('login','Wrong password.')};
 $('toChange').onclick=()=>{view('change');$('chOld').focus()};
 $('chgPw').onclick=()=>{document.body.classList.add('locked');view('change');$('chOld').focus()};
