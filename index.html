@@ -395,7 +395,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </div>
 <div id="mpMsg" class="small" style="margin-top:6px;font-weight:650" role="status"></div>
 <h3 style="margin:16px 0 6px;font-size:15px">Cases</h3>
-<div style="overflow-x:auto"><table id="mpTable" class="mptab"><thead><tr><th style="width:34px"><input type="checkbox" id="mpAll" checked aria-label="Select all"></th><th>Hall ticket</th><th>Name</th><th>Subject</th><th>Date</th><th>Rule</th><th style="width:130px">Action</th></tr></thead><tbody></tbody></table></div>
+<div style="overflow-x:auto"><table id="mpTable" class="mptab"><thead><tr><th style="width:34px"><input type="checkbox" id="mpAll" checked aria-label="Select all"></th><th>Hall ticket</th><th>Name</th><th>Subject</th><th>Year</th><th>Date</th><th>Rule</th><th style="width:130px">Action</th></tr></thead><tbody></tbody></table></div>
 <div class="actions"><button type="button" id="mpPrintAll">Print all four documents</button><button type="button" class="secondary" data-mpp="circular">Circular</button><button type="button" class="secondary" data-mpp="mom">Minutes of Meeting</button><button type="button" class="secondary" data-mpp="order">Order copy</button><button type="button" class="secondary" data-mpp="form">Malpractice form</button></div>
 <div class="small" style="margin-top:6px">Prints the ticked cases. The Order copy lists all ticked cases in one table; the Minutes and the form are one page per student.</div>
 <details class="adv"><summary>Committee and document date</summary>
@@ -1559,17 +1559,17 @@ g('mpExpFile').onchange=async function(){let f=this.files[0];if(!f)return;try{le
 g('mpCode').oninput=expFill;g('mpSubject').oninput=expFill;
 function nmOf(x){return x.subName||((typeof MASTER!=='undefined'&&MASTER.find(m=>m.code&&m.code===x.subCode))||{}).name||x.subCode||''}
 function buildPick(ht,auto){let all=[],mine=[];sessKeys().forEach(k=>{let a=sessionAllocations[k]||{},e=a.exam||{},q=k.split('|'),b=+q[2]||0,st=null,rm='';((a.rooms)||[]).forEach(r=>(r.students||[]).forEach(x=>{if(ht&&String(x.ht).toUpperCase()===ht){st=x;rm=r.room}}));
- let sub='',code='';try{sub=examSubject(e,b)||''}catch(x){}try{code=(e.subCode&&String(e.subCode).trim())||(window.findSubjectCode?findSubjectCode(sub):'')||''}catch(x){}
+ let sub='',code='';try{sub=examSubject(e,b)||''}catch(x){}try{code=(e.subCode&&String(e.subCode).trim())||(window.findSubjectCode?findSubjectCode(sub):'')||''}catch(x){}let pys='';
  if(st&&st._sup===true){sub=nmOf(st)||sub;code=st.subCode||code}
  if(st&&st._sup!==true&&/;/.test(sub)){try{let rg0=(st.reg||(typeof regOfHt==='function'?regOfHt(ht):'')||''),dg=(/(\d{2})\s*$/.exec(String(rg0))||[])[1],P=sub.split(/\s*;\s*/).filter(Boolean).map(t=>{let m=/^\s*([0-9]{2,3}[A-Z0-9]{2,4})\s*[-\u2013]\s*(.+)$/i.exec(t);return{t,c:m?m[1].toUpperCase():'',n:m?m[2].trim():t}});
   if(dg&&P.length>1){let Q=P.filter(x=>x.c&&x.c.slice(0,2)===dg);if(Q.length===1){sub=Q[0].n;code=Q[0].c}}}catch(x){}}
  try{if(ht&&st){let bc=ht.slice(6,8),rg=(st.reg||(typeof regOfHt==='function'?regOfHt(ht):'')||''),sup=st._sup===true,M=(typeof MASTER!=='undefined'?MASTER:[]).filter(m=>m.date===q[0]&&m.sess===q[1]&&m.bc===bc&&m.kind===(sup?'Supply':'Regular'));
   if(M.length>1&&rg){let M2=M.filter(m=>m.reg===rg);if(M2.length)M=M2}
   if(sup&&M.length>1){let n=mNorm(sub),c0=mNorm(code),M3=M.filter(m=>(c0&&mNorm(m.code)===c0)||mNorm(m.name)===n||(m.abbr&&mNorm(m.abbr)===n));if(M3.length)M=M3}
-  let m=M[0],orig=code;if(m&&m.name){sub=fullSubj(Object.assign({},m,{reg:m.reg||rg}))||sub;code=m.code||(orig&&orig!==m.abbr?orig:'')}
+  let m=M[0],orig=code;pys=m&&m.ys||'';if(m&&m.name){sub=fullSubj(Object.assign({},m,{reg:m.reg||rg}))||sub;code=m.code||(orig&&orig!==m.abbr?orig:'')}
   let SM=JSON.parse(localStorage.getItem('kmitSubjMaster')||'[]');if(SM.length&&sub){let n=mNorm(sub),h=SM.find(x=>x.reg===rg&&(!x.bc||x.bc===bc)&&mNorm(x.name)===n)||SM.find(x=>mNorm(x.name)===n&&(!x.bc||x.bc===bc));if(h){if(!code)code=h.code;if(h.name)sub=h.name}}
 }}catch(x){}
- let o={k,date:q[0],sess:q[1],b,sub,code,room:rm,ys:st&&st.ys||'',type:e.type||'',seated:!!st};all.push(o);if(st)mine.push(o)});
+ let o={k,date:q[0],sess:q[1],b,sub,code,room:rm,ys:st&&st.ys||pys,type:e.type||'',seated:!!st};all.push(o);if(st)mine.push(o)});
  let ex=[];if(ht){try{let bc=ht.slice(6,8),rg=(typeof regOfHt==='function'?regOfHt(ht):'')||'',MS=(typeof MASTER!=='undefined'?MASTER:[]),have=o=>mine.concat(ex).some(x=>(o.code&&mNorm(x.code)===mNorm(o.code))||mNorm(x.sub)===mNorm(o.sub)),nmf=(n,r)=>{try{return fullSubj({name:n,code:'',reg:r,bc,ys:''})||n}catch(e){return n}};
   (typeof SUP!=='undefined'?SUP:[]).filter(r=>String(r.ht).toUpperCase()===ht).forEach(r=>{let m=MS.find(m=>m.kind==='Supply'&&m.bc===bc&&((r.subCode&&mNorm(m.code)===mNorm(r.subCode))||mNorm(m.name)===mNorm(r.subName))&&(!m.reg||!r.reg||m.reg===r.reg));let o={k:'',date:m?m.date:'',sess:m?m.sess:'',b:0,sub:nmf(r.subName,r.reg),code:r.subCode||(m&&m.code)||'',room:'',ys:r.ys||'',type:'SUPPLEMENTARY',seated:false};if(!have(o))ex.push(o)});
   let ys0=(mine.find(x=>x.ys)||{}).ys||'';if(!mine.some(x=>x.seated&&/./.test(x.ys||''))&&rg)MS.filter(m=>m.kind==='Regular'&&m.bc===bc&&m.reg===rg&&(!ys0||!m.ys||ysNorm(m.ys)===ysNorm(ys0))).forEach(m=>{let o={k:'',date:m.date,sess:m.sess,b:0,sub:nmf(m.name,rg),code:m.code||'',room:'',ys:m.ys||'',type:'',seated:false};if(!have(o))ex.push(o)})}catch(x){}}
@@ -1578,7 +1578,7 @@ function buildPick(ht,auto){let all=[],mine=[];sessKeys().forEach(k=>{let a=sess
  if(auto&&ht&&mine.length===1&&!ex.length){p.value='0';applyPick()}}
 function applyPick(){let o=PICKS[+g('mpPick').value];if(!o)return;g('mpSubject').value=o.sub;g('mpCode').value=o.code;g('mpDate').value=o.date;g('mpSess').value=o.sess;g('mpExam').value=o.k;
  let e=(sessionAllocations[o.k]||{}).exam||{};g('mpExamName').value=examName(e.type||o.type||'',o.date);expFill();
- let R=['','I','II','III','IV'],m=/\b(IV|III|II|I)\s*YEAR\s*(II|I)\s*SEM/i.exec(o.ys||'')||/^\s*(IV|III|II|I)\s*[\/\-]\s*(II|I)\s*$/i.exec(o.ys||'')||/\b(IV|III|II|I)\s*YEAR\s*(II|I)\s*SEM/i.exec(e.title||'');
+ let R=['','I','II','III','IV'],m=/\b(IV|III|II|I)\s*YEAR\s*(II|I)\s*SEM/i.exec(ysNorm(o.ys)||'')||/^\s*(IV|III|II|I)\s*[\/\-]\s*(II|I)\s*$/i.exec(ysNorm(o.ys)||'')||/\b(IV|III|II|I)\s*YEAR\s*(II|I)\s*SEM/i.exec(e.title||'');
  if(!m){let h=g('mpHt').value.trim().toUpperCase(),a=+('20'+h.slice(0,2)),d=o.date?+o.date.slice(0,4):0,mo=o.date?+o.date.slice(5,7):0;if(a&&d&&/^\d\d/.test(h)){let y0=mo>=7?d:d-1,yr=y0-a+1+(h[4]==='5'?1:0);if(yr>=1&&yr<=4)m=[0,R[yr],(mo>=7||mo===1)?'I':'II']}}
  if(m){g('mpYr').value=m[1].toUpperCase();g('mpSem').value=m[2].toUpperCase()}else{try{g('mpYr').value=g('examYear').value;g('mpSem').value=g('examSem').value}catch(x){}}}
 g('mpPick').onchange=applyPick;
@@ -1605,7 +1605,7 @@ g('mpAdd').onclick=function(){let c=form(),miss=[];[['ht','hall ticket'],['name'
  if(!c.reg)c.reg=window.regOfHt?regOfHt(c.ht):'';if(!c.serial)c.serial=nextSerial();
  if(edit!==null&&S.cases[edit]){c.sel=S.cases[edit].sel!==false;S.cases[edit]=c;g('mpMsg').textContent='Case updated.'}else{c.sel=true;S.cases.push(c);g('mpMsg').textContent='Case added.'}
  save();let ex=g('mpExam').value;clearForm();g('mpExam').value=ex;if(ex)g('mpExam').onchange();render()};
-function render(){let tb=g('mpTable').querySelector('tbody');tb.innerHTML=S.cases.length?S.cases.map((c,i)=>(window.__aclCase&&!window.__aclCase(c))?'':'<tr><td><input type="checkbox" data-s="'+i+'"'+(c.sel!==false?' checked':'')+'></td><td>'+E(c.ht)+'</td><td>'+E(c.name)+'</td><td>'+E(c.subject)+'</td><td>'+E(FD(c.date)+' '+c.sess)+'</td><td>'+E(dotted(c.rule))+'</td><td><button type="button" class="secondary" data-e="'+i+'">Edit</button> <button type="button" class="danger" data-d="'+i+'">Delete</button></td></tr>').join(''):'<tr><td colspan="7" class="small">No cases yet.</td></tr>';
+function render(){let tb=g('mpTable').querySelector('tbody');tb.innerHTML=S.cases.length?S.cases.map((c,i)=>(window.__aclCase&&!window.__aclCase(c))?'':'<tr><td><input type="checkbox" data-s="'+i+'"'+(c.sel!==false?' checked':'')+'></td><td>'+E(c.ht)+'</td><td>'+E(c.name)+'</td><td>'+E(c.subject)+'</td><td>'+E(c.yr)+'</td><td>'+E(FD(c.date)+' '+c.sess)+'</td><td>'+E(dotted(c.rule))+'</td><td><button type="button" class="secondary" data-e="'+i+'">Edit</button> <button type="button" class="danger" data-d="'+i+'">Delete</button></td></tr>').join(''):'<tr><td colspan="8" class="small">No cases yet.</td></tr>';
  tb.querySelectorAll('[data-s]').forEach(el=>el.onchange=()=>{S.cases[+el.dataset.s].sel=el.checked;save();g('mpAll').checked=S.cases.every(c=>c.sel!==false)});
  tb.querySelectorAll('[data-e]').forEach(el=>el.onclick=()=>{edit=+el.dataset.e;setForm(S.cases[edit]);g('mpAdd').textContent='Update case';window.scrollTo(0,0)});
  tb.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>{if(!confirm('Delete this case?'))return;S.cases.splice(+el.dataset.d,1);save();clearForm();render()});
