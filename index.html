@@ -1252,7 +1252,7 @@ const SB_KEY='sb_publishable_g_VMeR0Qg_3riLM-O7iJ9Q_-yfkWOwi';
 if(!SB_URL||!SB_KEY)return;
 const AUTHK='kmitSb_auth',METAK='kmitSb_meta',KEYS=[typeof LS!=='undefined'?LS:'kmit_state','kmit_rosters','kmitMaster','kmitSUP','kmitRoomSets','kmitWork','kmitMalpractice','kmitSubjMaster','kmitTTBuilder','kmitAcademicCalendar','kmitMasterSchedule','kmitSeatingHistory','kmitPrinted','kmitEditLog','kmitReprint'];
 const _set=Storage.prototype.setItem,_rem=Storage.prototype.removeItem;window.kmitSignOut=function(){if(!confirm('Sign out? Rosters and settings cached on this device will be cleared. Your saved work stays on the server and comes back when you sign in.'))return;try{KEYS.concat([METAK,AUTHK,'kmitIn']).forEach(k=>_rem.call(localStorage,k))}catch(e){}try{sessionStorage.removeItem('kmitIn')}catch(e){}location.reload()};
-let S=null,V={},dirty=new Set(),T={},busy=false;
+let S=null,V={},dirty=new Set(),T={},busy=false,SENT={};
 try{S=JSON.parse(localStorage.getItem(AUTHK)||'null')}catch(e){}
 try{let m=JSON.parse(localStorage.getItem(METAK)||'{}');V=m.v||{};dirty=new Set(m.d||[])}catch(e){}
 const saveMeta=()=>_set.call(localStorage,METAK,JSON.stringify({v:V,d:[...dirty]}));
@@ -1286,15 +1286,15 @@ async function pullAll(){let r=await api('/rest/v1/rpc/get_planner_store',{metho
 let rows=await r.json(),changed=false;
 for(const row of rows){if(!KEYS.includes(row.key))continue;let local=localStorage.getItem(row.key),kv=V[row.key]||0;if(row.version===kv&&(local||row.value===''))continue;
 if(dirty.has(row.key)&&(local||'')!==row.value){if(confirm('"'+label(row.key)+'" was changed by '+(row.updated_by||'someone')+' while you also have unsaved changes here.\n\nOK = keep MY copy (overwrite theirs)\nCancel = take THEIR copy')){V[row.key]=row.version;continue}}
-if(row.value==='')_rem.call(localStorage,row.key);else _set.call(localStorage,row.key,row.value);V[row.key]=row.version;dirty.delete(row.key);changed=true}
+if(row.value==='')_rem.call(localStorage,row.key);else _set.call(localStorage,row.key,row.value);V[row.key]=row.version;SENT[row.key]={v:row.value,n:row.version};dirty.delete(row.key);changed=true}
 KEYS.forEach(k=>{if(!rows.some(x=>x.key===k)&&localStorage.getItem(k)!=null){V[k]=0;dirty.add(k)}});
 saveMeta();dirty.forEach(k=>queue(k,300));return changed}
 function queue(k,ms){dirty.add(k);saveMeta();clearTimeout(T[k]);T[k]=setTimeout(()=>push(k),ms||1500)}
 async function curVer(k){let r=await api('/rest/v1/planner_store?key=eq.'+encodeURIComponent(k)+'&select=version');let j=await r.json();V[k]=j.length?j[0].version:0}
-async function push(k){try{let val=localStorage.getItem(k);if(val==null)val='';let r=await api('/rest/v1/rpc/save_planner',{method:'POST',body:JSON.stringify({p_key:k,p_value:val,p_version:V[k]||0})}),t=await r.text();
+async function push(k){try{let val=localStorage.getItem(k);if(val==null)val='';if(SENT[k]&&SENT[k].v===val&&SENT[k].n===(V[k]||0)){dirty.delete(k);saveMeta();return}let r=await api('/rest/v1/rpc/save_planner',{method:'POST',body:JSON.stringify({p_key:k,p_value:val,p_version:V[k]||0})}),t=await r.text();
 if(!r.ok){if(/not allowed/i.test(t)){say('View-only account: your changes are NOT saved to the server.',true);return}throw new Error(t.slice(0,140))}
 let n=JSON.parse(t);if(n<0){if(confirm('Someone else saved "'+label(k)+'" after you opened it.\n\nOK = overwrite their version with MINE\nCancel = discard mine and load THEIR version')){await curVer(k);return push(k)}dirty.delete(k);V[k]=-1;saveMeta();await pullAll();location.reload();return}
-V[k]=n;dirty.delete(k);saveMeta();say('Saved to server '+hhmm())}catch(e){say('Not saved yet: '+e.message,true)}}
+V[k]=n;SENT[k]={v:val,n:n};dirty.delete(k);saveMeta();say('Saved to server '+hhmm())}catch(e){say('Not saved yet: '+e.message,true)}}
 /* ---- watch the app's saves ---- */
 Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===localStorage&&KEYS.includes(k)&&S)queue(k)};
 Storage.prototype.removeItem=function(k){_rem.call(this,k);if(this===localStorage&&KEYS.includes(k)&&S)queue(k)};
@@ -1919,12 +1919,12 @@ window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
 <script id="kpjs">(function(){
-var BUILD='2026-12-30.8',g=function(i){return document.getElementById(i)};
+var BUILD='2026-12-30.9',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function jp(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
 var _set=Storage.prototype.setItem;
-function sigS(a){return JSON.stringify((a.rooms||[]).map(function(r){return[r.room,r.capacity,r.block,r.floor,r.s||[]]}))} function sigL(a){return(a.rooms||[]).map(function(r){return r.room+':'+(r.students||[]).map(function(x){return x.ht}).join(',')}).join(';')} function sigFull(a){return JSON.stringify((a.rooms||[]).map(function(r){return[r.room,r.capacity,r.block,r.floor,(r.students||[]).map(function(x){return[x.ht,x.name,x.subCode||'',x.reg||'',!!x._sup]})]}))}
+function sigS(a){return JSON.stringify((a.rooms||[]).map(function(r){return[r.room,r.capacity,r.block,r.floor,r.s||[]]}))} function kh(x){x=String(x);var h1=2166136261,h2=5381,i,c;for(i=0;i<x.length;i++){c=x.charCodeAt(i);h1=Math.imul(h1^c,16777619)>>>0;h2=(Math.imul(h2,33)^c)>>>0}return'h'+h1.toString(36)+h2.toString(36)+x.length.toString(36)}function same(st,cur){return st===cur||st===kh(cur)}function compactP(P){Object.keys(P).forEach(function(q){var v=P[q];if(!v)return;['sig','full'].forEach(function(f){if(typeof v[f]==='string'&&v[f].charAt(0)!=='h'&&v[f].length>20)v[f]=kh(v[f]);else if(typeof v[f]==='string'&&v[f].charAt(0)!=='h')v[f]=kh(v[f])})})}function sigL(a){return(a.rooms||[]).map(function(r){return r.room+':'+(r.students||[]).map(function(x){return x.ht}).join(',')}).join(';')} function sigFull(a){return JSON.stringify((a.rooms||[]).map(function(r){return[r.room,r.capacity,r.block,r.floor,(r.students||[]).map(function(x){return[x.ht,x.name,x.subCode||'',x.reg||'',!!x._sup]})]}))}
 function sessOf(k){var q=k.split('|');return{d:q[0],s:q[1],b:parseInt(q[2])||0}}
 /* ---------- 1. plan history ---------- */
 Storage.prototype.setItem=function(k,v){
@@ -1979,12 +1979,12 @@ function issues(k){var a=sessionAllocations[k],o=[];if(!a)return o;var q=sessOf(
  Object.keys(dup).slice(0,5).forEach(function(h){o.push(h+' is seated in two rooms ('+dup[h]+').')});
  var e=a.exam||{};if(e.type!=='SUPPLEMENTARY'&&q.b!==2){var sub='';try{sub=examSubject(e,q.b)}catch(x){sub=e.subject||''}if(!String(sub||'').trim())o.push('No subject name is set for this session.')}
  return o}
-function markPrinted(k){var a=sessionAllocations[k];if(!a)return;var P=jp('kmitPrinted',{});P[k]={sig:sigL(a),full:sigFull(a),t:Date.now()};_set.call(localStorage,'kmitPrinted',JSON.stringify(P));try{var R0=jp('kmitReprint',{});if(R0[k]){delete R0[k];localStorage.setItem('kmitReprint',JSON.stringify(R0));setTimeout(function(){try{paintReprint()}catch(e){}},300)}}catch(e){}}
+function markPrinted(k){var a=sessionAllocations[k];if(!a)return;var P=jp('kmitPrinted',{});P[k]={sig:kh(sigL(a)),full:kh(sigFull(a)),t:Date.now()};compactP(P);_set.call(localStorage,'kmitPrinted',JSON.stringify(P));try{var R0=jp('kmitReprint',{});if(R0[k]){delete R0[k];localStorage.setItem('kmitReprint',JSON.stringify(R0));setTimeout(function(){try{paintReprint()}catch(e){}},300)}}catch(e){}}
 var _print=window.print;
 window.print=function(){try{if(!document.body.classList.contains('mpp')){var k=akey();if(sessionAllocations[k]){var is=issues(k);if(is.length&&!confirm('Please check before printing:\n\n- '+is.join('\n- ')+'\n\nPrint anyway?'))return;markPrinted(k);setTimeout(function(){try{decorate();if(g('hmSess'))renderPlans()}catch(e){}},1500)}}}catch(e){}return _print.apply(this,arguments)};
 /* ---------- 2. tags ---------- */
 function tagsFor(k){var a=sessionAllocations[k],q=sessOf(k),e=a.exam||{},t=[],P=jp('kmitPrinted',{})[k];t.push({t:'Generated',c:'ok'});
- if(!P)t.push({t:'Not printed',c:''});else if(P.full?P.full!==sigFull(a):P.sig!==sigL(a))t.push({t:'Changed after print',c:'bd'});else t.push({t:'Printed',c:'pr'});
+ if(!P)t.push({t:'Not printed',c:''});else if(P.full?!same(P.full,sigFull(a)):!same(P.sig,sigL(a)))t.push({t:'Changed after print',c:'bd'});else t.push({t:'Printed',c:'pr'});
  if(q.b===2||e.type==='SUPPLEMENTARY')t.push({t:'Supply',c:'sp'});else if(q.b===1)t.push({t:'AI&ML',c:''});
  var hts={};(a.rooms||[]).forEach(function(r){(r.students||[]).forEach(function(s){hts[String(s.ht).toUpperCase()]=1})});
  var n=(jp('kmitMalpractice',{}).cases||[]).filter(function(c){return hts[String(c.ht).toUpperCase()]&&(!c.date||c.date===q.d)}).length;if(n)t.push({t:'Malpractice '+n,c:'wn'});return t}
@@ -2000,7 +2000,7 @@ function renderPlans(){var box=g('hmSess');if(!box||typeof sessionAllocations===
 var _rp=renderPlans;renderPlans=function(){_rp();try{fold()}catch(e){}};
 var _ho=window.homeOpen;
 window.homeOpen=async function(){var r=_ho?await _ho.apply(this,arguments):0;try{renderPlans();buildLine();fold()}catch(e){}return r};
-function decorate(){var p=g('sessPick');if(!p||typeof sessionAllocations==='undefined')return;[].forEach.call(p.options,function(o){var a=sessionAllocations[o.value];if(!a||o.dataset.kp)return;var P=jp('kmitPrinted',{})[o.value];o.textContent+=P?(P.sig!==sigL(a)?'  ⚠ changed after print':'  ✓ printed'):'  ● not printed';o.dataset.kp=1})}
+function decorate(){var p=g('sessPick');if(!p||typeof sessionAllocations==='undefined')return;[].forEach.call(p.options,function(o){var a=sessionAllocations[o.value];if(!a||o.dataset.kp)return;var P=jp('kmitPrinted',{})[o.value];o.textContent+=P?(!same(P.sig,sigL(a))?'  ⚠ changed after print':'  ✓ printed'):'  ● not printed';o.dataset.kp=1})}
 var _rs=window.renderSessPick;if(typeof _rs==='function')window.renderSessPick=function(){var r=_rs.apply(this,arguments);try{decorate()}catch(e){}return r};
 /* ---------- build line + integrity ---------- */
 function buildLine(){var c=g('homeCard');if(!c)return;var l=g('kpBuild');if(!l){l=document.createElement('div');l.id='kpBuild';l.className='kpbuild';c.appendChild(l)}
