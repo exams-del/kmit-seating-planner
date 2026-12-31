@@ -537,10 +537,85 @@ window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morni
 #masterSchedCard table.msT td,#masterSchedCard table.msT th{border:1px solid var(--line);padding:5px 7px;text-align:left}
 #masterSchedCard .clash td{background:#fff7d6}
 @media print{#masterSchedCard .actions,#masterSchedCard .msedit{display:none}}
+#masterSchedCard .mshd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:6px 0 12px}
+#masterSchedCard .mshd .acts{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+#masterSchedCard .mschips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+#masterSchedCard .mschips .lb{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#4a5b70;margin-right:4px}
+#masterSchedCard .chip{padding:8px 14px;border-radius:999px;border:1px solid #c5d3e4;background:#fff;color:#16478a;font-size:13px;font-weight:700;cursor:pointer;min-height:38px}
+#masterSchedCard .chip[aria-pressed=true]{background:#0b2a4a;color:#fff;border-color:#0b2a4a}
+#masterSchedCard .mschips .br{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:#4a5b70}
+#masterSchedCard .mschips .br select{width:auto;min-width:150px}
+#masterSchedCard .lg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#4a5b70;margin:6px 0 10px}
+#masterSchedCard .lg span{display:flex;align-items:center;gap:6px}
+#masterSchedCard .dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+#masterSchedCard .k-m1{background:#4b91ee}#masterSchedCard .k-m2{background:#1d5798}#masterSchedCard .k-e{background:#0b2a4a}#masterSchedCard .k-lb{background:#7a4fb8}#masterSchedCard .k-sp{background:#d9822b}
+#masterSchedCard .st{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;display:inline-block}
+#masterSchedCard .s-done{background:#e6f6ec;color:#106b34}#masterSchedCard .s-sched{background:#e4eefc;color:#16478a}#masterSchedCard .s-draft{background:#fff1e0;color:#8a4300}#masterSchedCard .s-none{background:#eef1f5;color:#4a5b70}
+#masterSchedCard .ovy{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#4a5b70;margin:14px 0 6px}
+#masterSchedCard .ovr{display:flex;flex-wrap:wrap;gap:12px}
+#masterSchedCard .msc{flex:1 1 250px;min-width:0;background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:14px 14px 8px;box-sizing:border-box;cursor:pointer}
+#masterSchedCard .msc.sel{border:2px solid #1d5798;padding:13px 13px 7px}
+#masterSchedCard .msc .h{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+#masterSchedCard .msc .h b{font-size:17px;color:#0b2a4a}
+#masterSchedCard .msc .h small{color:#4a5b70;font-size:12px}
+#masterSchedCard .msc .h .st{margin-left:auto}
+#masterSchedCard .msc .w{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid #edf1f6;font-size:13px}
+#masterSchedCard .msc .w .n{font-weight:600;min-width:64px}
+#masterSchedCard .msc .w .d{color:#4a5b70;flex:1;min-width:0}
+#masterSchedCard .msc .f{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
+#masterSchedCard .msc .f button{padding:5px 10px;min-height:32px;font-size:12px}
+#masterSchedCard .pvw{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;margin-top:18px}
+#masterSchedCard .pvl{flex:999 1 560px;min-width:0}
+#masterSchedCard .pvr{flex:1 1 290px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#masterSchedCard .pvh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
+#masterSchedCard .pvh h3{margin:0;font-size:18px}
+#masterSchedCard .pvh .st{margin-left:auto}
+#masterSchedCard .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#masterSchedCard .tabs button{padding:6px 12px;min-height:34px;font-size:13px}
+#masterSchedCard .tabs button[aria-pressed=true]{background:#0b2a4a;color:#fff;border-color:#0b2a4a}
+#masterSchedCard table.pv{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #dbe4ef;border-radius:12px;background:#fff;overflow:clip}
+#masterSchedCard table.pv th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#4a5b70;text-align:left;padding:9px 12px;background:#f6f9fd;border-bottom:1px solid #dbe4ef}
+#masterSchedCard table.pv td,#masterSchedCard table.pv tbody th{padding:9px 12px;border-bottom:1px solid #e8eef6;font-size:13px;vertical-align:top;text-align:left;text-transform:none;letter-spacing:0;background:#fff;color:#12263f}
+#masterSchedCard table.pv tbody th{font-weight:700;white-space:nowrap}
+#masterSchedCard table.pv tr:last-child td,#masterSchedCard table.pv tr:last-child th{border-bottom:0}
+#masterSchedCard table.pv .no{color:#8a99ac}
+#masterSchedCard table.pv .ph td{background:#f6f9fd;font-weight:700;font-size:12px;color:#4a5b70}
+#masterSchedCard .pc.over{outline:2px dashed #1d5798;outline-offset:-3px}
+#masterSchedCard .pp{padding:4px 0}
+#masterSchedCard .pp[draggable=true]{cursor:grab}
+#masterSchedCard .pp .sb{font-size:12px;color:#4a5b70}
+#masterSchedCard .pp .sb.er{color:#a4161a;font-weight:600}
+#masterSchedCard .pp .tg{display:inline-block;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
+#masterSchedCard .pp .tg.lb{background:#efe7fa;color:#5b3a94}#masterSchedCard .pp .tg.sp{background:#fff1e0;color:#8a4300}
+#masterSchedCard .pp select{width:auto;max-width:100%;padding:3px 6px;font-size:12px;margin-top:4px}
+#masterSchedCard .pp button.up{padding:2px 8px;min-height:0;font-size:11px;margin-left:4px}
+#masterSchedCard .pcard{background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:14px 16px}
+#masterSchedCard .pcard h3{margin:0 0 8px;font-size:16px}
+#masterSchedCard .ck{display:flex;gap:10px;padding:7px 0;border-top:1px solid #edf1f6;font-size:13px;line-height:1.45}
+#masterSchedCard .ck svg{flex:none}
+#masterSchedCard .rl{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+#masterSchedCard .rl input{width:18px;height:18px;margin:0}
+#masterSchedCard .tgl{margin:16px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#masterSchedCard .tgl h3{margin:0;font-size:16px}
+#masterSchedCard #msChkOut ul{margin:6px 0 0 18px;padding:0}
+#masterSchedCard #msChkOut .okm{color:#106b34;font-weight:650}
+@media print{#masterSchedCard .mshd,#masterSchedCard .mschips,#masterSchedCard .lg,#masterSchedCard #msOv,#masterSchedCard #msPrev,#masterSchedCard .tgl{display:none}}
 </style>
 <section class="card screen-only" data-step="11" id="masterSchedCard">
 <h2>Master exam schedule</h2>
-<p class="small">Exam dates are worked out from each semester's calendar windows and the rules below. Change any date, holiday or rule and everything recalculates. A date you type in yourself is highlighted yellow and stays fixed; the other days follow from it. Changes save automatically.</p>
+<p class="small">All years of a batch in one place, built from the academic calendar and the master subjects. Pick a semester to preview its papers date by date. Change any date, holiday or rule and everything recalculates. A date you type in yourself is highlighted yellow and stays fixed. Changes save automatically.</p>
+<div class="mshd"><div class="acts">
+<button type="button" class="secondary" id="msUpCal">Upload calendar</button>
+<button type="button" class="secondary" id="msChk">Check master</button>
+<button type="button" class="secondary" id="msXls2">Export Excel</button>
+<button type="button" id="msBuild">Build schedule</button></div></div>
+<div id="msChkOut" class="small" role="status"></div>
+<div class="mschips" id="msChips"></div>
+<div class="lg" aria-label="Legend"><span><i class="dot k-m1"></i>Mid I</span><span><i class="dot k-m2"></i>Mid II</span><span><i class="dot k-e"></i>External</span><span><i class="dot k-lb"></i>Lab</span><span><i class="dot k-sp"></i>Supplementary</span></div>
+<div id="msOv"></div>
+<div class="pvw" id="msPrev"><div class="pvl" id="msPvL"></div><div class="pvr" id="msPvR"></div></div>
+<div class="tgl"><h3>Edit dates, holidays and rules</h3><button type="button" class="secondary" id="msEditToggle" aria-expanded="true" aria-controls="msEditWrap">Hide details</button></div>
+<div id="msEditWrap">
 <div class="mst msedit"><h3>Settings <span class="small" id="msSaved"></span></h3>
 <label style="display:block;margin-bottom:8px"><input type="checkbox" id="msSat"> Saturday is an exam day</label>
 <div class="small" style="margin-bottom:4px">Sundays are always off. Holidays (no exam on these dates):</div>
@@ -559,6 +634,7 @@ window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morni
 <div class="actions"><button type="button" class="secondary" id="msXls">Export Excel</button><button type="button" class="secondary" id="msCal">Update all from Academic calendar</button><button type="button" class="secondary" id="msReset">Reload 2026-27 calendar defaults</button></div>
 <div id="msPl" class="small" style="margin-top:8px"></div><div id="msWarn" class="small" style="margin-top:8px"></div>
 <div style="overflow-x:auto;margin-top:8px"><table class="msT" id="msAll"></table></div>
+</div>
 </section>
 <section class="card screen-only" data-step="12" id="usersCard"><h2>Users</h2>
 <div class="small" style="margin-bottom:10px">Admin only. Choose which pages and which years each person can open. This hides pages and years on screen; it does not stop a technical user reading other data from the server.<br><b>To add a person:</b> first create the login in Supabase (Authentication, Users, Add user, tick Auto confirm), then add the same email here.</div>
@@ -1710,6 +1786,9 @@ async function pushSubjects(regs){if(typeof window.sbApi!=='function')throw new 
  return{tot,skipped}}
 async function syncSubjects(regs,note){let m=g('smMsg');try{let r=await pushSubjects(regs);m.textContent=(note||'')+' Saved to server: '+r.tot+' subjects.'+(r.skipped?' '+r.skipped+' rows without branch or year/sem were not sent.':'')}catch(e){m.textContent=(note||'')+' Not saved to server: '+e.message}}
 window.smOpen=async function(){ldS();smRender();if(typeof window.sbApi!=='function')return;try{let S=await pullSubjects();if(S.length){SM=S;svS();smRender();g('smMsg').textContent='Loaded '+S.length+' subjects from the server.'}else if(SM.length){await syncSubjects([...new Set(SM.map(x=>x.reg))],'Server was empty.')}}catch(e){g('smMsg').textContent='Server not reachable: '+e.message}};
+window.__tbInfo=function(){ldB();return{kind:B.kind,n:B.rows.length}};
+window.__tbImport=function(o){ldS();ldB();if(B.rows.length&&B.kind!==o.kind&&!o.force)return false;let nr=o.rows.map(r=>Object.assign({id:uid()},r));let base=o.force?[]:B.rows.filter(r=>!o.replaceKeys.includes(r.reg+'|'+r.ys+'|'+r.bc));B.kind=o.kind;B.start=o.start||B.start;if(o.end)B.end=o.end;if(nr.some(r=>r.sess==='AN'))B.per='2';B.rows=base.concat(nr).sort((a,b)=>a.date.localeCompare(b.date)||(a.sess===b.sess?0:a.sess==='FN'?-1:1)||a.reg.localeCompare(b.reg)||a.ys.localeCompare(b.ys)||a.bc.localeCompare(b.bc));svB();writeSettings();renderRows();return true};
+window.__tbHtml=function(rows,kind){let sv=[B.rows,B.kind];B.rows=rows;B.kind=kind;let h='';try{h=ttHtml()}finally{B.rows=sv[0];B.kind=sv[1]}return h};
 window.tbOpen=function(){ldS();ldB();writeSettings();B.groups.forEach(G=>{if(!G.subs||!G.subs.length)loadSubs(G)});renderGroups();renderRows()};
 ldS();ldB();
 })();
@@ -1813,7 +1892,7 @@ const add=(s,n)=>ISO(U(s)+n*864e5);
 const dow=s=>new Date(U(s)).getUTCDay();
 const fmt=s=>{if(!s)return'';const p=s.split('-');return p[2]+'-'+p[1]+'-'+p[0]};
 function T(b,r,y,s,c,m1F,m1T,m2F,m2T,pF,pT,eF,eT){return{id:'t'+b+y+s,batch:b,reg:r,y:y,sem:s,m1F,m1T,m2F,m2T,pF,pT,eF,eT,pins:{}}}
-function seed(){return{sat:true,holidays:[{d:'2027-01-26',n:'Republic Day'}],
+function seed(){return{pr:{gap:1,lab:1,sup:1,fn:0},sat:true,holidays:[{d:'2027-01-26',n:'Republic Day'}],
 rules:{1:{md:3,mg:1,tp:5,tg:2},2:{md:5,mg:1,tp:6,tg:2},3:{md:5,mg:1,tp:6,tg:2},4:{md:5,mg:1,tp:6,tg:2}},
 terms:[
 T('26BD','KR25',1,1,0,'2026-10-12','2026-10-17','2027-01-04','','','','2027-01-21',''),
@@ -1825,7 +1904,7 @@ T('24BD','KR24',3,2,0,'2027-02-01','2027-02-06','2027-04-05','2027-04-10','2027-
 T('23BD','KR23',4,1,0,'2026-08-11','2026-08-18','2026-10-28','2026-11-03','2026-11-04','2026-11-10','2026-11-11','2026-11-23'),
 T('23BD','KR23',4,2,0,'2027-01-29','2027-02-04','2027-04-07','2027-04-16','2027-04-17','2027-04-23','2027-04-24','2027-05-03')]}}
 let S=null;
-function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||!Array.isArray(S.terms))S=seed();S.holidays=S.holidays||[];S.rules=S.rules||seed().rules}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}if(!S||!Array.isArray(S.terms))S=seed();S.holidays=S.holidays||[];S.rules=S.rules||seed().rules;S.pr=Object.assign({gap:1,lab:1,sup:1,fn:0},S.pr||{});S.terms.forEach((t,i)=>{if(!t.id)t.id='tx'+i})}
 let saveT=0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));$('msSaved').textContent='Saved '+new Date().toLocaleTimeString()}catch(e){$('msSaved').textContent='Could not save'}}
 const isHol=d=>S.holidays.some(h=>h.d===d);
@@ -1850,7 +1929,7 @@ function render(){
    h+='</div>';
    if(days.length&&to&&days[days.length-1]>to)h+=`<div class="wn">Last date ${fmt(days[days.length-1])} is after the window end ${fmt(to)}. Extend the window or reduce the days.</div>`;
    h+='</div>'});
-  h+=`<div class="msw"><b>Preparation / lab exams</b><div class="msedit msr"><div><label>From</label><input type="date" data-t="${ti}" data-f="pF" value="${esc(t.pF)}"></div><div><label>To</label><input type="date" data-t="${ti}" data-f="pT" value="${esc(t.pT)}"></div></div></div></div>`;
+  h+=`<div class="msw"><b>Preparation / lab exams</b><div class="msedit msr"><div><label>From</label><input type="date" data-t="${ti}" data-f="pF" value="${esc(t.pF)}"></div><div><label>To</label><input type="date" data-t="${ti}" data-f="pT" value="${esc(t.pT)}"></div></div></div><div class="msw"><b>Supplementary exams</b><div class="msedit msr"><div><label>From</label><input type="date" data-t="${ti}" data-f="sF" value="${esc(t.sF||'')}"></div><div><label>To</label><input type="date" data-t="${ti}" data-f="sT" value="${esc(t.sT||'')}"></div></div></div></div>`;
   return h}).join('');
  rows.sort((a,b)=>a.d.localeCompare(b.d)||a.t.y-b.t.y);
  const cnt={};rows.forEach(r=>cnt[r.d]=(cnt[r.d]||0)+1);
@@ -1859,14 +1938,14 @@ function render(){
  $('msPl').innerHTML=Object.keys(PL).length?'<b>Seating plans generated:</b> '+Object.keys(PL).sort().map(d=>fmt(d)+' '+[...PL[d]].sort().join('+')).join(' · ')+(extra.length?'<br><span class="wn">Not in the schedule above: '+extra.map(fmt).join(', ')+'</span>':''):'No seating plans generated yet.';
  const cl=Object.keys(cnt).filter(d=>cnt[d]>1).length;
  $('msWarn').textContent=cl?cl+' date(s) have exams for more than one batch (shaded). That is fine if they are in different sessions or rooms.':'';
- window.__ms={rows};
+ window.__ms={rows};try{msTop()}catch(e){console.error(e)}
 }
 function ch(fn){fn();render();clearTimeout(saveT);save()}
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('#masterSchedCard'))return;
  if(el.id==='msSat')return ch(()=>S.sat=el.checked);
  if(el.dataset.h!=null)return ch(()=>S.holidays[+el.dataset.h][el.dataset.k]=el.value);
  if(el.dataset.r){const[y,k]=el.dataset.r.split(':');return ch(()=>{S.rules[y]=S.rules[y]||{md:5,mg:1,tp:6,tg:2};S.rules[y][k]=Math.max(1,+el.value||1)})}
- if(el.dataset.f!=null)return ch(()=>{let t=S.terms[+el.dataset.t];t[el.dataset.f]=el.value;if(/^(m1|m2|p|e)[FT]$/.test(el.dataset.f))t.link=false});
+ if(el.dataset.f!=null)return ch(()=>{let t=S.terms[+el.dataset.t];t[el.dataset.f]=el.value;if(/^(m1|m2|p|e|s)[FT]$/.test(el.dataset.f))t.link=false});
  if(el.dataset.p){const[ti,w,i]=el.dataset.p.split(':');return ch(()=>{const t=S.terms[+ti];t.pins=t.pins||{};const a=t.pins[w]=t.pins[w]||[];const n=gen(t,w).length;while(a.length<n)a.push('');a[+i]=el.value})}
 });
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#masterSchedCard button');if(!b)return;const d=b.dataset;
@@ -1891,6 +1970,163 @@ function parseEv(x){let m=/^\s*((?:R?KR)\d+)\s+(IV|III|II|I)\s*\/\s*(II|I)\s*:\s
  let e=/\(to\s*(\d{2})-(\d{2})-(\d{4})\)/i.exec(m[4]);return{reg:m[1].toUpperCase(),y:RM[m[2].toUpperCase()],sem:RM[m[3].toUpperCase()],w,from:x.date||'',to:e?e[3]+'-'+e[2]+'-'+e[1]:''}}
 function linkAll(){let ch=0;calEntries().map(parseEv).filter(Boolean).forEach(p=>{let t=S.terms.find(t=>t.y===p.y&&t.sem===p.sem&&t.link!==false&&(!t.reg||!p.reg||t.reg===p.reg||p.reg==='R'+t.reg));if(!t||!p.from)return;
   if(t[p.w+'F']!==p.from){t[p.w+'F']=p.from;ch++}if(t[p.w+'T']!==p.to){t[p.w+'T']=p.to;ch++}});return ch}
+/* ---------- design: overview, preview, checks ---------- */
+const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],LONGD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const BRN={'05':'CSE','66':'CSE (AI&ML)','67':'CSE (DS)','12':'IT'};
+const YSN=['I YEAR I SEMESTER','I YEAR II SEMESTER','II YEAR I SEMESTER','II YEAR II SEMESTER','III YEAR I SEMESTER','III YEAR II SEMESTER','IV YEAR I SEMESTER','IV YEAR II SEMESTER'];
+const ysName=(y,s)=>YSN[(y-1)*2+(s-1)];
+const WN={m1:'Mid I',m2:'Mid II',e:'External'};
+let V={batch:'',tid:'',w:'e',bc:''};
+const lsj=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const dnum=s=>Math.round(U(s)/864e5);
+function rng(a,b){if(!a)return'';const p=a.split('-'),q=b?b.split('-'):null,m=x=>MON3[+x[1]-1];if(!q||b===a)return p[2]+' '+m(p)+' '+p[0];if(p[0]===q[0]&&p[1]===q[1])return p[2]+' to '+q[2]+' '+m(q)+' '+q[0];if(p[0]===q[0])return p[2]+' '+m(p)+' to '+q[2]+' '+m(q)+' '+q[0];return p[2]+' '+m(p)+' '+p[0]+' to '+q[2]+' '+m(q)+' '+q[0]}
+const sdate=s=>LONGD[dow(s)]+' '+s.slice(8,10)+' '+MON3[+s.slice(5,7)-1];
+function ysKey(x){x=String(x||'').toUpperCase();let m=/^\s*([1-4])\s*[-\/]\s*([12])\s*$/.exec(x);if(m)return m[1]+'-'+m[2];m=/(IV|III|II|I)\s*YEAR\s*[-,]?\s*(II|I)\s*SEM/.exec(x);return m?RM[m[1]]+'-'+RM[m[2]]:''}
+const ay4=b=>{let y=+String(b).slice(0,2);return y?'20'+y+'-'+(y+4):''};
+const ayOf=(b,y)=>{let n=+String(b).slice(0,2);if(!n)return'';return(2000+n+y-1)+'-'+String((n+y)%100).padStart(2,'0')};
+const vis=()=>S.terms.filter(t=>(!window.__acl||__acl.yearOK(t.y,true))&&(!V.batch||t.batch===V.batch));
+const termById=id=>S.terms.find(t=>t.id===id);
+function lastDate(t,w){const d=gen(t,w);return d[d.length-1]||''}
+function status(t){const has=['m1F','m2F','eF'].filter(k=>t[k]).length;if(!has)return['Needs calendar','s-none'];const last=t.eT||lastDate(t,'e')||t.m2T||t.m2F;if(has===3&&last&&last<ISO(Date.now()))return['Done','s-done'];if(has===3)return['Scheduled','s-sched'];return['Draft','s-draft']}
+function subjectsFor(t){const key=t.y+'-'+t.sem;let out=[],seen=new Set(),src='Master subjects';
+ (lsj('kmitSubjMaster')||[]).forEach(x=>{if(ysKey(x.ys)!==key)return;if(t.reg&&x.reg&&x.reg!==t.reg)return;const k=(x.bc||'')+'|'+(x.code||x.name);if(seen.has(k))return;seen.add(k);out.push({bc:x.bc||'',code:x.code||'',name:x.name,lab:!!x.lab})});
+ if(!out.length){src='the saved timetable';(lsj('kmitMaster')||[]).forEach(x=>{if(x.kind==='Supply')return;if(ysKey(x.ys)!==key)return;if(t.reg&&x.reg&&x.reg!==t.reg)return;const k=(x.bc||'')+'|'+(x.code||x.name);if(seen.has(k))return;seen.add(k);out.push({bc:x.bc||'',code:x.code||'',name:x.name,lab:/\blab\b|laboratory|practical/i.test(x.name)})})}
+ return{list:out,src}}
+function supplyFor(t){const key=t.y+'-'+t.sem,seen=new Map();(lsj('kmitSUP')||[]).forEach(x=>{if(ysKey(x.ys)!==key)return;const k=x.subCode||x.subName;if(!k||seen.has(k))return;seen.set(k,{code:x.subCode||'',name:x.subName||x.subCode,sup:true,bc:'S'})});return[...seen.values()]}
+const skipWhy=d=>dow(d)===0?'Sunday':isHol(d)?'Holiday':(dow(d)===6&&!S.sat)?'Saturday':'';
+function calc(t,w,bcSel){
+ const R=S.pr,dates=gen(t,w),SB=subjectsFor(t),list=SB.list,issues=[],papers=[],slots={};
+ const put=(d,sx,p)=>{p.date=d;p.sess=sx;(slots[d+'|'+sx]=slots[d+'|'+sx]||[]).push(p);papers.push(p)};
+ const pins=((t.sp||{})[w])||{},gapE=Math.max(1,(S.rules[t.y]||S.rules[1]).tg),gapW=w==='e'?gapE:Math.max(1,(S.rules[t.y]||S.rules[1]).mg);
+ let bcs=[...new Set(list.map(x=>x.bc))].sort();if(bcSel)bcs=bcs.filter(b=>b===bcSel);
+ let beyond=0,lastD=dates[dates.length-1]||'';
+ const nextSlot=(prev)=>{let d=prev?nextWork(add(prev,gapW)):lastD?nextWork(add(lastD,gapW)):'';return d};
+ function place(items,fixed,sess,datesAvail,occ,gapRule){let prev='';items.forEach(x=>{const k=x.bk;if(pins[k]){const[d,sx]=pins[k].split('|');put(d,sx,Object.assign({pinned:true},x));occ.add(d+'|'+sx);return}let d='',i=0;
+   for(;i<datesAvail.length;i++){const c=datesAvail[i];if(occ.has(c+'|'+sess))continue;if(gapRule&&prev&&dnum(c)-dnum(prev)<2)continue;d=c;break}
+   if(!d){let base=prev&&prev>lastD?prev:lastD;d=base?nextWork(add(base,gapW)):'';if(d){beyond++;x=Object.assign({beyond:true},x)}}
+   if(!d){issues.push({ok:false,t:'No window start date, so '+x.name+' has no date.'});return}
+   occ.add(d+'|'+sess);prev=d;put(d,sess,x)})}
+ if(!dates.length)issues.push({ok:false,t:'Enter the '+WN[w]+' window start date to build this schedule.'});
+ else{
+  bcs.forEach(b=>{const th=list.filter(x=>x.bc===b&&!x.lab).map(x=>Object.assign({bk:b+'|'+(x.code||x.name)},x)),occ=new Set();
+   place(th,0,'FN',dates,occ,R.gap&&w==='e');
+   if(w==='e'){const lb=list.filter(x=>x.bc===b&&x.lab).map(x=>Object.assign({bk:b+'|'+(x.code||x.name),isLab:true},x));
+    if(lb.length){if(R.lab){if(!t.pF)issues.push({ok:false,t:'Lab window not built yet ('+(BRN[b]||b)+')'});else{let ld=[],c=nextWork(t.pF);for(let i=0;i<lb.length;i++){ld.push(c);c=nextWork(add(c,1))}
+       const occL=new Set();let prev='';lb.forEach(x=>{if(pins[x.bk]){const[d,sx]=pins[x.bk].split('|');put(d,sx,Object.assign({pinned:true},x));return}const i=ld.findIndex(d=>!occL.has(d));const d=ld[i];occL.add(d);put(d,'FN',x)});
+       const le=ld[ld.length-1];if(t.pT&&le>t.pT)issues.push({ok:false,t:'Labs run past the lab window end ('+fmt(t.pT)+')'})}}
+     else{if(R.fn)issues.push({ok:false,t:'Labs need the afternoon session'});else place(lb,0,'AN',dates,new Set(),false)}}}});
+  if(w==='e'){const sp=supplyFor(t).map(x=>Object.assign({bk:'S|'+(x.code||x.name)},x));
+   if(sp.length){if(R.fn&&R.sup)issues.push({ok:false,t:sp.length+' supply paper(s) need the afternoon session, which is off'});else if(R.sup)place(sp,0,'AN',dates,new Set(),false);else place(sp,0,'FN',[],new Set(),false)}}
+ }
+ // clashes: two papers of one branch in one session
+ let clash=0;Object.keys(slots).forEach(k=>{const m={};slots[k].forEach(p=>{const q=p.bc+(p.sup?'s':'');m[q]=(m[q]||0)+1});if(Object.values(m).some(n=>n>1))clash++});
+ const theory=papers.filter(p=>!p.isLab);
+ const firstD=theory.length?theory.map(p=>p.date).sort()[0]:dates[0]||'',lastT=theory.length?theory.map(p=>p.date).sort().pop():lastD;
+ const rows=[];if(firstD){for(let d=firstD;d<=lastT;d=add(d,1))rows.push({d,skip:skipWhy(d),FN:slots[d+'|FN']||[],AN:slots[d+'|AN']||[],exam:dates.includes(d)})}
+ const labD=[...new Set(papers.filter(p=>p.isLab&&(p.date>lastT||p.date<firstD)).map(p=>p.date))].sort(),mkL=d=>({d,skip:'',FN:slots[d+'|FN']||[],AN:slots[d+'|AN']||[]}),labPre=labD.filter(d=>d<firstD).map(mkL),labRows=labD.filter(d=>d>lastT).map(mkL);
+ const skipped=rows.filter(r=>r.skip),sun=skipped.filter(r=>r.skip==='Sunday').length,hol=skipped.length-sun;
+ const wT=t[w+'T'],lastAll=papers.length?papers.map(p=>p.date).sort().pop():'';
+ const checks=[];
+ if(!list.length)checks.push({ok:false,t:'No subjects found for '+(t.reg||'this regulation')+' '+t.y+'-'+t.sem+'. Upload them on Master subjects.'});
+ checks.push(clash?{ok:false,t:clash+' session(s) hold two papers for one branch. Move one of them.'}:{ok:true,t:'No student has two papers in one session'});
+ checks.push({ok:true,t:(sun?sun+' Sunday'+(sun>1?'s':''):'No Sundays')+(hol?' and '+hol+' holiday'+(hol>1?'s':''):'')+' skipped'});
+ if(papers.length&&wT)checks.push(lastAll<=wT?{ok:true,t:'Every paper falls inside the '+WN[w]+' window'}:{ok:false,t:'Papers run past the window end ('+fmt(wT)+'): last paper '+fmt(lastAll)});
+ else if(beyond)checks.push({ok:false,t:beyond+' paper(s) are placed after the last exam day'});
+ const nocode=papers.filter(p=>!p.code&&!p.sup);if(nocode.length)checks.push({ok:false,t:nocode.length+' paper'+(nocode.length>1?'s have':' has')+' no subject code: '+[...new Set(nocode.map(p=>p.name))].slice(0,3).join(', ')});
+ issues.forEach(i=>checks.push(i));
+ if(w==='e'&&R.lab&&list.some(x=>x.lab)&&!t.pF&&!issues.some(i=>/Lab window/.test(i.t)))checks.push({ok:false,t:'Lab window not built yet'});
+ return{rows,labRows,labPre,papers,checks,list,src:SB.src,bcs,sig:papers.filter(p=>!p.sup).map(p=>[p.date,p.sess,p.bc,p.code,p.name].join('~')).sort().join('|'),dates}}
+function paperHtml(p,showBr,opts){const tags=(p.isLab?'<span class="tg lb">Lab</span>':'')+(p.sup?'<span class="tg sp">Supply</span>':'');
+ const sub=[p.code,(showBr&&p.bc&&p.bc!=='S')?(BRN[p.bc]||p.bc):'',p.sup?'supply papers share this session':'',p.beyond?'after the last exam day':''].filter(Boolean).join(' · ');
+ const mv='<select class="msmv" data-mv="'+esc(p.bk)+'" aria-label="Move '+esc(p.name)+'"><option value="">Move to...</option>'+opts+'</select>';
+ return '<div class="pp" draggable="true" data-pk="'+esc(p.bk)+'"><b>'+esc(p.name)+'</b>'+tags+(sub?'<div class="sb'+(p.code?'':' er')+'">'+esc(p.code?sub:('Subject code missing'+(sub?' · '+sub:'')))+'</div>':'<div class="sb er">Subject code missing</div>')+(p.pinned?'<div class="sb">Pinned by you <button type="button" class="secondary up" data-unpin="'+esc(p.bk)+'">Unpin</button></div>':'')+mv+'</div>'}
+function msTop(){
+ // chips
+ const bs=[...new Set(S.terms.filter(t=>!window.__acl||__acl.yearOK(t.y,true)).map(t=>t.batch))].sort().reverse();
+ if(V.batch&&!bs.includes(V.batch))V.batch='';
+ const regOf=b=>(S.terms.find(t=>t.batch===b)||{}).reg||'';
+ $('msChips').innerHTML='<span class="lb">Batch</span><button type="button" class="chip" data-chip="" aria-pressed="'+(!V.batch)+'">All</button>'+bs.map(b=>'<button type="button" class="chip" data-chip="'+esc(b)+'" aria-pressed="'+(V.batch===b)+'">'+esc(b)+' · '+esc(regOf(b))+' · '+ay4(b)+'</button>').join('');
+ // overview
+ let h='';const vt=vis();
+ [1,2,3,4].forEach(y=>{if(window.__acl&&!__acl.yearOK(y,true))return;const ts=vt.filter(t=>t.y===y);if(!V.batch&&!ts.length)return;
+  h+='<div class="ovy">Year '+y+(V.batch?' · '+ayOf(V.batch,y):'')+'</div><div class="ovr">';
+  [1,2].forEach(sm=>{let L=ts.filter(t=>t.sem===sm);if(!L.length&&V.batch)L=[{ph:1,y,sem:sm}];
+   L.forEach(t=>{if(t.ph){h+='<div class="msc"><div class="h"><b>'+y+'-'+sm+'</b><span class="st s-none">Needs calendar</span></div><div class="w"><span class="n small" style="font-weight:400">No dates for this semester yet.</span></div><div class="f"><button type="button" class="secondary" data-addsem="'+y+':'+sm+'">Add this semester</button></div></div>';return}
+    const st=status(t),e=gen(t,'e');
+    const W=[['Mid I','k-m1',rng(t.m1F,t.m1T||lastDate(t,'m1'))],['Mid II','k-m2',rng(t.m2F,t.m2T||lastDate(t,'m2'))],['External','k-e',rng(t.eF,t.eT||e[e.length-1])],['Lab','k-lb',t.pF?rng(t.pF,t.pT):''],['Supply','k-sp',t.sF?rng(t.sF,t.sT):'']];
+    h+='<div class="msc'+(V.tid===t.id?' sel':'')+'" data-pv="'+esc(t.id)+'"><div class="h"><b>'+y+'-'+sm+'</b>'+(V.batch?'':'<small>'+esc(t.batch)+' '+esc(t.reg)+'</small>')+'<span class="st '+st[1]+'">'+st[0]+'</span></div>'+W.map(x=>'<div class="w"><i class="dot '+x[1]+'"></i><span class="n">'+x[0]+'</span><span class="d">'+(x[2]?esc(x[2]):'<span style="color:#8a99ac">Awaiting calendar</span>')+'</span></div>').join('')+'<div class="f"><button type="button" class="secondary" data-pvb="'+esc(t.id)+'">Preview papers</button></div></div>'})});
+  h+='</div>'});
+ $('msOv').innerHTML=h||'<div class="small">No semesters yet. Add one below, or press Build schedule after uploading the Academic calendar.</div>';
+ // choose preview term
+ let t=termById(V.tid);if(!t||!vt.includes(t)){t=vt.find(x=>x.eF&&status(x)[0]!=='Done')||vt.find(x=>x.eF)||vt[0]||null;V.tid=t?t.id:''}
+ if(!t){$('msPvL').innerHTML='';$('msPvR').innerHTML='';return}
+ if(!t[V.w+'F']){const f=['e','m2','m1'].find(k=>t[k+'F']);if(f)V.w=f}
+ const SB=subjectsFor(t),allBc=[...new Set(SB.list.map(x=>x.bc))].sort();if(V.bc&&!allBc.includes(V.bc))V.bc='';
+ const c=calc(t,V.w,V.bc),R=S.pr,sv=(t.sv||{})[V.w+'|'+V.bc];
+ const slotOpts=[];c.labPre.concat(c.rows,c.labRows).forEach(r=>{if(r.skip)return;['FN','AN'].forEach(sx=>slotOpts.push('<option value="'+r.d+'|'+sx+'">'+sdate(r.d)+' · '+sx+'</option>'))});
+ const opts=slotOpts.join('');
+ let L='<div class="pvh"><h3>Schedule preview</h3><span class="small">'+esc(t.batch+' '+(t.reg||''))+' · '+t.y+'-'+t.sem+' '+WN[V.w]+' · '+(V.bc?esc(BRN[V.bc]||V.bc):'All branches')+(c.dates.length?' · '+esc(rng(c.dates[0],c.dates[c.dates.length-1])):'')+'</span><span class="st '+(sv&&sv===c.sig?'s-done':'s-draft')+'">'+(sv&&sv===c.sig?'Saved to timetable':'Draft, not saved')+'</span></div>';
+ L+='<div class="tabs" role="group" aria-label="Exam window">'+['m1','m2','e'].map(k=>'<button type="button" class="secondary" data-win="'+k+'" aria-pressed="'+(V.w===k)+'">'+WN[k]+'</button>').join('')+'<span style="margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:#4a5b70">Branch <select id="msBr" style="width:auto"><option value="">All branches</option>'+allBc.map(b=>'<option value="'+esc(b)+'"'+(V.bc===b?' selected':'')+'>'+esc(BRN[b]||b||'Common')+'</option>').join('')+'</select></span></div>';
+ if(!c.rows.length&&!c.labPre.length){L+='<div class="small" style="padding:12px;border:1px dashed #c5d3e4;border-radius:10px">'+(c.list.length?'No dates yet for this window. Enter its start date in the editor below or press Build schedule.':'No subjects found. Upload them on Master subjects (or build a timetable once), then come back.')+'</div>'}
+ else{L+='<table class="pv"><thead><tr><th scope="col" style="width:20%">Date</th><th scope="col" style="width:40%">Forenoon (FN)</th><th scope="col" style="width:40%">Afternoon (AN)</th></tr></thead><tbody>';
+  const cell=(r,sx)=>{if(r.skip&&!r[sx].length)return '<td><span class="st s-none">'+r.skip+(r.skip==='Holiday'?' · skipped':' · off')+'</span></td>';const a=r[sx];return '<td class="pc" data-slot="'+r.d+'|'+sx+'">'+(a.length?a.map(p=>paperHtml(p,!V.bc,opts)).join(''):'<span class="no">No paper</span>')+'</td>'};
+  if(c.labPre.length){L+='<tr class="ph"><td colspan="3">Lab window'+(t.pF?' · '+esc(rng(t.pF,t.pT)):'')+'</td></tr>';c.labPre.forEach(r=>{L+='<tr><th scope="row">'+sdate(r.d)+'</th>'+cell(r,'FN')+cell(r,'AN')+'</tr>'});L+='<tr class="ph"><td colspan="3">Theory papers</td></tr>'}
+  c.rows.forEach(r=>{L+='<tr><th scope="row">'+sdate(r.d)+'</th>'+cell(r,'FN')+cell(r,'AN')+'</tr>'});
+  if(c.labRows.length){L+='<tr class="ph"><td colspan="3">Lab window'+(t.pF?' · '+esc(rng(t.pF,t.pT)):'')+'</td></tr>';c.labRows.forEach(r=>{L+='<tr><th scope="row">'+sdate(r.d)+'</th>'+cell(r,'FN')+cell(r,'AN')+'</tr>'})}
+  L+='</tbody></table><div class="small" style="margin-top:8px">Drag a paper to another session, or use Move, to fix it there. The rest of the schedule moves around it. Source of subjects: '+esc(c.src)+'.</div>'}
+ $('msPvL').innerHTML=L;
+ const ico=ok=>ok?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#106b34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a4b00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v5M12 18v.5"/></svg>';
+ let Rr='<div class="pcard"><h3>Checks</h3>'+c.checks.map(k=>'<div class="ck">'+ico(k.ok)+'<span>'+esc(k.t)+'</span></div>').join('')+'</div>';
+ Rr+='<div class="pcard"><h3>Rules</h3><label class="rl"><input type="checkbox" data-rule="gap"'+(R.gap?' checked':'')+'>At least one day between core subjects (semester end)</label><label class="rl"><input type="checkbox" data-rule="lab"'+(R.lab?' checked':'')+'>Labs on their own days</label><label class="rl"><input type="checkbox" data-rule="sup"'+(R.sup?' checked':'')+'>Supply papers share regular sessions</label><label class="rl"><input type="checkbox" data-rule="fn"'+(R.fn?' checked':'')+'>Use only the forenoon session</label></div>';
+ Rr+='<div class="actions" style="margin:0"><button type="button" id="msSaveTT">Save to timetable</button><button type="button" class="secondary" id="msPrintTT">Print</button><button type="button" class="secondary" id="msUnpinAll">Unpin all</button></div><div id="msTTMsg" class="small" style="font-weight:650" role="status"></div>';
+ $('msPvR').innerHTML=Rr;
+ window.__msCalc=c}
+function ttRows(c,t){return c.papers.filter(p=>!p.sup).map(p=>({date:p.date,sess:p.sess,reg:t.reg||'',ys:ysName(t.y,t.sem),bc:p.bc,name:p.name,code:p.code}))}
+const kindOf=w=>w==='m1'?'I - MID':w==='m2'?'II - MID':'EXTERNAL';
+function checkMaster(){const out=[];vis().forEach(t=>{const L=label(t),n=[];const has=['m1F','m2F','eF'].filter(k=>t[k]).length;
+  if(!has){n.push('no calendar dates yet');}else{['m1','m2','e'].forEach(w=>{const f=t[w+'F'],to=t[w+'T'];if(!f)n.push(WN[w]+' window not set');if(f&&to&&f>to)n.push(WN[w]+' window starts after it ends');const d=gen(t,w);d.forEach(x=>{if(!work(x))n.push(WN[w]+' date '+fmt(x)+' is not a working day')});if(d.length&&to&&d[d.length-1]>to)n.push(WN[w]+' runs past its window ('+fmt(d[d.length-1])+')')});
+   const SB=subjectsFor(t);if(!SB.list.length)n.push('no subjects in Master subjects or the saved timetable');else if(SB.list.some(x=>!x.code))n.push('some subjects have no code')}
+  if(n.length)out.push('<li><b>'+esc(L)+'</b>: '+esc([...new Set(n)].join('; '))+'</li>')});
+ const extra=Object.keys(plans()).filter(d=>!(window.__ms&&window.__ms.rows||[]).some(r=>r.d===d));
+ if(extra.length)out.push('<li>Seating plans exist for dates not in the schedule: '+esc(extra.sort().map(fmt).join(', '))+'</li>');
+ $('msChkOut').innerHTML=out.length?'<b>Check master</b>: '+out.length+' thing(s) to look at<ul>'+out.join('')+'</ul>':'<span class="okm">Check master: no problems found.</span>'}
+function pinTo(pk,slot){ch(()=>{const t=termById(V.tid);t.sp=t.sp||{};t.sp[V.w]=t.sp[V.w]||{};t.sp[V.w][pk]=slot})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#masterSchedCard');if(!b)return;const x=e.target;
+ const q=s=>x.closest(s);let el;
+ if(el=q('[data-chip]')){V.batch=el.dataset.chip;V.tid='';return render()}
+ if(el=q('[data-pvb]')){V.tid=el.dataset.pvb;render();$('msPvL').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(el=q('[data-pv]')){if(!x.closest('button')){V.tid=el.dataset.pv;return render()}}
+ if(el=q('[data-addsem]')){const[y,sm]=el.dataset.addsem.split(':').map(Number),reg=(S.terms.find(t=>t.batch===V.batch)||{}).reg||'';return ch(()=>{const t=T(V.batch,reg,y,sm,0,'','','','','','','','');t.id='t'+Date.now()+y+sm;t.link=false;S.terms.push(t);V.tid=t.id})}
+ if(el=q('[data-win]')){V.w=el.dataset.win;return render()}
+ if(el=q('[data-unpin]')){return ch(()=>{const t=termById(V.tid);delete((t.sp||{})[V.w]||{})[el.dataset.unpin]})}
+ if(x.id==='msUnpinAll')return ch(()=>{const t=termById(V.tid);if(t.sp)t.sp[V.w]={}});
+ if(x.id==='msUpCal'){const bt=document.querySelector('#steps button[data-go="10"]');if(bt)bt.click();return}
+ if(x.id==='msChk')return checkMaster();
+ if(x.id==='msXls2'){$('msXls').click();return}
+ if(x.id==='msBuild'){$('msCal').click();setTimeout(()=>{$('msChkOut').innerHTML='<span class="okm">Schedule rebuilt from the Academic calendar. '+esc($('msSaved').textContent||'')+'</span>'},50);return}
+ if(x.id==='msEditToggle'){const w=$('msEditWrap'),h=!w.hidden;w.hidden=h;w.style.display=h?'none':'';x.textContent=h?'View details':'Hide details';x.setAttribute('aria-expanded',h?'false':'true');try{localStorage.setItem('kmitMsEditHide',h?'1':'0')}catch(er){}return}
+ if(x.id==='msSaveTT'){const t=termById(V.tid),c=window.__msCalc,m=$('msTTMsg');if(!t||!c||!c.papers.length){m.textContent='Nothing to save yet.';return}if(typeof window.__tbImport!=='function'){m.textContent='The timetable builder is not ready. Open it once and try again.';return}
+  const bad=c.checks.filter(k=>!k.ok&&/two papers/.test(k.t));if(bad.length){m.textContent='Fix the clash first: '+bad[0].t;return}
+  const rows=ttRows(c,t),kind=kindOf(V.w),info=window.__tbInfo();let force=false;
+  if(info.n&&info.kind!==kind){if(!confirm('The Timetable builder already holds '+info.n+' paper(s) of another exam kind. Replace them with this schedule?'))return;force=true}
+  const keys=[...new Set(rows.map(r=>r.reg+'|'+r.ys+'|'+r.bc))];
+  const ok=window.__tbImport({kind,rows,replaceKeys:keys,start:rows.map(r=>r.date).sort()[0],end:t[V.w+'T']||'',force});
+  if(!ok){m.textContent='Could not save to the timetable.';return}
+  ch(()=>{t.sv=t.sv||{};t.sv[V.w+'|'+V.bc]=c.sig});
+  $('msTTMsg').textContent='Saved '+rows.length+' papers to the Timetable builder'+(c.papers.some(p=>p.sup)?'. Supply papers are shown here for planning only; add them in the builder as Supplementary.':'.')+' Open Timetable builder, then Use in seating planner.';return}
+ if(x.id==='msPrintTT'){const t=termById(V.tid),c=window.__msCalc,m=$('msTTMsg');if(!t||!c||!c.papers.length){m.textContent='Nothing to print yet.';return}const h=window.__tbHtml?window.__tbHtml(ttRows(c,t).map(r=>Object.assign({id:r.date+r.bc+r.code},r)),kindOf(V.w)):'';if(h&&window.__mpPrintHtml)window.__mpPrintHtml(h);else m.textContent='Print is not ready. Open Timetable builder once and try again.';return}
+});
+document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('#masterSchedCard'))return;
+ if(el.id==='msBr'){V.bc=el.value;return render()}
+ if(el.dataset.rule){return ch(()=>{S.pr[el.dataset.rule]=el.checked?1:0})}
+ if(el.dataset.mv!=null&&el.value){return pinTo(el.dataset.mv,el.value)}
+});
+document.addEventListener('dragstart',e=>{const p=e.target.closest&&e.target.closest('#masterSchedCard .pp');if(!p)return;e.dataTransfer.setData('text/plain',p.dataset.pk);e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('#masterSchedCard .pc');if(c){e.preventDefault();c.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const c=e.target.closest&&e.target.closest('#masterSchedCard .pc');if(c)c.classList.remove('over')});
+document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('#masterSchedCard .pc');if(!c)return;e.preventDefault();c.classList.remove('over');const k=e.dataTransfer.getData('text/plain');if(k)pinTo(k,c.dataset.slot)});
+try{if(localStorage.getItem('kmitMsEditHide')==='1'){const w=document.getElementById('msEditWrap'),b=document.getElementById('msEditToggle');if(w&&b){w.hidden=true;w.style.display='none';b.textContent='View details';b.setAttribute('aria-expanded','false')}}}catch(e){}
+
 window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
@@ -1919,7 +2155,7 @@ window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
 <script id="kpjs">(function(){
-var BUILD='2026-12-30.9',g=function(i){return document.getElementById(i)};
+var BUILD='2026-12-31.1',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function jp(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
