@@ -1794,7 +1794,7 @@ function readSettings(){B.kind=g('tbKind').value;B.start=g('tbStart').value;B.en
 function writeSettings(){g('tbKind').value=B.kind;g('tbStart').value=B.start;g('tbEnd').value=B.end;g('tbPer').value=B.per;g('tbFnT').value=B.fnT;g('tbAnT').value=B.anT;g('tbSun').checked=!!B.sun;g('tbHol').value=B.hol;g('tbLabs').checked=!!B.labs;g('tbRepl').checked=B.repl!==false}
 ['tbKind','tbStart','tbEnd','tbPer','tbFnT','tbAnT','tbSun','tbHol','tbLabs','tbRepl'].forEach(id=>g(id).addEventListener('change',()=>{readSettings();autoYs();svB();if(id==='tbKind'||id==='tbLabs'||id==='tbStart'){B.groups.forEach(loadSubs);svB();renderGroups()}}));
 function loadSubs(G){let custom=(G.subs||[]).filter(s=>s.custom),keep=new Map((G.subs||[]).filter(s=>!s.custom).map(s=>[s.code,s.on])),lab=B.kind==='LAB';let L=SM.filter(x=>x.reg===G.reg&&x.ys===G.ys&&x.bc===G.bc&&(lab?x.lab:(B.labs||!x.lab)));G.subs=L.map(x=>({code:x.code,name:x.name,on:keep.has(x.code)?keep.get(x.code):true})).concat(custom)}
-function newGroup(){let l=B.groups[B.groups.length-1]||{};return{id:uid(),reg:l.reg||'KR24',ys:l.ys||'II YEAR I SEMESTER',bc:l.bc==='05'?'66':'05',lane:'ANY',subs:[]}}
+function newGroup(){let l=B.groups[B.groups.length-1]||{};return{id:uid(),reg:l.reg||'KR24',ys:l.ys||'II YEAR I SEMESTER',bc:l.bc==='05'?'66':'05',lane:'ANY',auto:l.auto!==false,subs:[]}}
 function batchOf(reg){let m=/(\d{2})\s*$/.exec(String(reg||''));return m?2000+ +m[1]:0}
 function ysFor(batch){if(!B.start||!batch)return '';let a=+ay(B.start).slice(0,4),y=a-batch+1;if(y<1||y>4)return '';let mo=+B.start.slice(5,7),first=mo>=7||(mo===1&&(B.kind==='EXTERNAL'||B.kind==='SUPPLEMENTARY'));return ['I','II','III','IV'][y-1]+' YEAR '+(first?'I':'II')+' SEMESTER'}
 function autoYs(){B.groups.forEach(G=>{if(G.auto){let y=ysFor(batchOf(G.reg));if(y&&y!==G.ys){G.ys=y;loadSubs(G)}}})}
@@ -1810,7 +1810,7 @@ function renderGroups(){REGS=regList();let h=g('tbGroups');h.innerHTML=B.groups.
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{G.subs.splice(+b.dataset.del,1);svB();renderGroups()});
   el.querySelector('[data-addsub]').onclick=()=>{let n=el.querySelector('[data-cn]').value.trim(),c=el.querySelector('[data-cc]').value.trim();if(!n)return;G.subs.push({code:c,name:n.toUpperCase(),on:true,custom:true});svB();renderGroups()};
   el.querySelector('[data-rmg]').onclick=()=>{B.groups=B.groups.filter(x=>x!==G);svB();renderGroups()}})}
-g('tbAddGroup').onclick=()=>{readSettings();let G=newGroup();loadSubs(G);B.groups.push(G);svB();renderGroups()};
+g('tbAddGroup').onclick=()=>{readSettings();let G=newGroup();if(G.auto){let y=ysFor(batchOf(G.reg));if(y)G.ys=y}loadSubs(G);B.groups.push(G);svB();renderGroups()};
 function slotsFor(lane,n,warn){let out=[],hol=holSet(),d=new Date(B.start+'T00:00:00'),guard=0;while(out.length<n&&guard++<500){let s=iso(d),dw=d.getDay();if(!((B.sun&&dw===0)||hol.has(s))){let ss=lane==='FN'?['FN']:lane==='AN'?['AN']:(B.per==='2'?['FN','AN']:['FN']);ss.forEach(x=>{if(out.length<n)out.push({date:s,sess:x})})}d.setDate(d.getDate()+1)}return out}
 const tmOf=s=>s==='AN'?B.anT:B.fnT;
 function build(){readSettings();let m=g('tbMsg');if(!B.start){m.textContent='Pick the first exam date.';return}if(!B.groups.length){m.textContent='Add at least one class group.';return}
