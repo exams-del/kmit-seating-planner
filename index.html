@@ -527,7 +527,7 @@ window.homeOpen=async function(){let h=new Date().getHours(),gr=h<12?'Good morni
 <div id="tbMsg" class="small" style="margin-top:6px;font-weight:650" role="status"></div>
 <h3 style="margin:14px 0 6px;font-size:15px">Timetable</h3>
 <div style="overflow-x:auto"><table class="mptab" id="tbTab"><thead><tr><th>Date</th><th>Day</th><th>Session</th><th>Reg</th><th>Year / Sem</th><th>Branch</th><th>Subject</th><th>Code</th><th></th></tr></thead><tbody></tbody></table></div>
-<div class="actions"><button type="button" class="secondary" id="tbAddRow">+ Add row</button><button type="button" id="tbPrint">Print timetable</button><button type="button" class="secondary" id="tbXls">Download Excel (Master format)</button><button type="button" id="tbUse">Use in seating planner</button></div>
+<div class="actions"><button type="button" class="secondary" id="tbAddRow">+ Add row</button><button type="button" id="tbPrint">Print timetable</button><select id="tbStyle" aria-label="Print style" style="width:auto;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff"><option value="sheet">Sheet style (dates across)</option><option value="classic">Classic (dates down)</option></select><button type="button" class="secondary" id="tbXls">Download Excel (Master format)</button><button type="button" id="tbUse">Use in seating planner</button></div>
 <div style="margin-top:8px"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="tbRepl" checked style="width:auto"> Replace the timetable already loaded in the planner</label></div>
 </section>
 
@@ -1823,11 +1823,55 @@ function renderRows(){let bad=clashes(),tb=g('tbTab').querySelector('tbody');tb.
 g('tbAddRow').onclick=()=>{B.rows.push({id:uid(),date:B.start||'',sess:'FN',reg:'KR24',ys:'II YEAR I SEMESTER',bc:'05',name:'',code:''});svB();renderRows()};
 function ay(d){let y=+d.slice(0,4),m=+d.slice(5,7);return m>=6?y+'-'+(y+1):(y-1)+'-'+y}
 function titleOf(d){let y=+d.slice(0,4),mo=+d.slice(5,7),my=MON[mo-1].toUpperCase()+' '+y;switch(B.kind){case 'I - MID':return 'I - MID EXAMINATIONS '+my;case 'II - MID':return 'II - MID EXAMINATIONS '+my;case 'SUPPLEMENTARY':return 'SUPPLEMENTARY END EXAMINATIONS '+my;case 'LAB':return 'LAB / PRACTICAL EXAMINATIONS '+my;default:return mo===12?'SEMESTER END EXAMINATIONS DECEMBER '+y+'/JANUARY '+(y+1):mo===1?'SEMESTER END EXAMINATIONS DECEMBER '+(y-1)+'/JANUARY '+y:'SEMESTER END EXAMINATIONS '+my}}
-function ttHtml(){let R=B.rows.filter(r=>r.date&&r.name);if(!R.length)return '';let lh=window.__mpLh?window.__mpLh():'',t=titleOf(R[0].date),out=[];
+
+function ttSheet(R){
+ const lh0=window.__mpLh?window.__mpLh():'',im=/<img[^>]*src="([^"]+)"/.exec(lh0),logo=im?'<img src="'+im[1]+'" alt="" style="height:70px;width:auto">':'';
+ const M3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p2=n=>String(n).padStart(2,'0');
+ const cap=x=>x?x.charAt(0)+x.slice(1).toLowerCase():'';
+ const dExt=d=>(+d.slice(8,10))+'-'+M3[+d.slice(5,7)-1]+'-'+d.slice(0,4);
+ const dMid=d=>d.slice(8,10)+'-'+M3[+d.slice(5,7)-1].toUpperCase()+'-'+d.slice(0,4);
+ const ysS=ys=>String(ys).replace(' SEMESTER',' SEM');
+ const br=b=>BR[b]||b,brl=b=>br(b)+' - '+b;
+ const isMid=B.kind==='I - MID'||B.kind==='II - MID';
+ const ab=r=>{let n=String(r.name||'').toUpperCase();let x=(typeof SM!=='undefined'?SM:[]).find(x=>x.abbr&&x.reg===r.reg&&((r.code&&x.code===r.code)||String(x.name||'').toUpperCase()===n));return x?x.abbr:''};
+ const cellT=r=>E(r.name)+((ab(r)||r.code)?'<br>('+E(ab(r)||r.code)+')':'');
+ const same=(a,b)=>a.date===b.date&&a.sess===b.sess&&((a.code&&b.code)?a.code===b.code:String(a.name).toUpperCase()===String(b.name).toUpperCase());
+ const css='<style>.tts{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 8px;font-family:"Times New Roman",Times,serif;color:#000;page-break-inside:avoid;break-inside:avoid}.tts td{border:1.3px solid #000;text-align:center;vertical-align:middle;padding:4px 3px;word-wrap:break-word;overflow-wrap:break-word;word-break:normal}.tts .ts1{font-size:calc(19pt*var(--k,1));font-weight:700;letter-spacing:.3px;border:0;padding:0}.tts .ts2{font-size:calc(11pt*var(--k,1));border:0;padding:0}.tts .ts3{font-size:calc(10.5pt*var(--k,1));border:0;padding:0}.tts .tsh{border:1.3px solid #000;border-bottom:0}.tts .tsttl{font-size:calc(11.5pt*var(--k,1));font-weight:700}.tts .tstim{font-size:calc(12.5pt*var(--k,1));font-weight:700}.tts .tslb{font-size:calc(8.5pt*var(--k,1));font-weight:700;text-transform:uppercase;width:17%}.tts .tsdt{font-size:calc(10.5pt*var(--k,1));font-weight:700}.tts .tsdy{font-size:calc(10.5pt*var(--k,1));font-weight:700;height:26px}.tts .tssb{font-size:calc(8.5pt*var(--k,1));font-weight:700;text-transform:uppercase;height:62px}.tts .tscm{font-size:calc(7.5pt*var(--k,1));text-transform:uppercase;height:32px}.tts.tssgn td{border:0;font-size:calc(9.5pt*var(--k,1));font-weight:700;text-transform:uppercase;height:70px;vertical-align:bottom}</style>';
+ const head=(ttl)=>'<table class="tts"><colgroup><col style="width:17%"><col style="width:83%"></colgroup><tr><td class="tsh" rowspan="3" style="width:17%">'+logo+'</td><td class="ts1 tsh" style="border-left:0">KESHAV MEMORIAL INSTITUTE OF TECHNOLOGY</td></tr><tr><td class="ts2 tsh" style="border-top:0;border-bottom:0;border-left:0">(AN AUTONOMOUS INSTITUTE)</td></tr><tr><td class="ts3 tsh" style="border-top:0;border-left:0;border-bottom:0">NARAYANAGUDA, HYDERABAD - 029</td></tr></table>';
+ const sign='<table class="tts tssgn"><tr><td style="width:34%">CONTROLLER OF EXAMINATIONS</td><td style="width:32%">ACADEMIC DIRECTOR</td><td style="width:34%">CHIEF CONTROLLER OF EXAMINATIONS</td></tr></table>';
+ const per=isMid?6:5,out=[];
+ const keys=[...new Set(R.map(r=>r.reg+'|'+r.ys))];
+ keys.forEach(k=>{let [reg,ys]=k.split('|'),L=R.filter(r=>r.reg===reg&&r.ys===ys),d0=L.slice().sort((a,b)=>a.date.localeCompare(b.date))[0].date,y=+d0.slice(0,4),mo=+d0.slice(5,7),AY=ay(d0).replace(/-(\d\d)(\d\d)$/,'-$1$2'),mn=MON[mo-1].toUpperCase();
+  let pre=reg+' (A.Y. '+AY.replace('-','-')+')',ttl;
+  if(isMid)ttl=pre+' - B.Tech '+ysS(ys)+' '+(B.kind==='I - MID'?'MID-I':'MID-II')+' EXAMINATIONS, TIMETABLE - '+mn+' - '+y;
+  else{let mt=(mo===12?'DECEMBER/JANUARY '+y+'-'+(y+1):mo===1?'DECEMBER/JANUARY '+(y-1)+'-'+y:mn+' '+y);ttl='B.Tech '+ysS(ys)+' '+(B.kind==='SUPPLEMENTARY'?'SUPPLEMENTARY':B.kind==='LAB'?'LAB / PRACTICAL':'REGULAR')+' EXAMINATION TIMETABLE '+mt}
+  let h='<div class="mpd">'+css+head(ttl);
+  const titleRow=isMid?'<table class="tts"><tr><td class="tsttl" style="font-size:calc(12pt*var(--k,1))">'+E(ttl)+'</td></tr></table>':'<table class="tts"><tr><td class="tslb" style="font-size:calc(11pt*var(--k,1));width:17%;text-transform:none">'+E(pre)+'</td><td class="tsttl">'+E(ttl)+'</td></tr></table>';
+  h+=titleRow;
+  const tmT=s=>String(tmOf(s)).replace(/\s*[-–]\s*/,' TO ');
+  const block=(rows,cols,dateLbl,sessLbl)=>{ // cols: [{d,s}]
+   let bcs=[...new Set(rows.map(r=>r.bc))].sort(),t='';
+   for(let i=0;i<cols.length;i+=per){let C=cols.slice(i,i+per),n=C.length,w=(83/per).toFixed(3)+'%';
+    t+='<table class="tts"><colgroup><col style="width:17%">'+('<col style="width:'+w+'">').repeat(per)+'</colgroup>';
+    t+='<tr><td class="tslb">'+E(dateLbl)+'</td>'+C.map(c=>'<td class="tsdt">'+E(isMid?dMid(c.d)+' '+c.s:dExt(c.d))+'</td>').join('')+'<td colspan="'+(per-n)+'" style="border:0"></td></tr>'.replace('<td colspan="0" style="border:0"></td>','');
+    t+='<tr><td class="tslb">DEPARTMENT'+(!isMid&&bcs.length===1?': '+E(br(bcs[0])):'')+'</td>'+C.map(c=>'<td class="tsdy">'+E(cap(dayOf(c.d)))+'</td>').join('')+(per-n?'<td colspan="'+(per-n)+'" style="border:0"></td>':'')+'</tr>';
+    bcs.forEach(b=>{let cells=C.map(c=>rows.find(r=>r.bc===b&&r.date===c.d&&r.sess===c.s));
+     t+='<tr><td class="tslb" rowspan="2">'+E(BRFULL[b]||b)+'<br>'+E(br(b))+' - '+E(b)+'</td>'+cells.map(x=>'<td class="tssb">'+(x?cellT(x):'')+'</td>').join('')+(per-n?'<td colspan="'+(per-n)+'" rowspan="2" style="border:0"></td>':'')+'</tr><tr>'+cells.map((x,ci)=>{if(!x)return '<td class="tscm"></td>';let sh=[...new Set(rows.filter(r=>same(r,x)).map(r=>r.bc))].sort();let tx=isMid?'(COMMON TO '+sh.map(br).join(', ')+')':(sh.length>1?'COMMON TO '+sh.map(brl).join(', '):brl(sh[0]));return '<td class="tscm">'+E(tx)+'</td>'}).join('')+'</tr>'});
+    t+='</table>'}
+   return t};
+  if(isMid){let cols=[...new Set(L.map(r=>r.date+'|'+r.sess))].sort((a,b)=>a.split('|')[0].localeCompare(b.split('|')[0])||(a.split('|')[1]===b.split('|')[1]?0:a.split('|')[1]==='FN'?-1:1)).map(x=>({d:x.split('|')[0],s:x.split('|')[1]}));
+   h+='<table class="tts"><tr><td class="tstim" style="font-size:calc(11.5pt*var(--k,1))">TIMINGS: '+E(tmT('FN'))+' (FORENOON)&nbsp;&nbsp;&nbsp;&nbsp;TIMINGS: '+E(tmT('AN'))+' (AFTERNOON)</td></tr></table>'+block(L,cols,'DATE, DAY & SESSION','')}
+  else{['FN','AN'].forEach(S=>{let LS=L.filter(r=>r.sess===S);if(!LS.length)return;let cols=[...new Set(LS.map(r=>r.date))].sort().map(d=>({d,s:S}));
+   h+='<table class="tts"><tr><td class="tstim">TIMINGS: '+E(tmT(S))+' ('+(S==='FN'?'FORENOON':'AFTERNOON')+')</td></tr></table>'+block(LS,cols,'DATE, DAY & SESSION '+(S==='FN'?'FORENOON':'AFTERNOON'),'')})}
+  h+=sign+'</div>';out.push(h)});
+ return out.join('')}
+function ttHtml(){let R=B.rows.filter(r=>r.date&&r.name);if(!R.length)return '';if((localStorage.getItem('kmitTtStyle')||'sheet')==='sheet')return ttSheet(R);let lh=window.__mpLh?window.__mpLh():'',t=titleOf(R[0].date),out=[];
  if(B.kind==='SUPPLEMENTARY'){let dates=[...new Set(R.map(r=>r.date+'|'+r.sess))].sort();out.push('<div class="mpd">'+lh+'<div class="ct" style="text-decoration:none;margin:6px 0">B.TECH '+E(t)+'<br>TIME TABLE</div><table class="g"><thead><tr><th>DATE</th><th>DAY</th><th>SESSION</th><th>REG</th><th>YEAR / SEM</th><th>BRANCH</th><th>SUBJECT</th></tr></thead><tbody>'+R.slice().sort((a,b)=>(a.date+a.sess).localeCompare(b.date+b.sess)||a.reg.localeCompare(b.reg)).map(r=>'<tr><td class="nw">'+E(FD(r.date))+'</td><td>'+E(dayOf(r.date))+'</td><td>'+E(r.sess+'<br>'+tmOf(r.sess)).replace('&lt;br&gt;','<br>')+'</td><td>'+E(r.reg)+'</td><td>'+E(r.ys.replace(' YEAR ','-').replace(' SEMESTER','').replace('IV','4').replace('III','3').replace(/^II-/,'2-').replace(/^I-/,'1-').replace(/-II$/,'-2').replace(/-I$/,'-1'))+'</td><td>'+E(BR[r.bc]||r.bc)+'</td><td style="text-align:left">'+E(r.name)+(r.code?' ('+E(r.code)+')':'')+'</td></tr>').join('')+'</tbody></table><div class="sg">Chief Controller of Examinations</div></div>')}
  else{let keys=[...new Set(R.map(r=>r.reg+'|'+r.ys))];keys.forEach(k=>{let [reg,ys]=k.split('|'),L=R.filter(r=>r.reg===reg&&r.ys===ys),bcs=[...new Set(L.map(r=>r.bc))].sort(),slots=[...new Set(L.map(r=>r.date+'|'+r.sess))].sort((a,b)=>a.localeCompare(b)),d0=L[0].date;
   out.push('<div class="mpd">'+lh+'<div class="ct" style="text-decoration:none;margin:6px 0">B.TECH '+E(ys)+' ('+E(reg)+' A.Y '+E(ay(d0))+')<br>'+E(t)+'<br>TIME TABLE</div><table class="g"><thead><tr><th>DATE</th><th>DAY</th><th>SESSION</th>'+bcs.map(b=>'<th>'+E(BR[b]||b)+'</th>').join('')+'</tr></thead><tbody>'+slots.map(sk=>{let [d,s]=sk.split('|');return '<tr><td class="nw">'+E(FD(d))+'</td><td>'+E(dayOf(d))+'</td><td>'+E(s)+'<br>'+E(tmOf(s))+'</td>'+bcs.map(b=>{let x=L.find(r=>r.bc===b&&r.date===d&&r.sess===s);return '<td>'+(x?E(x.name)+(x.code?'<br>('+E(x.code)+')':''):'—')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table><div class="sg">Chief Controller of Examinations</div></div>')})}
  return out.join('')}
+g('tbKind').addEventListener('change',function(){try{let f=g('tbFnT'),n=g('tbAnT'),mid=/MID/.test(g('tbKind').value),E1='10.00 A.M - 01.00 P.M',E2='02.00 P.M - 05.00 P.M',M1='10.15 A.M - 12.15 P.M',M2='02.30 P.M - 04.30 P.M';if(mid&&f.value===E1&&n.value===E2){f.value=M1;n.value=M2}else if(!mid&&f.value===M1&&n.value===M2){f.value=E1;n.value=E2}}catch(e){}});
+try{g('tbStyle').value=localStorage.getItem('kmitTtStyle')||'sheet';g('tbStyle').onchange=()=>localStorage.setItem('kmitTtStyle',g('tbStyle').value)}catch(e){}
 g('tbPrint').onclick=()=>{readSettings();let h=ttHtml();if(!h){g('tbMsg').textContent='Build the timetable first.';return}if(window.__mpPrintHtml)window.__mpPrintHtml(h)};
 g('tbXls').onclick=()=>{readSettings();let R=B.rows.filter(r=>r.date&&r.name);if(!R.length){g('tbMsg').textContent='Build the timetable first.';return}let kd=B.kind==='SUPPLEMENTARY'?'Supplementary':'Regular';dl([['Exam Type','Date','Session','Timings','Year / Sem','Regulation','Branch','Branch Code','Subject Name','Abbr','Subject Code']].concat(R.map(r=>[kd,r.date,r.sess,tmOf(r.sess),r.ys,r.reg,BRFULL[r.bc]||r.bc,r.bc,r.name,'',r.code])),'Master_Timetable.xlsx','Master')};
 function toMaster(R){return R.map(r=>({date:r.date,sess:r.sess,tm:tmOf(r.sess),kind:B.kind==='SUPPLEMENTARY'?'Supply':'Regular',ys:r.ys,reg:r.reg,br:BRFULL[r.bc]||r.bc,bc:r.bc,name:r.name,abbr:'',code:r.code}))}
@@ -2219,7 +2263,7 @@ window.msOpen=function(){load();if(linkAll())save();render()};
 })();
 </script>
 <script id="kpjs">(function(){
-var BUILD='2027-01-02.9',g=function(i){return document.getElementById(i)};
+var BUILD='2027-01-02.10',g=function(i){return document.getElementById(i)};
 var FD=function(d){return d?d.split('-').reverse().join('-'):''};
 var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function jp(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
